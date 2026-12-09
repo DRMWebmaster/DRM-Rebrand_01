@@ -109,6 +109,27 @@ function installStrategyFooter(){
 }
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",installStrategyFooter,{once:true});
 else installStrategyFooter();
+/* Use the homepage's reference footer as the single footer on every prototype page.
+   Keep the actual homepage footer unchanged. On interior pages replace old prototype
+   footers, including the "Website redesign prototype" links, after strategy nav. */
+function installReferenceFooter(){
+  if(document.getElementById("drm-reference-footer"))return;
+  const footer=document.createElement("footer");
+  footer.id="drm-reference-footer";
+  footer.style.cssText="background:#fff;width:100%;margin:0;padding:0;overflow:hidden;line-height:0;";
+  const photo=document.createElement("img");
+  photo.alt="Reference image of Denver Rescue Mission website footer with navigation links, social media icons, charity accreditation badges, contact information, and legal links";
+  photo.src=local("assets/2610_DRM_Rebranding_Footer_01_webp.webp");
+  photo.style.cssText="display:block;width:100%;height:auto;max-width:1904px;margin:0 auto;";
+  footer.appendChild(photo);
+  // Remove all legacy footer HTML from the rendered page, rather than displaying
+  // both the old prototype block and the shared reference image.
+  document.querySelectorAll("footer").forEach(oldFooter=>oldFooter.remove());
+  document.body.appendChild(footer);
+}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",installReferenceFooter,{once:true});
+else installReferenceFooter();
+
 /* Apply the shared Burgundy background to all Stay Connected signup sections.
    Match the heading so unrelated elements named subscribe are not restyled. */
 function styleStayConnectedSections(){
