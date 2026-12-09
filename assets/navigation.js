@@ -76,9 +76,7 @@ function installStrategyFooter(){
   const title=document.createElement("h2");
   title.id="drm-strategy-footer-title";
   title.textContent="Different needs. One connected response.";
-  const subtitle=document.createElement("p");
-  subtitle.textContent="Explore our five connected strategies.";
-  heading.append(title,subtitle);
+  heading.appendChild(title);
   const nav=document.createElement("nav");
   nav.className="drm-strategy-footer__links";
   nav.setAttribute("aria-label","Core strategies");
@@ -111,5 +109,21 @@ function installStrategyFooter(){
 }
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",installStrategyFooter,{once:true});
 else installStrategyFooter();
+/* Apply the shared Burgundy background to all Stay Connected signup sections.
+   Match the heading so unrelated elements named subscribe are not restyled. */
+function styleStayConnectedSections(){
+  const headings=document.querySelectorAll("main h2, main h3, section h2, section h3");
+  for(const heading of headings){
+    if(!/^stay connected[.!]?$/i.test(heading.textContent.trim()))continue;
+    const section=heading.closest("section");
+    if(section)section.classList.add("drm-stay-connected");
+  }
+}
+const stayConnectedStyle=document.createElement("style");
+stayConnectedStyle.id="drm-stay-connected-shared-style";
+stayConnectedStyle.textContent=".drm-stay-connected{background:#862633!important;color:#fff!important}.drm-stay-connected h2,.drm-stay-connected h3,.drm-stay-connected .subscribe-copy p{color:#fff!important}";
+document.head.appendChild(stayConnectedStyle);
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",styleStayConnectedSections,{once:true});
+else styleStayConnectedSections();
 const dividerScript=document.createElement("script");dividerScript.src=local("assets/section-dividers.js");dividerScript.defer=true;document.head.appendChild(dividerScript);
 })();
