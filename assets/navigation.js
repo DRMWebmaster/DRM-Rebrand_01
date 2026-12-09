@@ -153,7 +153,7 @@ function installSupportDrawer(){
   drawer.className="drm-support-drawer";
   drawer.setAttribute("aria-label","Your support in action");
   drawer.innerHTML='<div class="drm-support-panel" id="drm-support-panel" aria-hidden="true">'
-    +'<div class="drm-support-head"><div><span class="drm-support-kicker">YOUR SUPPORT IN ACTION</span><h2>Five connected ways to help.</h2></div>'
+    +'<div class="drm-support-head"><div><span class="drm-support-kicker">YOUR SUPPORT IN ACTION</span><h2>Ending Homelessness Together</h2></div>'
     +'<button class="drm-support-close" type="button" aria-label="Close support panel">×</button></div>'
     +'<p class="drm-support-intro">See how your support helps neighbors find stability.</p>'
     +'<nav aria-label="Explore how we help" class="drm-support-links">'
