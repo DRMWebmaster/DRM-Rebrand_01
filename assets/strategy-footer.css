@@ -1,0 +1,18 @@
+/* Compact Five Connected Strategies strip used on internal redesign pages only.
+   Loaded through assets/navigation.js; all styles are component-scoped. */
+.drm-strategy-footer{background:#202945;color:#fff;width:100%;margin:0;padding:29px 0 32px;font-family:Arial,Helvetica,sans-serif}
+.drm-strategy-footer *{box-sizing:border-box}
+.drm-strategy-footer__inner{width:min(1240px,calc(100% - 48px));margin:0 auto}
+.drm-strategy-footer__heading{display:flex;align-items:baseline;justify-content:space-between;gap:18px;margin:0 0 20px}
+.drm-strategy-footer__heading h2{font-size:clamp(19px,2vw,25px)!important;line-height:1.2!important;color:#fff!important;margin:0!important;letter-spacing:-.025em;font-weight:750}
+.drm-strategy-footer__heading p{font-size:13px!important;color:#d9e3ec!important;margin:0!important;line-height:1.45!important}
+.drm-strategy-footer__links{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0}
+.drm-strategy-footer__link{min-width:0;min-height:100px;padding:12px 12px;display:flex;align-items:center;justify-content:center;gap:13px;border-left:1px solid #58647d;color:#fff!important;text-decoration:none!important;transition:background-color .18s ease}
+.drm-strategy-footer__link:last-child{border-right:1px solid #58647d}
+.drm-strategy-footer__link:hover,.drm-strategy-footer__link:focus-visible{background:#364362}
+.drm-strategy-footer__link:focus-visible{outline:3px solid #FFC845;outline-offset:-3px}
+.drm-strategy-footer__link img{width:48px;height:48px;flex:0 0 48px;display:block;object-fit:contain}
+.drm-strategy-footer__link span{font-size:clamp(16px,1.5vw,21px);line-height:1.16;font-weight:800;letter-spacing:-.025em;overflow-wrap:break-word}
+@media(max-width:960px){.drm-strategy-footer__links{grid-template-columns:repeat(5,minmax(0,1fr))}.drm-strategy-footer__link{min-height:108px;flex-direction:column;gap:9px;text-align:center;padding:12px 6px}.drm-strategy-footer__link img{width:43px;height:43px;flex-basis:43px}.drm-strategy-footer__link span{font-size:clamp(13px,1.7vw,18px)}}
+@media(max-width:600px){.drm-strategy-footer{padding:25px 0}.drm-strategy-footer__inner{width:calc(100% - 32px)}.drm-strategy-footer__heading{display:block;margin-bottom:17px}.drm-strategy-footer__heading p{margin-top:6px!important}.drm-strategy-footer__links{grid-template-columns:repeat(3,minmax(0,1fr));gap:2px}.drm-strategy-footer__link,.drm-strategy-footer__link:last-child{min-height:99px;border:1px solid #58647d;padding:10px 5px}.drm-strategy-footer__link img{width:36px;height:36px;flex-basis:36px}.drm-strategy-footer__link span{font-size:14px}}
+@media(prefers-reduced-motion:reduce){.drm-strategy-footer__link{transition:none}}
