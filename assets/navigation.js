@@ -51,5 +51,65 @@ function cleanButtonArrows(){
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',cleanButtonArrows,{once:true});
 else cleanButtonArrows();
+/* Compact five-strategy navigation below newsletter signup on internal pages.
+   Uses the shared navigation loader so new pages receive it automatically. */
+function installStrategyFooter(){
+  const homePath=new URL("index.html",base).pathname;
+  const rootPath=base.pathname.replace(/\/$/,"")+"/";
+  const pagePath=window.location.pathname;
+  if(pagePath===homePath||pagePath===rootPath||document.getElementById("drm-strategy-footer"))return;
+  const strategies=[
+    ["Prevention","0004"],
+    ["Dignity","0003"],
+    ["Recovery","0002"],
+    ["Readiness","0001"],
+    ["Housing","0000"]
+  ];
+  const block=document.createElement("section");
+  block.className="drm-strategy-footer";
+  block.id="drm-strategy-footer";
+  block.setAttribute("aria-labelledby","drm-strategy-footer-title");
+  const inner=document.createElement("div");
+  inner.className="drm-strategy-footer__inner";
+  const heading=document.createElement("div");
+  heading.className="drm-strategy-footer__heading";
+  const title=document.createElement("h2");
+  title.id="drm-strategy-footer-title";
+  title.textContent="Different needs. One connected response.";
+  const subtitle=document.createElement("p");
+  subtitle.textContent="Explore our five connected strategies.";
+  heading.append(title,subtitle);
+  const nav=document.createElement("nav");
+  nav.className="drm-strategy-footer__links";
+  nav.setAttribute("aria-label","Core strategies");
+  for(const [name,number] of strategies){
+    const link=document.createElement("a");
+    link.className="drm-strategy-footer__link";
+    link.href=local("strategies/"+name.toLowerCase()+".html");
+    const img=document.createElement("img");
+    img.src=local("assets/core-strategy-icons/2611_DRM_5-Strategies_white_"+number+"_Vector-Smart-Object.png");
+    img.alt="";
+    img.loading="lazy";
+    img.width=80;img.height=80;
+    const text=document.createElement("span");
+    text.textContent=name;
+    link.append(img,text);
+    nav.appendChild(link);
+  }
+  inner.append(heading,nav);
+  block.appendChild(inner);
+  const subscription=document.querySelector(".subscribe-form, form[aria-label*='newsletter' i], form[aria-label*='subscribe' i]");
+  const subSection=subscription?.closest("section");
+  const footer=document.querySelector("footer");
+  if(subSection && !subSection.contains(footer))subSection.insertAdjacentElement("afterend",block);
+  else if(footer)footer.insertAdjacentElement("beforebegin",block);
+  else(document.querySelector("main")||document.body).appendChild(block);
+  const stylesheet=document.createElement("link");
+  stylesheet.rel="stylesheet";
+  stylesheet.href=local("assets/strategy-footer.css");
+  document.head.appendChild(stylesheet);
+}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",installStrategyFooter,{once:true});
+else installStrategyFooter();
 const dividerScript=document.createElement("script");dividerScript.src=local("assets/section-dividers.js");dividerScript.defer=true;document.head.appendChild(dividerScript);
 })();
