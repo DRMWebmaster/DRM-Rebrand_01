@@ -130,6 +130,65 @@ function installReferenceFooter(){
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",installReferenceFooter,{once:true});
 else installReferenceFooter();
 
+
+/* Global audience-facing five-strategy drawer: fixed right edge at 55% viewport height. */
+function installSupportDrawer(){
+  if(document.getElementById("drm-support-drawer"))return;
+  const definitions=[
+    ["Prevention","Keeping people housed","prevention","shield"],
+    ["Dignity","Honoring every person","dignity","hands"],
+    ["Recovery","Supporting lasting change","recovery","heart"],
+    ["Readiness","Preparing for what's next","readiness","sprout"],
+    ["Housing","Building stability","housing","home"]
+  ];
+  const symbols={
+    shield:'<path d="M12 2 19 5v6c0 5-3 8-7 11-4-3-7-6-7-11V5l7-3Z"/><path d="m9 12 2 2 4-4"/>',
+    hands:'<path d="M20 12.5 13.5 19a2 2 0 0 1-2.8 0L4 12.3a4 4 0 0 1 5.7-5.6l2.3 2.2 2.3-2.2a4 4 0 0 1 5.7 5.8Z"/><path d="m9 12 3-3 3 3M10.5 15l3-3"/>',
+    heart:'<path d="M20.8 5.9a5.4 5.4 0 0 0-7.6 0L12 7l-1.2-1.1a5.4 5.4 0 0 0-7.6 7.6L12 21l8.8-7.5a5.4 5.4 0 0 0 0-7.6Z"/><path d="M6 12h3l2-3 2 6 2-3h3"/>',
+    sprout:'<path d="M12 22V12"/><path d="M12 16C7 16 4 13 4 8c5 0 8 3 8 8ZM12 12c0-5 3-8 8-8 0 5-3 8-8 8Z"/>',
+    home:'<path d="m3 11 9-8 9 8v9a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1v-9Z"/>'
+  };
+  const drawer=document.createElement("aside");
+  drawer.id="drm-support-drawer";
+  drawer.className="drm-support-drawer";
+  drawer.setAttribute("aria-label","Your support in action");
+  drawer.innerHTML='<div class="drm-support-panel" id="drm-support-panel" aria-hidden="true">'
+    +'<div class="drm-support-head"><div><span class="drm-support-kicker">YOUR SUPPORT IN ACTION</span><h2>Five connected ways to help.</h2></div>'
+    +'<button class="drm-support-close" type="button" aria-label="Close support panel">×</button></div>'
+    +'<p class="drm-support-intro">See how your support helps neighbors find stability.</p>'
+    +'<nav aria-label="Explore how we help" class="drm-support-links">'
+    +definitions.map(([title,description,slug,symbol])=>'<a href="'+local("strategies/"+slug+".html")+'" class="drm-support-link">'
+      +'<span class="drm-support-symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">'+symbols[symbol]+'</svg></span>'
+      +'<span class="drm-support-copy"><strong>'+title+'</strong><small>'+description+'</small></span>'
+      +'<span class="drm-support-chevron" aria-hidden="true">›</span></a>').join('')
+    +'</nav><a class="drm-support-cta" href="'+local("what-we-do.html")+'">Explore What We Do <span aria-hidden="true">↗</span></a></div>'
+    +'<button class="drm-support-tab" type="button" aria-expanded="false" aria-controls="drm-support-panel" aria-label="Open Your Support in Action panel">'
+    +'<span class="drm-support-tab-text">YOUR SUPPORT IN ACTION</span><span class="drm-support-tab-chevron" aria-hidden="true">‹</span></button>';
+  const style=document.createElement("style");
+  style.id="drm-support-drawer-style";
+  style.textContent="\n.drm-support-drawer{position:fixed;right:0;top:55%;transform:translateY(-50%);z-index:950;display:flex;align-items:center;max-height:94vh;font-family:Arial,sans-serif}\n.drm-support-drawer *{box-sizing:border-box}\n.drm-support-tab{display:flex;align-items:center;justify-content:center;gap:12px;writing-mode:vertical-rl;text-orientation:mixed;min-height:226px;padding:17px 11px;background:#202945;color:#fff;border:1px solid #46516b;border-right:0;border-radius:10px 0 0 10px;box-shadow:-3px 4px 16px #0003;cursor:pointer;font:700 12px/1.25 Arial,sans-serif;letter-spacing:.095em;white-space:nowrap}\n.drm-support-tab:hover,.drm-support-tab:focus-visible{background:#34405d}\n.drm-support-tab-chevron{color:#FFC845;font-size:24px;font-weight:400;line-height:1;transition:transform .2s}\n.drm-support-drawer.is-open .drm-support-tab-chevron{transform:rotate(180deg)}\n.drm-support-panel{width:310px;background:#202945;color:#fff;padding:23px 18px 20px;border-radius:10px 0 0 10px;box-shadow:-8px 7px 25px #0004;max-height:min(680px,90vh);overflow-y:auto;visibility:hidden;opacity:0;pointer-events:none;position:absolute;right:100%;transform:translateX(12px);transition:opacity .2s,transform .2s,visibility .2s}\n.drm-support-drawer.is-open .drm-support-panel{visibility:visible;opacity:1;pointer-events:auto;transform:translateX(0)}\n.drm-support-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}\n.drm-support-head h2{color:#fff!important;font:700 22px/1.18 Arial,sans-serif!important;letter-spacing:-.025em!important;margin:8px 0 0!important}\n.drm-support-kicker{display:block;color:#FFC845!important;font:700 11px/1.4 Arial,sans-serif!important;letter-spacing:.09em}\n.drm-support-close{width:29px;height:29px;flex:none;border:0;background:#37415c;color:#fff;font:24px/1 Arial,sans-serif;border-radius:5px;cursor:pointer}\n.drm-support-close:hover,.drm-support-close:focus-visible{background:#862633}\n.drm-support-intro{color:#dde4f0!important;font:14px/1.5 Arial,sans-serif!important;margin:10px 0 12px!important}\n.drm-support-links{display:flex;flex-direction:column}\n.drm-support-link{display:flex;gap:13px;align-items:center;padding:13px 0;color:#fff!important;text-decoration:none!important;border-bottom:1px solid #47516c}\n.drm-support-link:hover .drm-support-copy strong,.drm-support-link:focus-visible .drm-support-copy strong{color:#FFC845}\n.drm-support-symbol{display:flex;align-items:center;justify-content:center;flex:none;width:45px;height:45px;background:#36415e;border-radius:9px;color:#fff}\n.drm-support-symbol svg{display:block;width:23px;height:23px}\n.drm-support-copy{display:flex;flex-direction:column;flex:1;gap:4px;min-width:0}\n.drm-support-copy strong{color:#fff;font:700 16px/1.25 Arial,sans-serif}\n.drm-support-copy small{color:#d6dcea;font:400 11px/1.35 Arial,sans-serif}\n.drm-support-chevron{color:#FFC845;font:25px/1 Arial,sans-serif}\n.drm-support-cta{display:block;margin-top:16px;background:#FFC845;color:#202945!important;text-align:center;text-decoration:none!important;padding:12px 8px;font:700 12px/1.3 Arial,sans-serif;text-transform:uppercase;letter-spacing:.04em}\n.drm-support-cta:hover,.drm-support-cta:focus-visible{background:#62B1BD}\n@media(max-width:600px){.drm-support-tab{min-height:0;padding:13px 8px;font-size:10px;gap:6px}.drm-support-panel{width:min(310px,calc(100vw - 46px));max-height:80vh;padding:18px 14px}.drm-support-link{padding:9px 0}.drm-support-symbol{width:38px;height:38px}}\n@media(prefers-reduced-motion:reduce){.drm-support-panel,.drm-support-tab-chevron{transition:none}}\n";
+  document.head.appendChild(style);
+  document.body.appendChild(drawer);
+  const tab=drawer.querySelector(".drm-support-tab");
+  const panel=drawer.querySelector(".drm-support-panel");
+  const close=drawer.querySelector(".drm-support-close");
+  const setOpen=open=>{
+    drawer.classList.toggle("is-open",open);
+    tab.setAttribute("aria-expanded",String(open));
+    tab.setAttribute("aria-label",open?"Close Your Support in Action panel":"Open Your Support in Action panel");
+    panel.setAttribute("aria-hidden",String(!open));
+    if("inert" in panel)panel.inert=!open;
+    else panel.querySelectorAll("a,button").forEach(el=>{if(open)el.removeAttribute("tabindex");else el.setAttribute("tabindex","-1")});
+  };
+  setOpen(false);
+  tab.addEventListener("click",()=>setOpen(!drawer.classList.contains("is-open")));
+  close.addEventListener("click",()=>{setOpen(false);tab.focus()});
+  document.addEventListener("keydown",e=>{if(e.key==="Escape"&&drawer.classList.contains("is-open")){setOpen(false);tab.focus()}});
+  document.addEventListener("pointerdown",e=>{if(drawer.classList.contains("is-open")&&!drawer.contains(e.target))setOpen(false)});
+}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",installSupportDrawer,{once:true});
+else installSupportDrawer();
+
 /* Apply the shared Burgundy background to all Stay Connected signup sections.
    Match the heading so unrelated elements named subscribe are not restyled. */
 function styleStayConnectedSections(){
