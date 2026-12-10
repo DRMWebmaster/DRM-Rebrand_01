@@ -39,17 +39,14 @@ body{margin:0}
 .impact-page .ip-hero-photo{min-height:595px;background:#606b74 url('../assets/impact-hero.webp') center/cover no-repeat;position:relative}
 .impact-page .ip-hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:31px}
 
-/* Existing live-page mission introduction. */
-.impact-page .ip-purpose{background:#fff;padding:clamp(58px,6vw,89px) 0}
-.impact-page .ip-purpose .ip-wrap{display:grid;grid-template-columns:minmax(0,.37fr) minmax(0,.63fr);gap:55px;align-items:start}
-.impact-page .ip-purpose h2{font-size:clamp(29px,3.8vw,49px)}
-.impact-page .ip-purpose-copy{max-width:740px;font-size:19px;line-height:1.75}
-.impact-page .ip-purpose-copy p+p{margin-top:18px}
-
 /* Snapshot — clear period, two featured stats, then six equally weighted metrics. */
 .impact-page .ip-snapshot{background:var(--ip-paper)}
 .impact-page .ip-snapshot-top{display:flex;gap:30px;align-items:end;justify-content:space-between;margin-bottom:39px}
 .impact-page .ip-snapshot-top h2{margin:0}
+.impact-page .ip-snapshot-top>div:first-child{max-width:840px;min-width:0}
+.impact-page .ip-snapshot-intro{margin-top:23px;max-width:830px}
+.impact-page .ip-snapshot-intro p{font-size:19px;line-height:1.7}
+.impact-page .ip-snapshot-intro p+p{margin-top:17px}
 .impact-page .ip-snapshot-period{border-left:4px solid var(--ip-water);padding:4px 0 4px 16px;flex-shrink:0;font-size:15px;color:#50596a;line-height:1.55}
 .impact-page .ip-top-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-bottom:18px}
 .impact-page .ip-top-stat{padding:35px clamp(27px,3.2vw,50px) 37px;min-height:245px;display:flex;flex-direction:column;justify-content:flex-end;background:var(--ip-navy);color:#fff;position:relative}
@@ -118,7 +115,6 @@ body{margin:0}
 @media(max-width:960px){
   .impact-page .ip-hero{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}
   .impact-page .ip-hero-copy{padding-left:30px;padding-right:30px}
-  .impact-page .ip-purpose .ip-wrap{gap:30px}
   .impact-page .ip-story-copy{padding:45px 32px}
 }
 @media(max-width:760px){
@@ -127,7 +123,6 @@ body{margin:0}
   .impact-page .ip-hero{grid-template-columns:1fr}
   .impact-page .ip-hero-copy{padding:72px 24px 75px}
   .impact-page .ip-hero-photo{min-height:270px}
-  .impact-page .ip-purpose .ip-wrap{grid-template-columns:1fr;gap:23px}
   .impact-page .ip-snapshot-top{align-items:flex-start;flex-direction:column;gap:16px}
   .impact-page .ip-top-stats{grid-template-columns:1fr}
   .impact-page .ip-top-stat{min-height:210px}
