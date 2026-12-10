@@ -71,6 +71,9 @@
  .mv-values-stage{margin:8px auto 0}
 }
 @media(min-width:720px){
+ /* Desktop/tablet artwork is informational, not an interactive control. */
+ .mv-values-hit{display:none}
+ .mv-values-stage{touch-action:auto}
  .mv-values .mv-values-wrap{width:min(1200px,calc(100% - 48px))}
  .mv-values-mobile-ui{display:none}
  .mv-values-outcomes{margin:6px auto 0;gap:28px}
