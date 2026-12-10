@@ -51,10 +51,9 @@
 .mv-values-mobile-nav>button:hover,.mv-values-mobile-nav>button:focus-visible{background:#FFC845}
 .mv-values-mobile-status{flex:1;min-width:0;text-align:center}
 .mv-values-mobile-label{font-size:clamp(19px,5vw,25px);font-weight:800;line-height:1.2}
-.mv-values-mobile-count{font-size:12px;line-height:1.5;letter-spacing:.08em;color:#566277;text-transform:uppercase}
 .mv-values-dots{display:flex;gap:14px;justify-content:center;align-items:center;margin:16px auto 0}
-.mv-values-dots button{width:15px;height:15px;border-radius:50%;border:0;background:var(--petal-color);opacity:.45;padding:0;cursor:pointer}
-.mv-values-dots button[aria-current="true"]{opacity:1;outline:2px solid #202945;outline-offset:3px}
+.mv-values-dots button{width:15px;height:15px;border-radius:50%;border:0;background:#D1D5DB;opacity:1;padding:0;cursor:pointer}
+.mv-values-dots button[aria-current="true"]{outline:2px solid #202945;outline-offset:3px}
 .mv-values-dots button:focus-visible{outline:3px solid #862633;outline-offset:4px}
 .mv-values-outcomes{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:12px;max-width:780px;margin:15px auto 0}
 .mv-values-outcome{display:flex;align-items:center;justify-content:center;gap:10px;min-width:0;text-align:left;font-size:clamp(13px,3vw,19px);font-weight:800;line-height:1.25;color:#202945}
@@ -149,15 +148,15 @@ and the life everlasting.</p>
 <div class="mv-values-mobile-ui">
 <div class="mv-values-mobile-nav" role="group" aria-label="Browse our core values">
 <button type="button" class="mv-values-prev" aria-label="Previous core value">‹</button>
-<div class="mv-values-mobile-status" aria-live="polite" aria-atomic="true"><div class="mv-values-mobile-label">Innovation</div><div class="mv-values-mobile-count">3 of 5</div></div>
+<div class="mv-values-mobile-status" aria-live="polite" aria-atomic="true"><div class="mv-values-mobile-label">Innovation</div></div>
 <button type="button" class="mv-values-next" aria-label="Next core value">›</button>
 </div>
 <div class="mv-values-dots" role="group" aria-label="Select a core value">
-<button type="button" data-value="faith" style="--petal-color:#b6c8e1" aria-label="Faith" aria-current="false"></button>
-<button type="button" data-value="trust" style="--petal-color:#62B1BD" aria-label="Trust" aria-current="false"></button>
-<button type="button" data-value="innovation" style="--petal-color:#FFC845" aria-label="Innovation" aria-current="true"></button>
-<button type="button" data-value="dignity" style="--petal-color:#b6d0ac" aria-label="Dignity" aria-current="false"></button>
-<button type="button" data-value="transformation" style="--petal-color:#e6bcc7" aria-label="Transformation" aria-current="false"></button>
+<button type="button" data-value="faith" aria-label="Faith" aria-current="false"></button>
+<button type="button" data-value="trust" aria-label="Trust" aria-current="false"></button>
+<button type="button" data-value="innovation" aria-label="Innovation" aria-current="true"></button>
+<button type="button" data-value="dignity" aria-label="Dignity" aria-current="false"></button>
+<button type="button" data-value="transformation" aria-label="Transformation" aria-current="false"></button>
 </div>
 </div>
 <div class="mv-values-outcomes">
@@ -185,7 +184,6 @@ const dots=Array.from(root.querySelectorAll(".mv-values-dots button"));
 const prev=root.querySelector(".mv-values-prev");
 const next=root.querySelector(".mv-values-next");
 const label=root.querySelector(".mv-values-mobile-label");
-const count=root.querySelector(".mv-values-mobile-count");
 const stage=root.querySelector(".mv-values-stage");
 const mobile=window.matchMedia("(max-width:719px)");
 let current=2;
@@ -200,7 +198,6 @@ function select(index){
  hits.forEach(button=>button.setAttribute("aria-pressed",String(button.dataset.value===value)));
  dots.forEach(button=>button.setAttribute("aria-current",String(button.dataset.value===value)));
  label.textContent=value.charAt(0).toUpperCase()+value.slice(1);
- count.textContent=(current+1)+" of "+values.length;
 }
 hits.forEach(button=>button.addEventListener("click",()=>select(values.indexOf(button.dataset.value))));
 dots.forEach(button=>button.addEventListener("click",()=>select(values.indexOf(button.dataset.value))));
