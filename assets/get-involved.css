@@ -84,20 +84,19 @@ body{margin:0;background:#fff;color:var(--gi-ink);font-family:Arial,Helvetica,sa
 .gi-impact__stat span{font-size:14px;line-height:1.4;letter-spacing:.045em;display:block;text-transform:uppercase;margin-top:10px}
 .gi-impact__source{font-size:13px!important;margin:17px 0 0!important;color:#c6ccda!important}
 
-/* The exact homepage stories carousel is reused here; only photographs remain gray placeholders. */
-.gi-page .drm-stories-carousel{position:relative;background:var(--gi-navy);color:#fff;isolation:isolate}
-.gi-page .drm-stories-carousel .eyebrow{color:var(--gi-yellow);font-size:15px;letter-spacing:.11em;font-weight:400!important;text-transform:uppercase}
-.gi-page .drm-stories-carousel__top h2{color:#fff}
-.gi-page .drm-stories-carousel__intro{color:#e2e6ee}
-.gi-page .drm-portrait-card__photo{background:#666}
-.gi-page .drm-portrait-card__photo img{display:none!important}
-.gi-page .drm-portrait-card__initial{display:none}
-.gi-page .drm-portrait-card__photo::after{content:"STORY PHOTO";position:absolute;top:25%;left:0;width:100%;text-align:center;padding:0 20px;color:#fff;font-size:17px;font-weight:400;letter-spacing:.09em}
-.gi-page .drm-portrait-card__read{font-weight:400!important}
-.gi-page .drm-story-mountain{position:absolute;left:0;width:100%;height:49px;pointer-events:none;z-index:2;color:var(--gi-paper);overflow:hidden;line-height:0}
+/* Homepage stories: reuse full-bleed image, overlay and Kadence mountain dividers.
+   The neighboring impact module remains a split image/content layout; dividers belong
+   to this full-background stories section, not to the split impact module. */
+.gi-page .drm-stories-carousel{position:relative;isolation:isolate;background:#fff;color:#fff}
+.gi-page .drm-stories-carousel :is(h2,p){color:#fff!important}
+.gi-page .drm-stories-carousel .eyebrow{color:#FFC845!important;font-size:15px;letter-spacing:.11em;font-weight:400!important;text-transform:uppercase}
+.gi-page .drm-stories-carousel__intro{color:#fff!important}
+.gi-page .drm-story-section::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(rgba(32,41,69,.6),rgba(32,41,69,.6)),url("https://denverrescuemission.org/wp-content/uploads/2025/12/2512_DRM_Home_Impact-Stats_bg_03.webp");background-size:cover;background-position:50% 80%;background-repeat:no-repeat;opacity:1}
+.gi-page .drm-story-mountain{position:absolute;left:0;width:100%;height:55px;pointer-events:none;z-index:2;color:#F3F1EF;overflow:hidden;line-height:0}
 .gi-page .drm-story-mountain svg{display:block;width:100%;height:100%;fill:currentColor}
-.gi-page .drm-story-mountain--top{top:0;transform:rotate(180deg);color:var(--gi-navy)}
-.gi-page .drm-story-mountain--bottom{bottom:0;color:var(--gi-navy)}
+.gi-page .drm-story-mountain--top{top:0;transform:rotate(180deg);color:#F3F1EF}
+.gi-page .drm-story-mountain--bottom{bottom:0;color:#FFFFFF}
+@media(max-width:700px){.gi-page .drm-story-mountain{height:30px}}
 
 /* Reused homepage portrait-led stories carousel. */
 .gi-page .drm-stories-carousel{padding:clamp(74px,8vw,120px) 0!important;overflow:hidden}
