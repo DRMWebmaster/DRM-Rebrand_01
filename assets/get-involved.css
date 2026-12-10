@@ -1,5 +1,5 @@
 /* Get Involved — DRM rebrand 1.1
-   Follows shared website brand standards; all photographs intentionally placeholder gray.
+   Follows shared website brand standards; uses Mission-hosted photography with consistent responsive cropping.
    The stories carousel styles originate from the existing homepage component.
 */
 :root{--gi-navy:#202945;--gi-red:#862633;--gi-water:#62B1BD;--gi-yellow:#FFC845;--gi-paper:#F3F1EF;--gi-ink:#202945;--gi-gray:#666}
@@ -209,3 +209,23 @@ body{margin:0;background:#fff;color:var(--gi-ink);font-family:Arial,Helvetica,sa
   .gi-impact__stat strong{font-size:38px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.gi-page .gi-button{transition:none}}
+
+/* Mission-hosted photography: preserve the existing image panel proportions. */
+.gi-page .gi-photo--real{display:block;position:relative;overflow:hidden;background:#666}
+.gi-page .gi-photo--real img{display:block;width:100%;height:100%;position:absolute;inset:0;object-fit:cover;object-position:center}
+.gi-page .gi-hero__image img{object-position:center 38%}
+.gi-page .gi-option__image img{object-position:center 35%}
+.gi-page .gi-impact__image img{object-position:center 35%}
+.gi-options__intro{max-width:910px;font-size:19px;line-height:1.65;margin:0 0 35px!important}
+.gi-options h2{max-width:920px;margin-bottom:20px}
+/* Fold the six-icon quick navigation into the navy involvement section. */
+.gi-statement{padding-bottom:clamp(48px,5vw,75px)}
+.gi-statement p{margin-bottom:38px}
+.gi-statement .gi-pathways{width:100%;margin-top:25px}
+.gi-statement .gi-pathways .gi-wide{width:min(1280px,100%);padding:22px 0 0}
+.gi-statement .gi-pathway{border-color:#748099}
+/* Ensure the full-width stories image always paints above the section background. */
+.gi-page .drm-story-section{background:var(--gi-navy)!important;position:relative;isolation:isolate}
+.gi-page .drm-story-section::before{z-index:0!important}
+.gi-page .drm-stories-carousel__wrap{position:relative;z-index:1}
+.gi-page .drm-story-mountain{z-index:2}
