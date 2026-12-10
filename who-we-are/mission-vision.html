@@ -22,24 +22,68 @@
 @media(max-width:750px){.mv-hero{background-position:29% center;background-image:linear-gradient(90deg,rgba(32,41,69,.82),rgba(32,41,69,.82)),url("../assets/mission-vision-hero.webp")}.mv-hero .wrap{margin:0 auto;max-width:calc(100% - 40px)}.mv-principles,.mv-faith-layout{grid-template-columns:1fr}.mv-faith-intro{position:static}.mv-hero{padding:80px 0 100px}.mv-principle{grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr)}.mv-principle-content{padding:22px}.mv-principle-photo{min-height:270px}.mv-section{padding:66px 0}}
 @media(max-width:540px){.mv-principle{grid-template-columns:1fr}.mv-principle-photo{height:220px;min-height:0}.mv-principle-content{padding:24px}}
 
-/* Core Values: interlocking organizational focus and guest impact, with values surrounding both. */
-.mv-values{background:#F3F1EF;overflow:hidden}
-.mv-values-heading{max-width:790px}
-.mv-values-heading p{font-size:clamp(18px,1.8vw,21px);line-height:1.6;margin:0;color:#38445c}
-.mv-values-composition{padding:22px 0 0}
-.mv-values-graphic{position:relative;isolation:isolate;width:min(100%,1000px);height:560px;margin:0 auto}
-.mv-values-circle{position:absolute;top:100px;width:390px;height:390px;border-radius:50%;display:grid;place-items:center;text-align:center;padding:55px;color:#fff;font-size:clamp(21px,2.4vw,28px);font-weight:800;line-height:1.18;letter-spacing:-.025em}
-.mv-values-excellence{left:calc(50% - 345px);background:#202945}
-.mv-values-impact{left:calc(50% - 45px);background:#7796c5}
-.mv-values-excellence span{position:relative;z-index:2;transform:translateX(-49px)}
-.mv-values-impact span{position:relative;z-index:2;transform:translateX(49px)}
-.mv-values-overlap{position:absolute;top:100px;left:calc(50% - 45px);width:90px;height:390px;background:#202945;opacity:.23;border-radius:50%;clip-path:ellipse(50% 50% at 50% 50%);pointer-events:none}
-.mv-value{position:absolute;z-index:3;display:inline-block;border:1px solid #d1d3d7;background:#fff;color:#202945;padding:12px 21px;font-size:15px;line-height:1.2;font-weight:800;letter-spacing:.07em;text-transform:uppercase;box-shadow:0 8px 26px rgba(32,41,69,.09)}
-.mv-value::before{content:"";position:absolute;width:9px;height:9px;border-radius:50%;background:#FFC845;top:50%;left:-5px;transform:translateY(-50%)}
-.mv-value-faith{top:47px;left:19%}.mv-value-trust{top:290px;left:2%}.mv-value-innovation{bottom:22px;left:19%}.mv-value-dignity{bottom:22px;right:19%}.mv-value-transformation{top:290px;right:0}
-.mv-values-caption{font-size:17px;text-align:center;color:#4a5263;margin:0 auto;max-width:670px;line-height:1.5}
-@media(max-width:900px){.mv-values-graphic{height:500px}.mv-values-circle{width:320px;height:320px;top:100px}.mv-values-excellence{left:calc(50% - 280px)}.mv-values-impact{left:calc(50% - 40px)}.mv-values-overlap{top:100px;left:calc(50% - 40px);height:320px;width:80px}.mv-values-circle span{font-size:22px}.mv-values-excellence span{transform:translateX(-35px)}.mv-values-impact span{transform:translateX(35px)}.mv-value{font-size:13px;padding:10px 13px}.mv-value-faith{left:12%}.mv-value-trust{left:0}.mv-value-innovation{left:10%}.mv-value-dignity{right:10%}.mv-value-transformation{right:0}}
-@media(max-width:650px){.mv-values-graphic{height:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding-top:20px}.mv-values-circle{position:relative;top:auto;left:auto;width:100%;height:auto;aspect-ratio:1/1;padding:14px;font-size:17px;line-height:1.25}.mv-values-circle span,.mv-values-excellence span,.mv-values-impact span{font-size:clamp(15px,3.7vw,21px);transform:none}.mv-values-circle.mv-values-impact{margin-left:-12px;width:calc(100% + 12px)}.mv-values-overlap{display:none}.mv-value{position:relative;top:auto;left:auto;right:auto;bottom:auto;text-align:center;padding:13px 7px;font-size:12px;box-shadow:none}.mv-value::before{display:none}.mv-value-transformation{grid-column:1/-1}.mv-values-caption{margin-top:20px;font-size:15px}}
+/* Core Values — responsive sunrise bloom. Mobile-first interactive composition. */
+.mv-values{background:#fbf7f0;color:#202945;overflow:hidden}
+.mv-values .mv-values-wrap{width:min(1200px,calc(100% - 32px));margin:auto}
+.mv-values-heading{text-align:center;max-width:920px;margin:0 auto 20px}
+.mv-values-heading .eyebrow{color:#862633!important;font-size:clamp(13px,1.1vw,16px);letter-spacing:.16em;text-transform:uppercase}
+.mv-values-heading .mv-values-rule{width:70px;height:5px;background:#FFC845;margin:0 auto 22px}
+.mv-values-heading h2{font-size:clamp(34px,4.5vw,60px);margin:13px 0 16px;letter-spacing:-.04em}
+.mv-values-heading p{font-size:clamp(17px,1.8vw,21px);line-height:1.6;max-width:840px;margin:0 auto;color:#202945}
+.mv-values-art{position:relative;max-width:1050px;margin:18px auto 0}
+.mv-values-art svg{display:block;width:100%;height:auto;overflow:visible}
+.mv-values-art .mv-petal{transition:opacity .22s ease,filter .22s ease}
+.mv-values-art .mv-petal.is-muted{opacity:.36}
+.mv-values-art .mv-petal.is-active{filter:drop-shadow(0 2px 5px rgba(32,41,69,.16))}
+.mv-values-art .mv-value-svg-label{font:800 23px Arial,sans-serif;fill:#202945;text-anchor:middle;letter-spacing:.008em}
+.mv-values-art .mv-value-svg-icon{stroke:#202945;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;fill:none}
+.mv-values-art .mv-petal-glow{opacity:.28}
+.mv-values-art .mv-value-svg-label,.mv-values-art .mv-value-svg-icon{display:none}
+.mv-values-art .mv-mountain-detail{fill:#f4f5f5;opacity:.85}
+.mv-values-art .mv-petal-hit{position:absolute;z-index:2;width:44px;height:44px;min-height:44px;transform:translate(-50%,-50%);background:transparent;border:0;border-radius:50%;padding:0;cursor:pointer}
+.mv-values-art .mv-petal-hit:focus-visible{outline:3px solid #862633;outline-offset:2px;background:#ffffffa6}
+.mv-values-art .mv-petal-hit[data-value="faith"]{left:22%;top:55%}
+.mv-values-art .mv-petal-hit[data-value="trust"]{left:35%;top:36%}
+.mv-values-art .mv-petal-hit[data-value="innovation"]{left:50%;top:29%}
+.mv-values-art .mv-petal-hit[data-value="dignity"]{left:65%;top:36%}
+.mv-values-art .mv-petal-hit[data-value="transformation"]{left:79%;top:55%}
+.mv-values-mobile-nav{display:flex;align-items:center;justify-content:center;gap:12px;max-width:420px;margin:8px auto 20px}
+.mv-values-mobile-nav>button{display:grid;place-items:center;flex:none;width:48px;height:48px;cursor:pointer;background:#fff;border:2px solid #202945;border-radius:50%;color:#202945;font-size:27px;line-height:1}
+.mv-values-mobile-nav>button:hover,.mv-values-mobile-nav>button:focus-visible{background:#FFC845}
+.mv-values-active{display:flex;flex-direction:column;align-items:center;gap:5px;flex:1;min-width:0}
+.mv-values-active .mv-values-active-label{font-size:clamp(20px,5vw,25px);color:#202945;font-weight:800}
+.mv-values-active .mv-values-count{font-size:12px;color:#566277;letter-spacing:.09em;text-transform:uppercase}
+.mv-values-dots{display:flex;align-items:center;justify-content:center;gap:12px;margin:0 0 30px}
+.mv-values-dots button{width:15px;height:15px;border:0;border-radius:50%;cursor:pointer;padding:0;background:var(--petal-color);opacity:.45}
+.mv-values-dots button[aria-current="true"]{opacity:1;outline:2px solid #202945;outline-offset:3px}
+.mv-values-outcomes{display:grid;grid-template-columns:1fr 1fr;align-items:center;max-width:780px;margin:20px auto 0;gap:12px}
+.mv-values-outcome{display:flex;align-items:center;justify-content:center;gap:10px;text-align:left;min-width:0;font-size:clamp(13px,3vw,19px);font-weight:800;line-height:1.25;color:#202945}
+.mv-values-outcome svg{width:34px;height:34px;flex:none;color:#202945}
+.mv-values-outcome+.mv-values-outcome{border-left:2px solid #FFC845;padding-left:12px}
+@media(min-width:720px){
+ .mv-values .mv-values-wrap{width:min(1200px,calc(100% - 48px))}
+ .mv-values-heading{margin-bottom:2px}
+ .mv-values-art{margin-top:0}
+ .mv-values-art .mv-value-svg-label,.mv-values-art .mv-value-svg-icon{display:block}
+ .mv-values-mobile-nav,.mv-values-dots{display:none}
+ .mv-values-art .mv-petal-hit{width:110px;height:110px}
+ .mv-values-art .mv-petal-hit:hover{outline:2px dashed #202945;outline-offset:0}
+ .mv-values-outcomes{gap:28px;margin-top:4px}
+ .mv-values-outcome{gap:17px}
+ .mv-values-outcome svg{width:46px;height:46px}
+ .mv-values-outcome+.mv-values-outcome{padding-left:28px}
+}
+@media(max-width:420px){
+ .mv-values{padding:68px 0!important}
+ .mv-values .mv-values-wrap{width:calc(100% - 24px)}
+ .mv-values-heading h2{font-size:34px}
+ .mv-values-art{margin-top:16px}
+ .mv-values-outcomes{gap:8px}
+ .mv-values-outcome{gap:6px}
+ .mv-values-outcome svg{width:28px;height:28px}
+ .mv-values-outcome+.mv-values-outcome{padding-left:10px}
+}
+@media(prefers-reduced-motion:reduce){.mv-values-art .mv-petal{transition:none}}
 </style></head><body><a href="#main" style="position:absolute;left:-9999px" onfocus="this.style.left='12px'">Skip to content</a><header><div class="wide"><a class="brand" href="../index.html">DENVER RESCUE MISSION</a><nav aria-label="Primary"><a href="../what-we-do.html">What We Do</a><a href="../who-we-are.html">Who We Are</a><a href="../get-involved.html">Get Involved</a><a href="../ways-to-give.html">Ways to Give</a><a href="../get-help.html">Get Help</a></nav><a class="action" href="https://denverrescuemission.org/ways-to-give/">Donate Now</a></div></header><main id="main">
 <section class="hero mv-hero" aria-labelledby="mv-title"><div class="wrap">
 <div class="eyebrow">Who We Are / Our Mission</div>
@@ -81,21 +125,104 @@ the resurrection of the body,<br>
 and the life everlasting.</p>
 </div></div></section>
 <section class="mv-section mv-values" id="core-values" aria-labelledby="mv-values-title">
-<div class="wrap">
-  <div class="mv-values-heading"><div class="eyebrow">What guides us</div><h2 id="mv-values-title">Our Core Values</h2><p>Our values shape the choices we make, the way we work together, and how we serve each person who comes through our doors.</p></div>
-  <div class="mv-values-composition">
-    <div class="mv-values-graphic" aria-label="Organizational Excellence and Guest-Focused Impact overlap, guided by five core values: Faith, Trust, Innovation, Dignity, and Transformation.">
-      <div class="mv-values-circle mv-values-excellence"><span>Organizational<br>Excellence</span></div>
-      <div class="mv-values-circle mv-values-impact"><span>Guest-Focused<br>Impact</span></div>
-      <div class="mv-values-overlap" aria-hidden="true"></div>
-      <span class="mv-value mv-value-faith">Faith</span>
-      <span class="mv-value mv-value-trust">Trust</span>
-      <span class="mv-value mv-value-innovation">Innovation</span>
-      <span class="mv-value mv-value-dignity">Dignity</span>
-      <span class="mv-value mv-value-transformation">Transformation</span>
-    </div>
-    <p class="mv-values-caption">Five guiding values. One shared commitment to excellence and meaningful impact.</p>
-  </div>
+<div class="mv-values-wrap">
+<div class="mv-values-heading">
+ <div class="mv-values-rule" aria-hidden="true"></div>
+ <div class="eyebrow">Our Core Values</div>
+ <h2 id="mv-values-title">What guides our work</h2>
+ <p>These principles shape how we work, serve and grow, influencing Organizational Excellence and Guest-Focused Impact.</p>
+</div>
+<div class="mv-values-art" role="group" aria-label="Five core values illustrated as petals around a sunrise: Faith, Trust, Innovation, Dignity and Transformation.">
+<svg viewBox="0 0 1000 490" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+ <defs>
+  <linearGradient id="mv-faith-fill" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#c3d2e7"/><stop offset="1" stop-color="#e8edf5"/></linearGradient>
+  <linearGradient id="mv-trust-fill" x1="0" y1="0" x2=".85" y2="1"><stop stop-color="#9ed3d4"/><stop offset="1" stop-color="#65b6bd"/></linearGradient>
+  <linearGradient id="mv-innovation-fill" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffdf8d"/><stop offset="1" stop-color="#ffbd3b"/></linearGradient>
+  <linearGradient id="mv-dignity-fill" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#d5e5c9"/><stop offset="1" stop-color="#aac89c"/></linearGradient>
+  <linearGradient id="mv-transformation-fill" x1="0" y1="0" x2=".9" y2="1"><stop stop-color="#f0d4db"/><stop offset="1" stop-color="#e5b9c6"/></linearGradient>
+  <linearGradient id="mv-sun-fill" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffdb6b"/><stop offset="1" stop-color="#ffb924"/></linearGradient>
+ </defs>
+ <!-- Petal shapes: same flowers across desktop and mobile. -->
+ <g class="mv-petal" data-petal="faith"><path d="M458 393 C345 330 241 405 132 354 C56 316 29 239 81 216 C159 179 332 227 458 393Z" fill="url(#mv-faith-fill)" stroke="#fbf7f0" stroke-width="9"/><path class="mv-petal-glow" d="M458 393 C320 355 220 358 132 354 C235 329 340 353 458 393Z" fill="#7c93b8"/></g>
+ <g class="mv-petal" data-petal="trust"><path d="M470 395 C377 355 312 291 295 209 C282 148 303 81 330 75 C402 65 453 212 470 395Z" fill="url(#mv-trust-fill)" stroke="#fbf7f0" stroke-width="9"/><path class="mv-petal-glow" d="M470 395 C395 340 342 294 295 209 C338 305 394 328 470 395Z" fill="#358992"/></g>
+ <g class="mv-petal" data-petal="innovation"><path d="M500 396 C435 324 425 198 452 115 C469 64 494 33 500 30 C511 33 541 65 556 115 C580 211 567 326 500 396Z" fill="url(#mv-innovation-fill)" stroke="#fbf7f0" stroke-width="9"/><path class="mv-petal-glow" d="M500 396 C466 337 461 264 469 198 C470 284 485 339 500 396Z" fill="#e7a22f"/><path class="mv-petal-glow" d="M500 396 C534 337 539 264 531 198 C530 284 515 339 500 396Z" fill="#e7a22f"/></g>
+ <g class="mv-petal" data-petal="dignity"><path d="M530 395 C623 355 688 291 705 209 C718 148 697 81 670 75 C598 65 547 212 530 395Z" fill="url(#mv-dignity-fill)" stroke="#fbf7f0" stroke-width="9"/><path class="mv-petal-glow" d="M530 395 C605 340 658 294 705 209 C662 305 606 328 530 395Z" fill="#86a87a"/></g>
+ <g class="mv-petal" data-petal="transformation"><path d="M542 393 C655 330 759 405 868 354 C944 316 971 239 919 216 C841 179 668 227 542 393Z" fill="url(#mv-transformation-fill)" stroke="#fbf7f0" stroke-width="9"/><path class="mv-petal-glow" d="M542 393 C680 355 780 358 868 354 C765 329 660 353 542 393Z" fill="#ce9ba9"/></g>
+ <!-- Icons and petal labels appear on larger screens. -->
+ <g class="mv-value-svg-icon" transform="translate(205 280)"><path d="M0 -27 V27 M-19 -8 H19"/></g>
+ <text class="mv-value-svg-label" x="205" y="346">FAITH</text>
+ <g class="mv-value-svg-icon" transform="translate(360 174) scale(.8)"><path d="M-35 2 L-18 -13 L-4 -4 L8 -12 L28 0 L36 9 L11 29 L-7 21 L-20 29 L-35 12Z"/><path d="M-15 7 L5 21 M-6 0 L15 13 M4 -7 L24 6"/></g>
+ <text class="mv-value-svg-label" x="360" y="242">TRUST</text>
+ <g class="mv-value-svg-icon" transform="translate(500 139)"><path d="M-21 -12 A26 26 0 1 1 21 -12 Q15 0 10 8 V19 H-10 V8 Q-15 0 -21 -12Z M-10 28 H10 M-7 35 H7 M0 -46 V-57 M-39 -32 L-46 -39 M39 -32 L46 -39 M-49 0 H-57 M49 0 H57"/></g>
+ <text class="mv-value-svg-label" x="500" y="235">INNOVATION</text>
+ <g class="mv-value-svg-icon" transform="translate(640 172)"><path d="M0 29 C-12 18 -34 5 -34 -13 A19 19 0 0 1 0 -24 A19 19 0 0 1 34 -13 C34 5 12 18 0 29Z"/></g>
+ <text class="mv-value-svg-label" x="640" y="242">DIGNITY</text>
+ <g class="mv-value-svg-icon" transform="translate(795 282)"><path d="M0 26 V-6 M0 10 C-35 10 -36 -19 -34 -28 C-14 -29 -2 -17 0 10Z M0 10 C35 10 36 -19 34 -28 C14 -29 2 -17 0 10Z"/></g>
+ <text class="mv-value-svg-label" x="795" y="346" style="font-size:19px">TRANSFORMATION</text>
+ <!-- Central rising sun and the thin Colorado-style mountain horizon. -->
+ <path d="M424 412 A76 76 0 0 1 576 412Z" fill="url(#mv-sun-fill)" stroke="#fbf7f0" stroke-width="8"/>
+ <path d="M20 446 L145 416 L217 426 L311 372 L358 400 L410 389 L498 429 L581 397 L642 414 L716 371 L795 416 L873 405 L980 448Z" fill="#607fa7"/>
+ <path d="M145 416 L217 426 L311 372 L358 400 L410 389 L498 429 L581 397 L642 414 L716 371 L795 416 L873 405 L980 448 L980 454 L20 454Z" fill="#45678f" opacity=".68"/>
+ <path class="mv-mountain-detail" d="M275 391 L311 372 L343 391 L324 383 L310 390 L300 383Z M686 387 L716 371 L754 393 L727 384 L716 392 L706 384Z"/>
+</svg>
+<button type="button" class="mv-petal-hit" data-value="faith" aria-label="Select Faith" aria-pressed="false"></button>
+<button type="button" class="mv-petal-hit" data-value="trust" aria-label="Select Trust" aria-pressed="false"></button>
+<button type="button" class="mv-petal-hit" data-value="innovation" aria-label="Select Innovation" aria-pressed="true"></button>
+<button type="button" class="mv-petal-hit" data-value="dignity" aria-label="Select Dignity" aria-pressed="false"></button>
+<button type="button" class="mv-petal-hit" data-value="transformation" aria-label="Select Transformation" aria-pressed="false"></button>
+</div>
+<div class="mv-values-mobile-nav" role="group" aria-label="Browse our core values">
+<button type="button" class="mv-values-prev" aria-label="Previous core value">‹</button>
+<div class="mv-values-active" aria-live="polite" aria-atomic="true"><span class="mv-values-active-label">Innovation</span><span class="mv-values-count">3 of 5</span></div>
+<button type="button" class="mv-values-next" aria-label="Next core value">›</button>
+</div>
+<div class="mv-values-dots" role="group" aria-label="Select a core value">
+<button type="button" data-value="faith" style="--petal-color:#b6c8e1" aria-label="Faith" aria-current="false"></button>
+<button type="button" data-value="trust" style="--petal-color:#62B1BD" aria-label="Trust" aria-current="false"></button>
+<button type="button" data-value="innovation" style="--petal-color:#FFC845" aria-label="Innovation" aria-current="true"></button>
+<button type="button" data-value="dignity" style="--petal-color:#b6d0ac" aria-label="Dignity" aria-current="false"></button>
+<button type="button" data-value="transformation" style="--petal-color:#e6bcc7" aria-label="Transformation" aria-current="false"></button>
+</div>
+<div class="mv-values-outcomes">
+<div class="mv-values-outcome">
+<svg viewBox="0 0 48 48" fill="currentColor" aria-hidden="true"><rect x="5" y="32" width="7" height="11"/><rect x="16" y="25" width="7" height="18"/><rect x="27" y="16" width="7" height="27"/><rect x="38" y="6" width="7" height="37"/></svg>
+<span>Organizational<br>Excellence</span>
+</div>
+<div class="mv-values-outcome">
+<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="15" r="7"/><circle cx="9" cy="20" r="5"/><circle cx="39" cy="20" r="5"/><path d="M12 43v-5c0-8 5-13 12-13s12 5 12 13v5M2 41v-5c0-6 4-9 9-9M46 41v-5c0-6-4-9-9-9"/></svg>
+<span>Guest-Focused<br>Impact</span>
+</div>
+</div>
 </div>
 </section>
+<script id="mv-core-values-interaction">
+(function(){
+ const root=document.getElementById("core-values");
+ if(!root)return;
+ const names=["faith","trust","innovation","dignity","transformation"];
+ const petals=[...root.querySelectorAll(".mv-petal")];
+ const hits=[...root.querySelectorAll(".mv-petal-hit")];
+ const dots=[...root.querySelectorAll(".mv-values-dots button")];
+ const label=root.querySelector(".mv-values-active-label");
+ const counter=root.querySelector(".mv-values-count");
+ let active=2;
+ function select(index){
+  active=(index+names.length)%names.length;
+  petals.forEach((petal,i)=>{petal.classList.toggle("is-muted",i!==active);petal.classList.toggle("is-active",i===active)});
+  hits.forEach((hit,i)=>hit.setAttribute("aria-pressed",String(i===active)));
+  dots.forEach((dot,i)=>dot.setAttribute("aria-current",String(i===active)));
+  label.textContent=names[active][0].toUpperCase()+names[active].slice(1);
+  counter.textContent=(active+1)+" of "+names.length;
+ }
+ hits.forEach((button,i)=>button.addEventListener("click",()=>select(i)));
+ dots.forEach((button,i)=>button.addEventListener("click",()=>select(i)));
+ root.querySelector(".mv-values-prev").addEventListener("click",()=>select(active-1));
+ root.querySelector(".mv-values-next").addEventListener("click",()=>select(active+1));
+ const figure=root.querySelector(".mv-values-art");
+ let touchX=null;
+ figure.addEventListener("touchstart",event=>{if(event.changedTouches.length===1)touchX=event.changedTouches[0].clientX},{passive:true});
+ figure.addEventListener("touchend",event=>{if(touchX===null)return;const delta=event.changedTouches[0].clientX-touchX;touchX=null;if(Math.abs(delta)>45)select(active+(delta<0?1:-1))},{passive:true});
+ select(active);
+})();
+</script>
 <section class="mv-related" aria-labelledby="mv-related-title"><div class="mv-related-mountains" aria-hidden="true"><svg viewBox="0 0 1000 100" preserveAspectRatio="none"><path d="M1000,50l-182.69,-45.286l-292.031,61.197l-190.875,-41.075l-143.748,28.794l-190.656,-23.63l0,70l1000,0l0,-50Z" style="opacity:0.4"></path><path d="M1000,57l-152.781,-22.589l-214.383,19.81l-159.318,-21.471l-177.44,25.875l-192.722,5.627l-103.356,-27.275l0,63.023l1000,0l0,-43Z"></path></svg></div><div class="wrap"><div class="mv-related-inner"><div class="eyebrow">Our mission in action</div><h2 id="mv-related-title">How your support helps end homelessness.</h2><p>Your generosity makes more than a single moment of help possible. Through five connected strategies, Denver Rescue Mission meets immediate needs, builds relationships and helps people move toward lasting stability.</p><a class="mv-primary-link" href="../what-we-do.html">Explore What We Do <span aria-hidden="true">↗</span></a></div></div></section><section class="subscribe"><div class="wrap subgrid"><div><div class="eyebrow">News & Stories</div><h2>Stay connected.</h2><p>Together, we can end homelessness, one life at a time. Sign up for emails from Denver Rescue Mission to receive our newsletter, stories of changed lives, and updates from across our community.</p></div><form onsubmit="event.preventDefault()"><div class="fields"><label>First Name<input name="first_name" autocomplete="given-name" required></label><label>Last Name<input name="last_name" autocomplete="family-name" required></label><label>Email<input type="email" name="email" autocomplete="email" required></label></div><button type="submit">Subscribe</button></form></div></section></main><footer><div class="wrap"><span>Denver Rescue Mission · Website redesign prototype</span><a href="../website-design-standards.html">Website Design Standards</a><a href="../index.html">Homepage</a></div></footer><script src="../assets/navigation.js" defer></script></body></html>
