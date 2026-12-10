@@ -125,14 +125,14 @@ body :is(.eyebrow,.kicker,.chapter-number,.section-label){font-size:clamp(15px,1
 
 /* Homepage vision: independent editable font size, rather than inherited body text. */
 .drm-vision-statement .drm-vision-copy{font-size:2.5em!important;line-height:1.38;}
-/* Site-wide regular-weight button labels; leave navigation links and body links alone. */
+/* Site-wide normal-weight button labels; leave navigation links and body links alone. */
 :is(a,button,input[type="submit"],input[type="button"]).btn,
 :is(a,button).button,
 :is(a,button).button-primary,
 :is(a,button).cta-button,
 :is(a,button).drm-nav-donate,
 :is(a,button).drm-nav-toggle,
-button[type="submit"],input[type="submit"],input[type="button"]{font-weight:700!important;text-transform:uppercase!important;}
+button[type="submit"],input[type="submit"],input[type="button"]{font-weight:400!important;text-transform:uppercase!important;}
 /* Remove decorative arrow pseudo-elements from CTA/button designs. */
 :is(.btn,.button,.button-primary,.cta-button,.drm-nav-donate)::after,
 :is(.btn,.button,.button-primary,.cta-button,.drm-nav-donate)::before{content:none!important;}
@@ -143,3 +143,10 @@ body :is(.eyebrow,.kicker,.chapter-number,.section-label){font-weight:400!import
 /* Subscribe footer colors: Burgundy on homepage; Blueberry on interior pages. */
 body:not(.drm-homepage) section:is(.subscribe,.subscription-section){background-color:#202945!important;}
 body.drm-homepage section:is(.subscribe,.subscription-section){background-color:#862633!important;}
+
+/* Button-like actions beyond the shared .btn classes. */
+body :is(a,button,input)[class*="button"],
+body :is(a,button,input)[class*="-cta"],
+body button,
+body input[type="submit"],
+body input[type="button"]{font-weight:400!important;}
