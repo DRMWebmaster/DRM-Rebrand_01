@@ -239,3 +239,8 @@ body{margin:0;background:#fff;color:var(--gi-ink);font-family:Arial,Helvetica,sa
 /* Interior-page newsletter: solid DRM navy with no decorative top divider. */
 .gi-page .gi-signup{background:#202945;color:#fff;border-top:0}
 .gi-page .gi-signup::before,.gi-page .gi-signup::after{content:none!important;display:none!important}
+
+/* Smooth navy-to-photograph transition, matching the What We Do hero. */
+.gi-hero{overflow:hidden}
+.gi-hero__image::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#202945 0%,rgba(32,41,69,.86) 15%,rgba(32,41,69,.36) 60%,transparent 100%)}
+@media(max-width:650px){.gi-hero__image::after{background:linear-gradient(180deg,#202945 0%,rgba(32,41,69,.45) 45%,transparent 100%)}}
