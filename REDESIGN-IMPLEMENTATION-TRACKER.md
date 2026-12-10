@@ -3,6 +3,8 @@
 Status: In progress. Branch: `1.1`. No deployment requested. This file tracks implementation, not approval to publish.
 
 ## Core editorial rules
+- Do not add breadcrumbs or breadcrumb navigation to redesign pages; the WordPress site will not use them.
+- The Programs menu item links to `what-we-do.html#programs`; no separate Programs overview page.
 - Five strategies are **Dignity, Readiness, Recovery, Housing, Prevention**. They are interconnected throughout the organization, not mutually exclusive classifications for programs.
 - The previous four strategies were Emergency Services, Rehabilitation, Transitional Programs, Community Outreach. Replace current framework references, not archived historical evidence.
 - Programs are presented by what services they provide. On each program page, explain the relevant strategies in the participant's journey without forcing a fixed five-part structure.
@@ -17,7 +19,7 @@ Status: In progress. Branch: `1.1`. No deployment requested. This file tracks im
 - [x] Implement first-pass needs-first entry cards in `get-help.html` (six visitor needs and existing prototype links).\n- [ ] Validate all Get Help destinations, hours, locations, and eligibility against current approved operational information before release.
 - [x] Refine `what-we-do.html` to show strategies working together.
 - [ ] Review `index.html` for former four-strategy language and update the five-strategy introduction.
-- [x] Review `our-programs.html`: program directory should not assign exclusive strategy buckets.
+- [x] Consolidate program directory into `what-we-do.html#programs`; individual program pages hold detailed descriptions and statistics.
 - [x] Add cross-program strategy guidance to all five `strategies/*.html` pages.\n- [ ] Review each strategy page's remaining copy and visual presentation for consistency.
 - [x] Add first-pass cross-strategy context to all eight `programs/*.html` pages (source and terminology review still required).\n  - [x] New Life Program — checked against live Get Help service descriptions.\n  - [x] Bridge & Family Shelter — Bridge description checked against live Get Help requirements; family shelter details still need separate confirmation.\n  - [x] Prevention — checked against live How We Help description.\n  - [x] Overnight Shelter, Daytime Services and Food Pantry & Household Items — reviewed against live Get Help and How We Help source pages.\n  - [x] PLRS Connection and CAPs — first-pass descriptions added; formal naming, eligibility and details need editorial confirmation.\n  - [ ] Final content, image and layout verification for all eight program pages.
 
