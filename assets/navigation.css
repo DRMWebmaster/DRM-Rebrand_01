@@ -56,3 +56,9 @@ html{scroll-padding-top:118px}
 /* Uniform regular-weight, arrow-free shared header CTA. */
 .drm-site-header .drm-nav-donate{font-weight:400!important}
 .drm-site-header .drm-nav-donate::after{content:none!important}
+
+/* Match the live site's uppercase navigation labels at every breakpoint. */
+.drm-site-header .drm-nav a,
+.drm-site-header .drm-nav-utilities a,
+.drm-site-header .drm-nav-donate,
+.drm-site-header .drm-nav-toggle{text-transform:uppercase!important}
