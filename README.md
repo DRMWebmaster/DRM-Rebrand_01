@@ -8,6 +8,9 @@ Design prototypes for Denver Rescue Mission. This is a **concept site**, not a p
 - `what-we-do.html`: What We Do overview and programs directory (`#programs`)
 - `strategies/`: five strategy pages
 - `programs/`: dedicated program detail pages, linked from the What We Do programs section
+- `what-we-do/impact.html`: FY2026 Impact page and public monthly KPI dashboard framework (monthly reporting not connected yet)
+- `assets/impact-page.css`, `assets/impact-page.js`, `assets/data/impact-monthly.json`: Impact page styling, renderer, and approved public data destination
+- `docs/impact-kpi-publishing.md`: staff spreadsheet/publishing specification and financial QA note
 - `get-help.html`: help landing page
 - `archive/what-we-do-v1.html`: superseded earlier design retained for reference
 
