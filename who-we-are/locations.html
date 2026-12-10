@@ -17,6 +17,39 @@
 .loc-entry-details{min-width:0}
 @media(max-width:1050px){.loc-entry{grid-template-columns:minmax(160px,220px) minmax(0,1fr)}.loc-entry-details{grid-column:2;display:grid;grid-template-columns:1fr auto;column-gap:20px;align-items:start}.loc-entry-details .loc-detail-label:nth-of-type(2){grid-column:1}.loc-entry-details .loc-directions{grid-column:2;grid-row:1 / span 2;margin:0}}
 @media(max-width:610px){.loc-entry{grid-template-columns:1fr;gap:16px}.loc-photo img{aspect-ratio:16/9}.loc-entry-details{grid-column:auto;display:block}.loc-entry-details .loc-directions{margin-bottom:19px}}
+
+/* Locations hero — right-side copy, matching Our Mission, History and Leadership.
+   Gray placeholder photograph intentionally retained until approved photography is selected. */
+.loc-hero{
+ display:grid;
+ grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+ align-items:center;
+ isolation:isolate;
+ position:relative;
+ overflow:hidden;
+ min-height:610px;
+ padding:0!important;
+ color:#fff!important;
+ background:linear-gradient(90deg,rgba(32,41,69,.12) 0%,rgba(32,41,69,.28) 40%,rgba(32,41,69,.83) 48%,rgba(32,41,69,.94) 100%),url('https://placehold.co/1700x1100/666666/FFFFFF.png?text=MISSION+PHOTO') left center/cover no-repeat!important;
+ background-color:#202945!important;
+}
+.loc-hero::before{content:none!important;display:none!important}
+.loc-hero>.wrap{
+ grid-column:2;
+ width:auto;
+ min-width:0;
+ margin:0;
+ padding:clamp(85px,9vw,132px) max(32px,8vw) clamp(85px,9vw,132px) clamp(22px,3vw,48px);
+ position:relative;
+ z-index:1;
+ text-align:left;
+}
+.loc-hero h1{max-width:650px}
+.loc-hero p{max-width:570px}
+@media(max-width:740px){
+ .loc-hero{display:block;min-height:430px;padding:0!important;background:linear-gradient(90deg,rgba(32,41,69,.92),rgba(32,41,69,.72)),url('https://placehold.co/1700x1100/666666/FFFFFF.png?text=MISSION+PHOTO') center/cover no-repeat!important}
+ .loc-hero>.wrap{width:calc(100% - 40px);margin:0 auto;padding:72px 0 85px}
+}
 </style></head><body><a href="#main" style="position:absolute;left:-9999px" onfocus="this.style.left='12px'">Skip to content</a><header><div class="wide"><a class="brand" href="../index.html">DENVER RESCUE MISSION</a><nav aria-label="Primary"><a href="../what-we-do.html">What We Do</a><a href="../who-we-are.html">Who We Are</a><a href="../get-involved.html">Get Involved</a><a href="../ways-to-give.html">Ways to Give</a><a href="../get-help.html">Get Help</a></nav><a class="action" href="https://denverrescuemission.org/ways-to-give/">Donate Now</a></div></header><main id="main">
 <section class="loc-hero"><div class="wrap"><h1>Our Locations</h1><p>Find the places where Denver Rescue Mission and Fort Collins Rescue Mission serve our communities, connect people to help and receive donated items.</p></div></section>
 <section class="loc-directory-toolbar" aria-label="Location directory and filters"><div class="wrap"><div class="loc-section-heading"><div><h2 id="loc-directory-title">Denver locations</h2></div><div class="loc-filter-control"><label for="loc-region-select">Select a Location</label><select id="loc-region-select" aria-controls="denver-locations northern-colorado"><option value="all">All Locations</option><option value="denver">Denver</option><option value="fort-collins">Fort Collins</option></select></div></div></div></section>
