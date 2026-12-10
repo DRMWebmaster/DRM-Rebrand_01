@@ -11,7 +11,7 @@ Design prototypes for Denver Rescue Mission. This is a **concept site**, not a p
 - `get-help.html`: help landing page
 - `archive/what-we-do-v1.html`: superseded earlier design retained for reference
 
-The prototype pages link to one another using **relative HTML links**. The collapsible “Explore all prototype pages” directory provides a simple cross-page index without altering the main modeled WordPress header. External links intentionally point to the live Mission site where no prototype page exists.
+The prototype pages link to one another using **relative HTML links**. External links intentionally point to the live Mission site where no prototype page exists.
 
 ## GitHub Pages
 
