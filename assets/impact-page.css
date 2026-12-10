@@ -6,7 +6,7 @@
 :root{--ip-navy:#202945;--ip-wine:#862633;--ip-water:#62B1BD;--ip-gold:#FFC845;--ip-paper:#F3F1EF;--ip-border:#d7d2cb}
 html{scroll-behavior:smooth}
 body{margin:0}
-.impact-page{font-family:Arial,Helvetica,sans-serif;font-size:20px;line-height:1.62;color:var(--ip-navy);background:#fff}
+.impact-page{font-family:Arial,Helvetica,sans-serif;font-size:18px;line-height:1.62;color:var(--ip-navy);background:#fff}
 .impact-page *, .impact-page *::before, .impact-page *::after{box-sizing:border-box}
 .impact-page .ip-wrap{width:min(1200px,calc(100% - 56px));margin:0 auto}
 .impact-page .ip-wide{width:min(1370px,calc(100% - 56px));margin:0 auto}
@@ -58,7 +58,7 @@ body{margin:0}
 .impact-page .ip-stat-card:nth-child(3n+2){border-top-color:var(--ip-wine)}
 .impact-page .ip-stat-card .ip-number{font-size:clamp(38px,4.8vw,60px);color:var(--ip-navy)}
 .impact-page .ip-stat-card .ip-stat-label{font-size:16px;margin-top:19px}
-.impact-page .ip-note{font-size:14px;line-height:1.55;color:#565e6e;margin-top:23px;max-width:940px}
+.impact-page .ip-note{font-size:14px;line-height:1.55;color:#565e6e;margin:23px auto 0;max-width:940px;text-align:center;font-style:italic}
 .impact-page .ip-stat-card small{display:block;font-size:12px;line-height:1.45;color:#5f6774;margin-top:8px}
 
 /* Two additional FY2026 outcome measures, without turning the page into a dashboard. */
