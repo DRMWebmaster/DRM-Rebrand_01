@@ -17,7 +17,7 @@ body{margin:0;background:#fff;color:var(--gi-ink);font-family:Arial,Helvetica,sa
 .gi-page a{color:inherit}
 .gi-page a:focus-visible,.gi-page button:focus-visible{outline:3px solid var(--gi-yellow);outline-offset:4px}
 .gi-page .gi-eyebrow{display:block;font-size:15px;line-height:1.45;letter-spacing:.13em;text-transform:uppercase;font-weight:400!important;margin-bottom:17px}
-.gi-page .gi-button{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:13px 25px;font-size:18px;line-height:1.3;font-weight:400!important;letter-spacing:.012em;text-align:center;text-transform:uppercase;text-decoration:none;border:2px solid var(--gi-water);background:var(--gi-water);color:var(--gi-navy)!important;transition:background-color .15s,border-color .15s,color .15s}
+.gi-page .gi-button{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;max-width:100%;padding:13px 25px;font-size:18px;line-height:1.3;font-weight:400!important;letter-spacing:.012em;text-align:center;text-transform:uppercase;text-decoration:none;border:2px solid var(--gi-water);background:var(--gi-water);color:var(--gi-navy)!important;transition:background-color .15s,border-color .15s,color .15s}
 .gi-page .gi-button:hover{background:#8bcbd3;border-color:#8bcbd3}
 .gi-page .gi-button--yellow{background:var(--gi-yellow);border-color:var(--gi-yellow);color:var(--gi-navy)!important}
 .gi-page .gi-button--yellow:hover{background:var(--gi-water);border-color:var(--gi-water)}
@@ -96,7 +96,7 @@ body{margin:0;background:#fff;color:var(--gi-ink);font-family:Arial,Helvetica,sa
 .gi-page .drm-portrait-card__read{font-weight:400!important}
 .gi-page .drm-story-mountain{position:absolute;left:0;width:100%;height:49px;pointer-events:none;z-index:2;color:var(--gi-paper);overflow:hidden;line-height:0}
 .gi-page .drm-story-mountain svg{display:block;width:100%;height:100%;fill:currentColor}
-.gi-page .drm-story-mountain--top{top:0;transform:rotate(180deg);color:var(--gi-paper)}
+.gi-page .drm-story-mountain--top{top:0;transform:rotate(180deg);color:var(--gi-navy)}
 .gi-page .drm-story-mountain--bottom{bottom:0;color:var(--gi-navy)}
 
 /* Reused homepage portrait-led stories carousel. */
