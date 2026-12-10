@@ -63,4 +63,4 @@ html{scroll-padding-top:118px}
 .drm-site-header .drm-nav-donate,
 .drm-site-header .drm-nav-toggle{text-transform:uppercase!important}
 /* Dropdown labels retain their authored Title Case (including acronyms such as IRA and FAQ). */
-.drm-site-header .drm-dropdown a{text-transform:none!important}
+.drm-site-header .drm-nav .drm-dropdown a{text-transform:none!important}
