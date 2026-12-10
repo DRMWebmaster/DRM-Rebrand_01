@@ -50,9 +50,9 @@
 .mv-values-hit[data-value="dignity"]{left:68%;top:37%}
 .mv-values-hit[data-value="transformation"]{left:84%;top:60%}
 .mv-values-mobile-ui{margin:4px auto 24px;max-width:420px}
-.mv-values-mobile-nav{display:flex;align-items:center;justify-content:center;gap:12px}
-.mv-values-mobile-nav>button{width:48px;height:48px;flex:none;display:grid;place-items:center;border:2px solid #202945;border-radius:50%;background:#fff;color:#202945;font:700 28px/1 Arial,sans-serif;cursor:pointer}
-.mv-values-mobile-nav>button:hover,.mv-values-mobile-nav>button:focus-visible{background:#FFC845}
+.mv-values-mobile-nav{display:flex;align-items:center;justify-content:center;gap:8px}
+.mv-values-mobile-nav>button{width:44px;height:48px;flex:none;display:grid;place-items:center;border:0;border-radius:4px;background:transparent;color:#798397;font:400 30px/1 Arial,sans-serif;cursor:pointer;transition:color .2s ease,background-color .2s ease}
+.mv-values-mobile-nav>button:hover,.mv-values-mobile-nav>button:focus-visible{background:rgba(32,41,69,.06);color:#202945}.mv-values-mobile-nav>button:focus-visible{outline:2px solid #202945;outline-offset:2px}
 .mv-values-mobile-status{flex:1;min-width:0;min-height:136px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;text-align:center}
 .mv-values-mobile-label{font-size:clamp(19px,5vw,25px);font-weight:800;line-height:1.2}
 .mv-values-mobile-description{max-width:300px;margin:0;color:#202945;font-size:15px;line-height:1.5}
@@ -60,7 +60,7 @@
 .mv-values-dots button{width:15px;height:15px;border-radius:50%;border:0;background:#D1D5DB;opacity:1;padding:0;cursor:pointer}
 .mv-values-dots button[aria-current="true"]{outline:2px solid #202945;outline-offset:3px}
 .mv-values-dots button:focus-visible{outline:3px solid #862633;outline-offset:4px}
-.mv-values-outcomes{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:12px;max-width:780px;margin:15px auto 0}
+.mv-values-outcomes{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:12px;max-width:780px;margin:15px auto 20px}
 .mv-values-outcome{display:flex;align-items:center;justify-content:center;gap:10px;min-width:0;text-align:left;font-size:clamp(13px,3vw,19px);font-weight:800;line-height:1.25;color:#202945}
 .mv-values-outcome svg{width:34px;height:34px;flex:none;color:#202945}
 .mv-values-outcome+.mv-values-outcome{border-left:2px solid #FFC845;padding-left:12px}
@@ -73,7 +73,7 @@
 @media(min-width:720px){
  .mv-values .mv-values-wrap{width:min(1200px,calc(100% - 48px))}
  .mv-values-mobile-ui{display:none}
- .mv-values-outcomes{margin-top:6px;gap:28px}
+ .mv-values-outcomes{margin:6px auto 0;gap:28px}
  .mv-values-outcome{gap:16px}
  .mv-values-outcome svg{width:46px;height:46px}
  .mv-values-outcome+.mv-values-outcome{padding-left:28px}
@@ -163,25 +163,11 @@ and the life everlasting.</p>
 <img class="mv-values-layer mv-values-layer-dignity" src="../assets/core-values/core-values-dignity.webp" alt="" data-value="dignity" width="830" height="361" decoding="async">
 <img class="mv-values-layer mv-values-layer-innovation" src="../assets/core-values/core-values-innovation.webp" alt="" data-value="innovation" width="830" height="361" decoding="async">
 <img class="mv-values-layer mv-values-layer-mountains" src="../assets/core-values/core-values-mountains.webp" alt=""  width="830" height="361" decoding="async">
-<button type="button" class="mv-values-hit" data-value="faith" aria-label="Select Faith" aria-pressed="false"></button>
+<button type="button" class="mv-values-hit" data-value="faith" aria-label="Select Faith" aria-pressed="true"></button>
 <button type="button" class="mv-values-hit" data-value="trust" aria-label="Select Trust" aria-pressed="false"></button>
-<button type="button" class="mv-values-hit" data-value="innovation" aria-label="Select Innovation" aria-pressed="true"></button>
+<button type="button" class="mv-values-hit" data-value="innovation" aria-label="Select Innovation" aria-pressed="false"></button>
 <button type="button" class="mv-values-hit" data-value="dignity" aria-label="Select Dignity" aria-pressed="false"></button>
 <button type="button" class="mv-values-hit" data-value="transformation" aria-label="Select Transformation" aria-pressed="false"></button>
-</div>
-</div>
-<div class="mv-values-mobile-ui">
-<div class="mv-values-mobile-nav" role="group" aria-label="Browse our core values">
-<button type="button" class="mv-values-prev" aria-label="Previous core value">‹</button>
-<div class="mv-values-mobile-status" aria-live="polite" aria-atomic="true"><div class="mv-values-mobile-label">Innovation</div><p class="mv-values-mobile-description">We seek thoughtful, creative ways to meet changing needs and open new possibilities.</p></div>
-<button type="button" class="mv-values-next" aria-label="Next core value">›</button>
-</div>
-<div class="mv-values-dots" role="group" aria-label="Select a core value">
-<button type="button" data-value="faith" aria-label="Faith" aria-current="false"></button>
-<button type="button" data-value="trust" aria-label="Trust" aria-current="false"></button>
-<button type="button" data-value="innovation" aria-label="Innovation" aria-current="true"></button>
-<button type="button" data-value="dignity" aria-label="Dignity" aria-current="false"></button>
-<button type="button" data-value="transformation" aria-label="Transformation" aria-current="false"></button>
 </div>
 </div>
 <div class="mv-values-outcomes">
@@ -195,6 +181,21 @@ and the life everlasting.</p>
 </div>
 </div>
 </div>
+<div class="mv-values-mobile-ui">
+<div class="mv-values-mobile-nav" role="group" aria-label="Browse our core values">
+<button type="button" class="mv-values-prev" aria-label="Previous core value">‹</button>
+<div class="mv-values-mobile-status" aria-live="polite" aria-atomic="true"><div class="mv-values-mobile-label">Faith</div><p class="mv-values-mobile-description">We serve in the name of Christ, trusting God to guide our work and the hope we share.</p></div>
+<button type="button" class="mv-values-next" aria-label="Next core value">›</button>
+</div>
+<div class="mv-values-dots" role="group" aria-label="Select a core value">
+<button type="button" data-value="faith" aria-label="Faith" aria-current="true"></button>
+<button type="button" data-value="trust" aria-label="Trust" aria-current="false"></button>
+<button type="button" data-value="innovation" aria-label="Innovation" aria-current="false"></button>
+<button type="button" data-value="dignity" aria-label="Dignity" aria-current="false"></button>
+<button type="button" data-value="transformation" aria-label="Transformation" aria-current="false"></button>
+</div>
+</div>
+
 </div>
 </section>
 <script id="mv-core-values-interaction">
@@ -219,7 +220,7 @@ const label=root.querySelector(".mv-values-mobile-label");
 const description=root.querySelector(".mv-values-mobile-description");
 const stage=root.querySelector(".mv-values-stage");
 const mobile=window.matchMedia("(max-width:719px)");
-let current=2;
+let current=0;
 function select(index){
  current=(index+values.length)%values.length;
  const value=values[current];
