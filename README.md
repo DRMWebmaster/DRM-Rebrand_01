@@ -5,9 +5,9 @@ Design prototypes for Denver Rescue Mission. This is a **concept site**, not a p
 ## Structure
 
 - `index.html`: homepage (the only page with the Vernon hero image and vision statement)
-- `what-we-do.html`: What We Do overview
+- `what-we-do.html`: What We Do overview and programs directory (`#programs`)
 - `strategies/`: five strategy pages
-- `our-programs.html` and `programs/`: program overview and eight program pages
+- `programs/`: dedicated program detail pages, linked from the What We Do programs section
 - `get-help.html`: help landing page
 - `archive/what-we-do-v1.html`: superseded earlier design retained for reference
 
