@@ -49,8 +49,9 @@
 .mv-values-mobile-nav{display:flex;align-items:center;justify-content:center;gap:12px}
 .mv-values-mobile-nav>button{width:48px;height:48px;flex:none;display:grid;place-items:center;border:2px solid #202945;border-radius:50%;background:#fff;color:#202945;font:700 28px/1 Arial,sans-serif;cursor:pointer}
 .mv-values-mobile-nav>button:hover,.mv-values-mobile-nav>button:focus-visible{background:#FFC845}
-.mv-values-mobile-status{flex:1;min-width:0;text-align:center}
+.mv-values-mobile-status{flex:1;min-width:0;min-height:136px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;text-align:center}
 .mv-values-mobile-label{font-size:clamp(19px,5vw,25px);font-weight:800;line-height:1.2}
+.mv-values-mobile-description{max-width:300px;margin:0;color:#202945;font-size:15px;line-height:1.5}
 .mv-values-dots{display:flex;gap:14px;justify-content:center;align-items:center;margin:16px auto 0}
 .mv-values-dots button{width:15px;height:15px;border-radius:50%;border:0;background:#D1D5DB;opacity:1;padding:0;cursor:pointer}
 .mv-values-dots button[aria-current="true"]{outline:2px solid #202945;outline-offset:3px}
@@ -160,7 +161,7 @@ and the life everlasting.</p>
 <div class="mv-values-mobile-ui">
 <div class="mv-values-mobile-nav" role="group" aria-label="Browse our core values">
 <button type="button" class="mv-values-prev" aria-label="Previous core value">‹</button>
-<div class="mv-values-mobile-status" aria-live="polite" aria-atomic="true"><div class="mv-values-mobile-label">Innovation</div></div>
+<div class="mv-values-mobile-status" aria-live="polite" aria-atomic="true"><div class="mv-values-mobile-label">Innovation</div><p class="mv-values-mobile-description">We seek thoughtful, creative ways to meet changing needs and open new possibilities.</p></div>
 <button type="button" class="mv-values-next" aria-label="Next core value">›</button>
 </div>
 <div class="mv-values-dots" role="group" aria-label="Select a core value">
@@ -190,12 +191,20 @@ and the life everlasting.</p>
 const root=document.getElementById("core-values");
 if(!root)return;
 const values=["faith","trust","innovation","dignity","transformation"];
+const descriptions={
+ faith:"We serve in the name of Christ, trusting God to guide our work and the hope we share.",
+ trust:"We build honest, dependable relationships through respect, accountability and consistent care.",
+ innovation:"We seek thoughtful, creative ways to meet changing needs and open new possibilities.",
+ dignity:"We honor every person’s worth, listening with compassion and treating neighbors with respect.",
+ transformation:"We believe change is possible and walk alongside people as they pursue lasting stability."
+};
 const layers=Array.from(root.querySelectorAll(".mv-values-layer[data-value]"));
 const hits=Array.from(root.querySelectorAll(".mv-values-hit"));
 const dots=Array.from(root.querySelectorAll(".mv-values-dots button"));
 const prev=root.querySelector(".mv-values-prev");
 const next=root.querySelector(".mv-values-next");
 const label=root.querySelector(".mv-values-mobile-label");
+const description=root.querySelector(".mv-values-mobile-description");
 const stage=root.querySelector(".mv-values-stage");
 const mobile=window.matchMedia("(max-width:719px)");
 let current=2;
@@ -210,6 +219,7 @@ function select(index){
  hits.forEach(button=>button.setAttribute("aria-pressed",String(button.dataset.value===value)));
  dots.forEach(button=>button.setAttribute("aria-current",String(button.dataset.value===value)));
  label.textContent=value.charAt(0).toUpperCase()+value.slice(1);
+ description.textContent=descriptions[value];
 }
 hits.forEach(button=>button.addEventListener("click",()=>select(values.indexOf(button.dataset.value))));
 dots.forEach(button=>button.addEventListener("click",()=>select(values.indexOf(button.dataset.value))));
