@@ -152,9 +152,9 @@ body input[type="submit"],
 body input[type="button"]{font-weight:400!important;}
 
 
-/* 2026-12 sitewide typography: 20px body baseline and normal-weight action buttons.
+/* 2026-12 sitewide typography: 18px body baseline and normal-weight action buttons.
    Target links styled as CTAs too; selectors intentionally exclude tiny icon-only controls. */
-body{font-size:20px}
+body{font-size:18px}
 body :is(a,button,input)[class*="btn"],
 body :is(a,button,input)[class*="button"],
 body :is(a,button,input)[class*="-cta"],
@@ -165,7 +165,7 @@ body :is(a,button).drm-support-cta,
 body button,
 body input[type="submit"],
 body input[type="button"]{font-weight:400!important}
-/* 20px is the base for text-bearing CTA buttons. Preserve compact icon/menu
+/* 18px is the base for text-bearing CTA buttons. Preserve compact icon/menu
    controls and the narrow support drawer at their designed sizes. */
 body :is(a,button).btn,
 body :is(a,button).button,
@@ -177,4 +177,4 @@ body :is(a,button).ip-button,
 body :is(a,button).drm-nav-donate,
 body button[type="submit"],
 body input[type="submit"],
-body input[type="button"]{font-size:20px!important;line-height:1.3}
+body input[type="button"]{font-size:18px!important;line-height:1.3}
