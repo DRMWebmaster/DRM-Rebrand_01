@@ -62,3 +62,12 @@ Status: In progress. Branch: `1.1`. No deployment requested. This file tracks im
 - Real image URLs used when available, sized placeholders otherwise.
 - All prototype links work; external forms remain external rather than mocked as functional.
 - No new branch, no automatic deployment. Publishing and visual approval remain separate.
+
+## Our Impact page — FY2026 (built, staging only)
+- [x] Replace `what-we-do/impact.html` placeholder with source-grounded FY2026 outcomes, program results, real stories, community support, and selected financial results.
+- [x] Match the redesigned brand look; avoid breadcrumbs, internal strategy labels, or irrelevant prototype links.
+- [x] Build the monthly dashboard component with an unpublished-data fallback and reviewed public JSON schema (`assets/data/impact-monthly.json`).
+- [x] Document the proposed private Excel → approval → public JSON workflow in `docs/impact-kpi-publishing.md`.
+- [ ] Configure an actual SharePoint/OneDrive workbook and Power Automate approval/release integration (not connected).
+- [ ] Confirm FY2026 report permanent PDF URL before adding download link.
+- [ ] Have Finance review the inconsistent 14%/2% expense shares against the 2026 dollar expense breakdown before showing those percentages.
