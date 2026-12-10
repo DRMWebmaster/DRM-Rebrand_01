@@ -139,3 +139,7 @@ button[type="submit"],input[type="submit"],input[type="button"]{font-weight:700!
 
 /* Eyebrow labels: regular weight throughout the redesign. */
 body :is(.eyebrow,.kicker,.chapter-number,.section-label){font-weight:400!important;}
+
+/* Subscribe footer colors: Burgundy on homepage; Blueberry on interior pages. */
+body:not(.drm-homepage) section:is(.subscribe,.subscription-section){background-color:#202945!important;}
+body.drm-homepage section:is(.subscribe,.subscription-section){background-color:#862633!important;}
