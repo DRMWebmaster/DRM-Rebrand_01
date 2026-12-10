@@ -144,7 +144,7 @@ body{margin:0}
 .impact-page .ip-jagged svg{height:100%;width:100%;fill:currentColor;display:block}
 
 /* Subscription used elsewhere in the prototype. */
-.impact-page .ip-subscribe{background:#202945;color:#fff;padding:74px 0}
+.impact-page .ip-subscribe{background:#202945!important;color:#fff;padding:74px 0}
 .impact-page .ip-subscribe-layout{display:grid;grid-template-columns:1fr 1fr;gap:60px}
 .impact-page .ip-subscribe h2{font-size:clamp(31px,3.7vw,45px)}
 .impact-page .ip-subscribe p{margin-top:18px;color:#e2e8f0}
