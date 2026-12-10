@@ -230,3 +230,12 @@ body{margin:0;background:#fff;color:var(--gi-ink);font-family:Arial,Helvetica,sa
 .gi-page .drm-story-section::before{z-index:0!important}
 .gi-page .drm-stories-carousel__wrap{position:relative;z-index:1}
 .gi-page .drm-story-mountain{z-index:2}
+
+/* Align the stories archive link with the homepage's right edge. */
+.gi-page .drm-stories-carousel__bottom{justify-content:flex-end}
+.gi-page .drm-stories-carousel__all{margin-left:auto;text-align:right}
+@media(max-width:640px){.gi-page .drm-stories-carousel__bottom{align-items:flex-end}}
+
+/* Interior-page newsletter: solid DRM navy with no decorative top divider. */
+.gi-page .gi-signup{background:#202945;color:#fff;border-top:0}
+.gi-page .gi-signup::before,.gi-page .gi-signup::after{content:none!important;display:none!important}
