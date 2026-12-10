@@ -63,11 +63,11 @@ Status: In progress. Branch: `1.1`. No deployment requested. This file tracks im
 - All prototype links work; external forms remain external rather than mocked as functional.
 - No new branch, no automatic deployment. Publishing and visual approval remain separate.
 
-## Our Impact page — FY2026 (built, staging only)
-- [x] Replace `what-we-do/impact.html` placeholder with source-grounded FY2026 outcomes, program results, real stories, community support, and selected financial results.
-- [x] Match the redesigned brand look; avoid breadcrumbs, internal strategy labels, or irrelevant prototype links.
-- [x] Build the monthly dashboard component with an unpublished-data fallback and reviewed public JSON schema (`assets/data/impact-monthly.json`).
-- [x] Document the proposed private Excel → approval → public JSON workflow in `docs/impact-kpi-publishing.md`.
-- [ ] Configure an actual SharePoint/OneDrive workbook and Power Automate approval/release integration (not connected).
-- [ ] Confirm FY2026 report permanent PDF URL before adding download link.
-- [ ] Have Finance review the inconsistent 14%/2% expense shares against the 2026 dollar expense breakdown before showing those percentages.
+## Our Impact page — FY2026 (static redesign, staging only)
+- [x] Preserve the live Our Impact page's purpose: Mission introduction, Changing Lives figures, and donor-facing closing invitation.
+- [x] Replace 2025 figures with figures verified in the FY2026 Impact Report, including the qualified New Life Program one-year housing success rate.
+- [x] Add a concise example of impact from Maddix's family's Prevention story; distinguish the program's first ten months from the fiscal year.
+- [x] Apply existing DRM redesign patterns: Blueberry, Burgundy, Water Blue, normal-weight buttons, responsive layout, and no breadcrumbs.
+- [x] Remove the unused monthly KPI dashboard, public JSON, JavaScript, and spreadsheet-publishing specification.
+- [ ] Browser-review the desktop and mobile appearance before launch.
+- [ ] Add a permanent 2026 Impact Report download link when its approved URL is available.
