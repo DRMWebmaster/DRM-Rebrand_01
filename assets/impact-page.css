@@ -1,5 +1,6 @@
 /* Our Impact — redesign 1.1
-   Static FY2026 report content based on Denver Rescue Mission's existing Our Impact page.
+   Main website visual standards, independent of the standalone FY2026 annual report design.
+   Figures come from the annual report; its decorative motifs do not carry over.
    No spreadsheet sync, monthly KPI widgets, breadcrumbs, or prototype navigation.
 */
 :root{--ip-navy:#202945;--ip-wine:#862633;--ip-water:#62B1BD;--ip-gold:#FFC845;--ip-paper:#F3F1EF;--ip-border:#d7d2cb}
@@ -36,7 +37,6 @@ body{margin:0}
 .impact-page .ip-hero h1{margin:0 0 28px}
 .impact-page .ip-hero p{color:#e8edf5}
 .impact-page .ip-hero-photo{min-height:595px;background:#606b74 url('../assets/impact-hero.webp') center/cover no-repeat;position:relative}
-.impact-page .ip-hero-photo::before{content:"";position:absolute;left:0;bottom:14%;width:10px;height:110px;background:var(--ip-gold)}
 .impact-page .ip-hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:31px}
 
 /* Existing live-page mission introduction. */
@@ -54,7 +54,6 @@ body{margin:0}
 .impact-page .ip-top-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-bottom:18px}
 .impact-page .ip-top-stat{padding:35px clamp(27px,3.2vw,50px) 37px;min-height:245px;display:flex;flex-direction:column;justify-content:flex-end;background:var(--ip-navy);color:#fff;position:relative}
 .impact-page .ip-top-stat:nth-child(2){background:var(--ip-wine)}
-.impact-page .ip-top-stat::before{content:"";position:absolute;top:0;left:0;width:95px;height:7px;background:var(--ip-gold)}
 .impact-page .ip-number{display:block;font-variant-numeric:tabular-nums;letter-spacing:-.06em;font-size:clamp(52px,6.5vw,93px);line-height:1;font-weight:700}
 .impact-page .ip-stat-label{display:block;margin-top:16px;font-size:18px;line-height:1.4}
 .impact-page .ip-stat-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
@@ -94,7 +93,6 @@ body{margin:0}
 
 /* Closing section echoes the current live page with stronger donor focus. */
 .impact-page .ip-closing{background:var(--ip-wine);color:#fff;position:relative;padding:clamp(82px,8vw,120px) 0}
-.impact-page .ip-closing::before{content:"";position:absolute;width:95px;height:7px;top:0;left:max(28px,calc((100vw - 1200px)/2));background:var(--ip-gold)}
 .impact-page .ip-closing-inner{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(235px,.7fr);align-items:center;gap:60px}
 .impact-page .ip-closing .ip-eyebrow{color:var(--ip-gold)}
 .impact-page .ip-closing h2{max-width:660px}
