@@ -5,7 +5,7 @@
 :root{--ip-navy:#202945;--ip-wine:#862633;--ip-water:#62B1BD;--ip-gold:#FFC845;--ip-paper:#F3F1EF;--ip-border:#d7d2cb}
 html{scroll-behavior:smooth}
 body{margin:0}
-.impact-page{font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.62;color:var(--ip-navy);background:#fff}
+.impact-page{font-family:Arial,Helvetica,sans-serif;font-size:20px;line-height:1.62;color:var(--ip-navy);background:#fff}
 .impact-page *, .impact-page *::before, .impact-page *::after{box-sizing:border-box}
 .impact-page .ip-wrap{width:min(1200px,calc(100% - 56px));margin:0 auto}
 .impact-page .ip-wide{width:min(1370px,calc(100% - 56px));margin:0 auto}
