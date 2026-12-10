@@ -43,6 +43,24 @@
 /* Neutral placeholder images instead of pale blue blocks */
 img[src*="placehold.co"]{background:#666!important}
 .grid3 .card .program-card-image{background:#666!important}
+
+/* Homepage Get Involved section, reused consistently on What We Do. */
+.drm-involved{background:#F3F1EF;padding:clamp(64px,7vw,100px) 0}
+.drm-involved-header{text-align:center;max-width:760px;margin:0 auto 38px}
+.drm-involved-header .eyebrow{color:#862633}
+.drm-involved-header h2{margin:0 0 16px;font-size:clamp(34px,4vw,54px);line-height:1.08;letter-spacing:-.045em;color:#202945}
+.drm-involved-header p{font-size:18px;color:#202945;margin:0}
+.drm-involved-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.drm-involved-card{border:1px solid #a5a5b1;background:#202945;display:flex;flex-direction:column;min-width:0}
+.drm-involved-card img{width:100%;height:190px;object-fit:cover;object-position:center;display:block;background:#666666}
+.drm-involved-body{padding:28px 28px 30px;display:flex;flex-direction:column;flex:1}
+.drm-involved-body h3{font-size:25px;color:#FFFFFF;letter-spacing:-.025em;line-height:1.17;margin:0 0 12px}
+.drm-involved-body p{color:#FFFFFF;margin:0 0 25px;flex:1;line-height:1.65}
+.drm-involved-body .btn{align-self:flex-start;background:#62B1BD!important;border-color:#62B1BD!important;color:#FFFFFF!important}
+.drm-involved-body .btn:hover{background:#438f9b!important;border-color:#438f9b!important;color:#FFFFFF!important}
+@media(max-width:860px){.drm-involved-grid{grid-template-columns:1fr;max-width:550px;margin:auto}}
+@media(max-width:700px){.drm-involved-card img{height:210px}}
+.drm-involved > .container{width:min(1170px,calc(100% - 48px));margin-inline:auto}
 </style><style>
 /* Shared header concept — matched to the current DRM site's action-first structure.
    Official supplied Denver Rescue Mission logo is embedded within this standalone prototype. */
@@ -241,7 +259,41 @@ tabs.forEach((button,i)=>{button.addEventListener('click',()=>select(i,false));b
 <section class="bridge"><div class="drm-jagged-divider" aria-hidden="true"><svg viewBox="0 0 1000 100" preserveAspectRatio="none"><path d="M1000,50l-182.69,-45.286l-292.031,61.197l-190.875,-41.075l-143.748,28.794l-190.656,-23.63l0,70l1000,0l0,-50Z" style="opacity:0.4"></path><path d="M1000,57l-152.781,-22.589l-214.383,19.81l-159.318,-21.471l-177.44,25.875l-192.722,5.627l-103.356,-27.275l0,63.023l1000,0l0,-43Z"></path></svg></div><div class="wrap"><span class="eyebrow">Your support makes it possible</span><h2>Different needs. Connected support. Lasting possibilities.</h2><p>For one family, your generosity can mean help staying in their home. For someone else, it can mean a safe place to sleep, support through recovery, skills for what comes next, or help finding housing. Your gifts help make these services possible, giving neighbors the support they need to move toward stability.</p><a class="btn light" href="#programs" style="background:#62B1BD;color:#FFFFFF;border-color:#62B1BD">Explore the programs ↘</a></div></section>
 <section class="programs" id="programs"><div class="wrap"><div class="program-head"><div><span class="eyebrow">Our Programs</span><h2>Meeting people at their<br/>unique points of need.</h2><p>Our programs offer practical services and support that meet people at different points of need.</p><p class="program-strategy-link">These programs work together through our strategic approach to ending homelessness, one life at a time. <a href="#strategies">Explore our five core strategies</a>.</p></div></div><div class="program-cards"><article class="program-card"><div><h3>Prevention</h3><p>Timely support for families facing housing instability, helping them remain housed before homelessness begins.</p></div><a href="programs/prevention.html">Learn about the program ↗</a></article><article class="program-card"><div><h3>Shelter &amp; Daytime Services</h3><p>Safe overnight shelter and practical daytime support, with opportunities to meet immediate needs and connect with additional services.</p></div><a href="programs/shelter-daytime-services.html">Learn about the program ↗</a></article><article class="program-card"><div><h3>New Life Program</h3><p>Support and structure for people pursuing recovery and a new chapter.</p></div><a href="programs/new-life-program.html">Learn about the program ↗</a></article><article class="program-card"><div><h3>Bridge &amp; Family Shelter</h3><p>Temporary shelter and supportive pathways for individuals and families.</p></div><a href="programs/bridge-family-shelter.html">Learn about the program ↗</a></article><article class="program-card"><div><h3>Food Pantry &amp; Household Items</h3><p>Everyday essentials that help reduce pressure on households.</p></div><a href="programs/food-pantry-household-items.html">Learn More</a></article><article class="program-card"><div><h3>Licensed Counseling</h3><p>Counseling and behavioral health services that support recovery, personal growth, and greater stability.</p></div><a href="https://pathwaysofliferecovery.com/">Learn More</a></article></div></div></section>
 <section class="feature"><div aria-label="Denver Rescue Mission annual report photograph" class="feature-img" role="img"></div><div class="feature-copy"><span class="eyebrow" style="color:#FFC845">A story of possibility</span><h2>Progress doesn't follow a straight line.</h2><p>A neighbor might first come to the Mission seeking a safe place to sleep. Over time, new needs and possibilities may emerge—relationships, recovery, job preparation, or a path toward housing.</p><p><strong>Every story is different.</strong> Your generosity helps us meet each neighbor’s unique needs, providing support and opportunities as they move toward greater stability.</p><a class="btn light" href="https://denverrescuemission.org/blog/">SEE THE STORIES YOU'VE CHANGED</a></div></section>
-<section class="three" id="involved"><div class="wrap"><span class="eyebrow">Move the mission forward</span><h2>There's a place for you in this work.</h2><div class="three-grid"><article class="action-card"><h3>Give with purpose.</h3><p>Help make coordinated, compassionate support possible across the continuum.</p><a href="#give">Explore giving ↗</a></article><article class="action-card"><h3>Serve alongside us.</h3><p>Contribute your time in hospitality, meal service, operations, and other opportunities.</p><a href="https://denverrescuemission.org/volunteer/">Explore volunteering ↗</a></article><article class="action-card"><h3>Understand the issue.</h3><p>Learn from stories of changed lives and discover what supports lasting stability.</p><a href="https://denverrescuemission.org/blog/">Read our stories ↗</a></article></div></div></section>
+<section aria-labelledby="drm-involved-title" class="drm-involved" id="involved">
+<div class="container">
+<div class="drm-involved-header">
+<div class="eyebrow">Get Involved</div>
+<h2 id="drm-involved-title">There’s a place for you in this work.</h2>
+<p>Share your time, make a lasting commitment, or give essentials that help neighbors take their next steps.</p>
+</div>
+<div class="drm-involved-grid">
+<article class="drm-involved-card">
+<img alt="Denver Rescue Mission volunteers preparing food together in the kitchen" height="640" loading="lazy" src="https://denverrescuemission.org/wp-content/uploads/2024/08/volunteer-60.webp" width="960"/>
+<div class="drm-involved-body">
+<h3>Volunteering</h3>
+<p>Use your time and talents to serve alongside the Mission—from helping with practical needs to building meaningful connections.</p>
+<a class="btn blue" href="https://denverrescuemission.org/volunteer/">Explore Volunteering</a>
+</div>
+</article>
+<article class="drm-involved-card">
+<img alt="Young participant displaying artwork at Denver Rescue Mission" height="640" loading="lazy" src="https://denverrescuemission.org/wp-content/uploads/2026/07/20250730_db_denver-rescue-mission_2289-copy.webp" width="960"/>
+<div class="drm-involved-body">
+<h3>Giving Monthly</h3>
+<p>Join Pathways of Hope and provide dependable support for people working toward recovery, stability, and a new beginning.</p>
+<a class="btn blue" href="https://denverrescuemission.org/ways-to-give/give-monthly/">Explore Monthly Giving</a>
+</div>
+</article>
+<article class="drm-involved-card">
+<img alt="Donor dropping off essential items at Denver Rescue Mission Ministry Outreach Center" height="640" loading="lazy" src="https://denverrescuemission.org/wp-content/uploads/2023/10/2310_MOC_5330_Edit.webp" width="960"/>
+<div class="drm-involved-body">
+<h3>Donating Items or Clothing</h3>
+<p>Give clothing, household essentials, and other needed items to help neighbors meet everyday needs and move toward stability.</p>
+<a class="btn blue" href="https://denverrescuemission.org/ways-to-give/give-items/">See What to Donate</a>
+</div>
+</article>
+</div>
+</div>
+</section>
 <section class="donate" id="give"><div class="drm-jagged-divider" aria-hidden="true"><svg viewBox="0 0 1000 100" preserveAspectRatio="none"><path d="M1000,50l-182.69,-45.286l-292.031,61.197l-190.875,-41.075l-143.748,28.794l-190.656,-23.63l0,70l1000,0l0,-50Z" style="opacity:0.4"></path><path d="M1000,57l-152.781,-22.589l-214.383,19.81l-159.318,-21.471l-177.44,25.875l-192.722,5.627l-103.356,-27.275l0,63.023l1000,0l0,-43Z"></path></svg></div><div class="wrap donate-grid"><div><span class="eyebrow">End homelessness, one life at a time.</span><h2>One generous act can open new possibilities.</h2><p>Your gift helps sustain the people, programs, and relationships that support neighbors through complex challenges.</p></div><div class="donate-actions"><a class="btn light" href="index.html">Give through DRM ↗</a><a class="btn outline" href="get-help.html">Find Help ↗</a></div></div></section></main><section class="section navy subscription-section" id="subscribe"><div class="container subscribe-layout">
 <div class="subscribe-copy">
 <div class="eyebrow">NEWS &amp; STORIES</div>
