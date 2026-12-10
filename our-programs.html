@@ -51,16 +51,42 @@ a{color:inherit}.wrap{width:min(1180px,calc(100% - 48px));margin-inline:auto}
 @media(max-width:900px){.hero-grid{grid-template-columns:1fr}.hero-copy{padding:66px 0 48px}.hero-visual{margin:0 calc((min(1180px,100vw - 48px) - 100vw)/2);height:300px;min-height:300px}.hero-visual img{min-height:300px}.intro-grid,.services-head,.next-grid{grid-template-columns:1fr;gap:20px}.intro{padding-top:65px}.program,.program:nth-child(even){grid-template-columns:1fr 1fr}.program-body{padding:32px}.service-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:640px){.wrap{width:calc(100% - 36px)}.hero-copy{padding:50px 0 38px}.breadcrumb{margin-bottom:22px}.hero-visual{margin:0 -18px;height:240px;min-height:240px}.hero-visual img{min-height:240px}.jumpbar-inner{align-items:flex-start;gap:8px}.jumpbar strong{width:100%}.jumpbar a{font-size:12px}.intro{padding:57px 0 25px}.intro p{font-size:17px}.programs{padding-bottom:70px}.program,.program:nth-child(even){display:flex;flex-direction:column}.program:nth-child(even) .program-media,.program:nth-child(even) .program-body{order:initial}.program-media{min-height:240px}.program-body{padding:28px 24px 34px}.program-desc{font-size:17px}.program-outcome{align-items:flex-start;flex-direction:column;gap:5px}.service-grid{grid-template-columns:1fr}.services{padding:65px 0}.next{padding:58px 0}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+/* Shared What We Do editorial split hero, with a replaceable image source. */
+section.programs-hero{display:grid;grid-template-columns:1.03fr .97fr;align-items:stretch;min-height:700px;background:#202945;color:#fff;overflow:hidden}
+.programs-hero .programs-hero-copy{align-self:center;padding:clamp(70px,8vw,145px) 6vw 65px max(5vw,calc((100vw - 1180px)/2));position:relative;z-index:1}
+.programs-hero .eyebrow{color:#FFC845;font-size:15px;letter-spacing:.13em;text-transform:uppercase}
+.programs-hero h1{font-size:clamp(2.5rem,4.5vw,4rem);max-width:760px;line-height:1.08;letter-spacing:-.04em;margin:28px 0}
+.programs-hero p{max-width:580px;font-size:1.15rem;line-height:1.6;color:#f3f1ef;margin:0}
+.programs-hero .programs-hero-visual{min-height:640px;position:relative;background:#546269 url('https://denverrescuemission.org/wp-content/uploads/2026/12/20260812_drm_1361-copy.webp') 100% 50%/cover no-repeat}
+.programs-hero .programs-hero-visual::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#202945 0,rgba(32,41,69,0) 44%),linear-gradient(0deg,rgba(32,41,69,.42),transparent 50%)}
+.programs-hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.programs-hero .programs-hero-btn{display:inline-flex;justify-content:center;align-items:center;gap:16px;min-height:54px;padding:13px 23px;border:2px solid transparent;text-decoration:none;text-transform:uppercase;letter-spacing:.025em;font-size:14px;font-weight:800;transition:background-color .2s,border-color .2s,color .2s,transform .2s}
+.programs-hero .programs-hero-btn span{font-size:19px;line-height:1}
+.programs-hero .programs-hero-btn-primary{background:#FFC845;color:#202945;border-color:#FFC845}
+.programs-hero .programs-hero-btn-primary:hover{background:#62B1BD;border-color:#62B1BD;color:#202945;transform:translateY(-2px)}
+.programs-hero .programs-hero-btn-secondary{background:rgba(255,255,255,.04);color:#fff;border-color:rgba(255,255,255,.8)}
+.programs-hero .programs-hero-btn-secondary:hover{background:#fff;border-color:#fff;color:#202945;transform:translateY(-2px)}
+.programs-hero .programs-hero-btn:focus-visible{outline:3px solid #FFC845;outline-offset:4px}
+@media(max-width:900px){section.programs-hero{grid-template-columns:1fr;min-height:0}.programs-hero .programs-hero-copy{padding:70px 20px}.programs-hero .programs-hero-visual{min-height:390px}.programs-hero .programs-hero-visual::before{background:linear-gradient(0deg,rgba(32,41,69,.28),transparent 60%)}}
+@media(max-width:640px){.programs-hero .programs-hero-copy{padding:56px 20px}.programs-hero .programs-hero-visual{min-height:270px}.programs-hero-actions{gap:10px}.programs-hero .programs-hero-btn{padding:12px 17px;font-size:13px;min-height:50px}}
+@media(prefers-reduced-motion:reduce){.programs-hero .programs-hero-btn{transition:none}}
 </style>
 </head>
 <body>
 <main id="main">
-<section class="hero"><div class="wrap hero-grid"><div class="hero-copy">
-<div class="breadcrumb"><a href="what-we-do.html">What We Do</a> / Our Programs</div>
-<div class="eyebrow">Support for different needs</div><h1>Our Programs</h1>
+<section class="hero programs-hero" aria-labelledby="programs-hero-title">
+<div class="programs-hero-copy">
+<div class="eyebrow">What We Do / Our Programs</div>
+<h1 id="programs-hero-title">Our Programs</h1>
 <p>There is no single path out of homelessness. Our programs meet people at different moments—responding to immediate needs while creating opportunities for lasting stability.</p>
-<a class="hero-action" href="#explore-programs">Explore Programs</a>
-</div><div class="hero-visual"><img src="https://placehold.co/1200x1000/666666/FFFFFF.png?text=PROGRAMS+HERO+PHOTO" alt="Placeholder for Denver Rescue Mission program photography" width="1200" height="1000"><span class="hero-photo-label">Photography placeholder</span></div></div></section>
+<div class="programs-hero-actions">
+<a class="programs-hero-btn programs-hero-btn-primary" href="#explore-programs">Explore Programs <span aria-hidden="true">↘</span></a>
+<a class="programs-hero-btn programs-hero-btn-secondary" href="get-help.html">Find Help <span aria-hidden="true">↗</span></a>
+</div>
+</div>
+<div class="programs-hero-visual" role="img" aria-label="Denver Rescue Mission program photograph showing a neighbor supported by the Mission"></div>
+</section>
 <nav class="jumpbar" aria-label="Program quick links"><div class="wrap jumpbar-inner"><strong>Jump to a program</strong><a href="#prevention">Prevention</a><a href="#new-life">New Life</a><a href="#bridge">Bridge &amp; Family Shelter</a><a href="#overnight">Overnight Shelter</a><a href="#food-pantry">Food &amp; Essentials</a></div></nav>
 <section class="intro" id="explore-programs"><div class="wrap intro-grid"><div><div class="eyebrow">Meeting people where they are</div><h2>Different programs. A shared commitment to change.</h2></div><p>Some neighbors need help with an urgent crisis. Others need time, accountability and practical support to rebuild. Explore the programs that make this work possible.</p></div></section>
 <section class="programs" aria-label="Denver Rescue Mission programs"><div class="wrap"><div class="program-stack">
