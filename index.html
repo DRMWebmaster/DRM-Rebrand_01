@@ -145,7 +145,17 @@ section.hero.hero-screenshot .hero-screenshot-image{display:block!important;widt
 <style>/* Home vision: 30px across desktop, scales on small screens */ .drm-vision-copy{font-size:clamp(23px,2.35vw,30px)!important;}</style><style>
 /* Phase One prototype-only page directory — separate from the WordPress header */
 
-</style><link rel="stylesheet" href="assets/site-overrides.css"/>
+<style id="drm-home-layout-refinements">
+/* Our Approach: two-thirds text, one-third image on wider screens. */
+#explore > .split{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}
+#explore > .split > div{min-width:0}
+#explore .split img{display:block;width:100%}
+/* Align the Stories footer link to the right at every viewport size. */
+.drm-stories-carousel__bottom{justify-content:flex-end}
+.drm-stories-carousel__all{margin-left:auto;text-align:right}
+@media(max-width:720px){#explore > .split{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.drm-stories-carousel__bottom{flex-direction:row;align-items:center;justify-content:flex-end}}
+</style></style><link rel="stylesheet" href="assets/site-overrides.css"/>
 <style>
 /* Subtle branded texture behind the homepage participant story. */
 .drm-story-section{position:relative;isolation:isolate;background:#fff}
