@@ -33,8 +33,8 @@ Status: In progress. Branch: `1.1`. No deployment requested. This file tracks im
 - [ ] FAQ
 - [ ] Contact
 
-### Stage C — Get Involved (planned)
-- [ ] Get Involved landing
+### Stage C — Get Involved (landing built; detail pages pending)
+- [x] Get Involved landing — six pathways, full-width navy icon navigation with 1280px inner frame, and homepage Stories of Changed Lives carousel
 - [ ] Volunteer
 - [ ] Corporate Engagement
 - [ ] Young Professionals
@@ -58,7 +58,7 @@ Status: In progress. Branch: `1.1`. No deployment requested. This file tracks im
 
 ## Review gates
 - Source content and official program terminology checked against live DenverRescueMission.org.
-- Responsive layout and keyboard navigation checked; legible 20px body and responsive heading scales.
+- Responsive layout and keyboard navigation checked; legible 18px body and responsive heading scales.
 - Real image URLs used when available, sized placeholders otherwise.
 - All prototype links work; external forms remain external rather than mocked as functional.
 - No new branch, no automatic deployment. Publishing and visual approval remain separate.
@@ -71,3 +71,12 @@ Status: In progress. Branch: `1.1`. No deployment requested. This file tracks im
 - [x] Remove the unused monthly KPI dashboard, public JSON, JavaScript, and spreadsheet-publishing specification.
 - [ ] Browser-review the desktop and mobile appearance before launch.
 - [ ] Add a permanent 2026 Impact Report download link when its approved URL is available.
+
+## Get Involved landing — design implementation (branch 1.1)
+- [x] Replace the prototype page with the approved image-guided layout, including split hero, two-column introduction, six-icon navy navigation band, Denver feature, giving/serving invitation, six opportunity cards and annual volunteer results.
+- [x] Make the navy icon band full-bleed while constraining its icon/link grid to the approved 1280px wide container.
+- [x] Reuse the existing homepage's seven-story portrait carousel with the original story URLs and accessible previous/next controls.
+- [x] Use clearly labeled gray placeholders for every photograph, including story portraits; no WordPress API/image fetching on this page.
+- [x] Preserve the shared sticky header, footer, interior newsletter design, 18px body/button baseline and normal-weight buttons.
+- [ ] Complete desktop/mobile browser visual QA and replace placeholders after imagery is approved.
+- [ ] Connect the newsletter signup to the approved form backend before publishing.
