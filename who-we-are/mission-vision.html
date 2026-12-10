@@ -73,6 +73,18 @@
  .mv-values-outcome svg{width:46px;height:46px}
  .mv-values-outcome+.mv-values-outcome{padding-left:28px}
 }
+/* Desktop editorial split: text left, original layered petal artwork right. */
+@media(min-width:960px){
+ .mv-values .mv-values-wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:clamp(28px,4vw,72px);align-items:center}
+ .mv-values-heading{text-align:left;max-width:none;margin:0}
+ .mv-values-heading p{margin:0;max-width:520px}
+ .mv-values-figure{width:100%;min-width:0;max-width:none;margin:0}
+ .mv-values-stage{margin:0}
+ .mv-values-outcomes{margin-top:12px;gap:12px}
+ .mv-values-outcome{font-size:clamp(12px,1.17vw,16px);gap:9px}
+ .mv-values-outcome svg{width:36px;height:36px}
+ .mv-values-outcome+.mv-values-outcome{padding-left:14px}
+}
 @media(max-width:420px){
  .mv-values .mv-values-wrap{width:calc(100% - 24px)}
  .mv-values-outcomes{gap:8px}
