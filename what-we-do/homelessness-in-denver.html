@@ -196,16 +196,16 @@
 }
 .stat-section .stat::after{
  content:"";position:absolute;z-index:-1;inset:0;
- background:linear-gradient(180deg,rgba(15,19,34,.02) 0%,rgba(15,19,34,.05) 27%,rgba(15,19,34,.42) 52%,rgba(20,26,44,.91) 77%,#202945 100%);
+ background:linear-gradient(180deg,rgba(15,19,34,0) 0%,rgba(15,19,34,0) 35%,rgba(15,19,34,.20) 57%,rgba(20,26,44,.70) 80%,rgba(20,26,44,.89) 100%);
 }
 .stat-section .stat:nth-child(1)::before{background-image:url('https://denverrescuemission.org/wp-content/uploads/2025/06/homelessness-in-denver-19.webp')}
 .stat-section .stat:nth-child(2)::before{background-image:url('https://denverrescuemission.org/wp-content/uploads/2025/06/homelessness-in-denver-17.webp')}
 .stat-section .stat:nth-child(3)::before{background-image:url('https://denverrescuemission.org/wp-content/uploads/2025/06/homelessness-in-denver-16.webp')}
 .stat-section .stat:nth-child(4)::before{background-image:url('https://denverrescuemission.org/wp-content/uploads/2025/06/homelessness-in-denver-15.webp')}
 .stat-section .stat strong{
- position:relative;display:block;color:#862633;font-size:clamp(31px,3vw,45px);
- line-height:1.1;letter-spacing:-.035em;margin:0 0 14px;padding:7px 13px;
- background:rgba(255,255,255,.96);border-radius:3px;text-shadow:none;
+ position:relative;display:block;color:#62B1BD;font-size:clamp(28px,2.5vw,38px);
+ line-height:1.1;letter-spacing:-.03em;margin:0 0 12px;padding:0;
+ background:transparent;border-radius:0;text-shadow:0 1px 8px rgba(0,0,0,.6);
 }
 .stat-section .stat span{
  display:block;color:#fff;max-width:245px;min-height:4.5em;margin:0;
@@ -215,14 +215,14 @@
 @media(max-width:900px){
  .stat-section .stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
  .stat-section .stat,.stat-section .stat:first-child,.stat-section .stat:nth-child(3){min-height:390px}
- .stat-section .stat strong{font-size:clamp(34px,4.5vw,43px)}
+ .stat-section .stat strong{font-size:clamp(30px,3.8vw,37px)}
 }
 @media(max-width:560px){
  .stat-section .stats{grid-template-columns:1fr;gap:14px}
  .stat-section .stat,.stat-section .stat:first-child,.stat-section .stat:nth-child(3){
   min-height:365px;padding:35px 28px 30px!important;border:0
  }
- .stat-section .stat strong{font-size:48px}
+ .stat-section .stat strong{font-size:36px}
  .stat-section .stat span{font-size:17px;max-width:300px;min-height:0}
 }
 /* Mission response: supplied mission-specific photograph, replacing History imagery. */
