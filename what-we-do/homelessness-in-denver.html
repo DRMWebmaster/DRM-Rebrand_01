@@ -61,6 +61,16 @@
 @media(max-width:460px){.subscription-section .subscribe-fields{grid-template-columns:1fr}.subscription-section .subscribe-field:last-child{grid-column:auto}.subscription-section .subscribe-submit.btn.blue{width:100%}}
 
 /* Homelessness in Denver — full-page editorial redesign using existing site palette. */
+
+/* Six contributing factors in a compact, two-column editorial layout. */
+@media(min-width:741px){
+ .barriers .barrier-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:stretch}
+ .barriers .barrier{grid-template-columns:49px minmax(0,1fr);gap:15px;padding:21px 19px;height:100%}
+ .barriers .barrier .number{font-size:27px;padding:3px 10px 3px 0}
+ .barriers .barrier h3{font-size:clamp(19px,1.8vw,23px)}
+ .barriers .barrier p{font-size:15px;line-height:1.5}
+}
+
 .hero.homelessness-hero,.hero.homelessness-hero>.wrap,.hero.homelessness-hero h1,.hero.homelessness-hero .intro{background-color:transparent!important;box-shadow:none!important}
 .hero.homelessness-hero{background-color:#202945!important;background-image:linear-gradient(90deg,rgba(32,41,69,.08) 0%,rgba(32,41,69,.22) 39%,rgba(32,41,69,.85) 52%,#202945 100%),url('../assets/homelessness-in-denver-hero.webp')!important}
 .hero.homelessness-hero>.wrap{background:transparent!important}
@@ -174,13 +184,14 @@
  <div class="homeless-narrow">
   <div class="eyebrow">WHY HOMELESSNESS HAPPENS</div>
   <h2 class="section-heading" id="homeless-causes-title">There is no single cause of homelessness.</h2>
-  <p class="barrier-lead">Homelessness is complex. These challenges can overlap, making housing difficult to obtain or maintain.</p>
+  <p class="barrier-lead">Homelessness is complex. These are common contributing factors that can overlap, making housing difficult to obtain or maintain.</p>
   <div class="barrier-list">
    <article class="barrier"><span class="number">01</span><div><h3>Lack of affordable housing</h3><p>Rapidly rising housing costs can put stable homes beyond the reach of people and families with low incomes.</p></div></article>
    <article class="barrier"><span class="number">02</span><div><h3>Chronic health conditions</h3><p>Illness, injury, and limited access to healthcare may disrupt work, income, and the ability to maintain housing.</p></div></article>
    <article class="barrier"><span class="number">03</span><div><h3>Domestic violence</h3><p>Leaving an unsafe home can mean losing housing and the support or resources needed to begin again.</p></div></article>
    <article class="barrier"><span class="number">04</span><div><h3>Job loss</h3><p>Unemployment, low wages, and the cost of living can quickly put a household at risk of losing its housing.</p></div></article>
    <article class="barrier"><span class="number">05</span><div><h3>Substance use challenges</h3><p>Without access to appropriate treatment and support, addiction can become a major barrier to stability.</p></div></article>
+   <article class="barrier"><span class="number">06</span><div><h3>Relationship and family breakdown</h3><p>Separation, family conflict and the loss of personal support networks can leave individuals without a safe or stable place to live. When relationships break down, people may have few resources to fall back on during difficult circumstances.</p></div></article>
   </div>
  </div>
 </section>
