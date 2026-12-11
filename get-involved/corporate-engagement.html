@@ -35,28 +35,35 @@
 @media(max-width:1050px){.ce-logo-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:700px){.ce-logo-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.ce-logo-grid .ce-logo{min-height:115px;padding:14px}.ce-logo-grid .ce-logo img{max-height:94px}}
 .ce-partners{padding:clamp(65px,7vw,96px) 0;background:#fff}
-/* Sponsor recognition tiers: logo counts can grow independently without changing layouts. */
-.ce-partners__featured{display:grid;gap:32px;margin-top:42px}
-.ce-partners__lower{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px;align-items:stretch}
-.ce-partners__lower .ce-partner-tier__heading{padding:26px 28px;align-items:flex-start;flex-wrap:wrap}
-.ce-partners__lower .ce-partner-tier__heading h3{font-size:clamp(22px,2.2vw,30px)}
-.ce-partners__lower .ce-partner-tier__logos{grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));padding:28px;gap:14px}
-@media(max-width:800px){.ce-partners__lower{grid-template-columns:1fr;gap:24px}}
-.ce-partner-tier{--tier-accent:var(--water);border:1px solid #dce0e4;border-top:5px solid var(--tier-accent);background:#fff;min-width:0}
-.ce-partner-tier--champion{--tier-accent:var(--gold);border:0;border-top:5px solid var(--gold)}
-.ce-partner-tier--builder{--tier-accent:var(--red)}
-.ce-partner-tier__heading{display:flex;justify-content:space-between;align-items:center;gap:22px;padding:30px clamp(24px,3.5vw,46px);border-bottom:1px solid #e5e8eb}
-.ce-partner-tier--champion .ce-partner-tier__heading{background:var(--navy);color:#fff;border-bottom:0;padding-block:36px}
-.ce-partner-tier__heading h3{font-size:clamp(24px,2.8vw,37px);line-height:1.16;letter-spacing:-.035em;margin:0}
-.ce-partner-tier__heading strong{font-size:clamp(22px,2.4vw,30px);line-height:1.2;white-space:nowrap}
-.ce-partner-tier__label{display:block;font-size:12px;letter-spacing:.15em;color:var(--gold);margin-bottom:12px}
-.ce-partner-tier__logos{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:18px;padding:clamp(24px,3vw,40px);align-items:stretch}
-.ce-partner-tier__logos .ce-logo{min-height:145px;border:1px solid #e6e9ec;background:#fff;padding:18px}
-.ce-partner-tier__logos .ce-logo img{display:block;width:100%;height:110px;max-height:110px;object-fit:contain}
-.ce-partner-tier__logos .ce-logo:only-child{grid-column:1/-1;justify-self:center;width:min(100%,300px)}
+/* Corporate recognition wall: editorial hierarchy, not sponsorship pricing cards.
+   Every tier accepts one or many logos with no markup/layout change. */
+.ce-partners__featured{display:grid;gap:clamp(60px,7vw,92px);margin-top:clamp(48px,6vw,80px)}
+.ce-partner-tier{min-width:0;background:transparent;border:0}
+.ce-partner-tier__heading{display:flex;justify-content:space-between;align-items:flex-end;gap:22px;padding:0 0 19px;border-bottom:2px solid #dce1e5;position:relative}
+.ce-partner-tier__heading::after{content:"";position:absolute;bottom:-2px;left:0;width:95px;height:3px;background:var(--water)}
+.ce-partner-tier--champion .ce-partner-tier__heading{border-bottom-color:#c3c9d3}
+.ce-partner-tier--champion .ce-partner-tier__heading::after{width:145px;height:4px;background:var(--gold)}
+.ce-partner-tier--builder .ce-partner-tier__heading::after{background:var(--red)}
+.ce-partner-tier__heading h3{font-size:clamp(23px,2.7vw,34px);line-height:1.14;letter-spacing:-.035em;margin:0;color:var(--navy)}
+.ce-partner-tier--champion .ce-partner-tier__heading h3{font-size:clamp(31px,3.65vw,48px)}
+.ce-partner-tier__heading strong{font-size:clamp(15px,1.5vw,19px);line-height:1.35;letter-spacing:.025em;font-weight:400;color:var(--red);white-space:nowrap}
+.ce-partner-tier__label{display:block;font-size:13px;font-weight:400;letter-spacing:.13em;color:var(--red);margin:0 0 12px}
+.ce-partner-tier__logos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:clamp(20px,3vw,38px);padding:32px 6px 0;align-items:center}
+.ce-partner-tier__logos .ce-logo{background:transparent;min-width:0;min-height:148px;padding:12px;border:0;display:flex;justify-content:center;align-items:center}
+.ce-partner-tier__logos .ce-logo img{display:block;width:100%;height:120px;max-height:120px;object-fit:contain}
+.ce-partner-tier__logos .ce-logo:only-child{grid-column:1/-1;justify-self:center;width:min(100%,340px)}
+.ce-partner-tier--champion .ce-partner-tier__logos{padding-top:40px}
+.ce-partner-tier--champion .ce-partner-tier__logos .ce-logo{min-height:170px}
+.ce-partner-tier--champion .ce-partner-tier__logos .ce-logo img{height:145px;max-height:145px}
 .ce-partner-tier__logos:empty{display:none}
-.ce-partners__additional{margin:clamp(90px,10vw,145px) 0 27px;padding-top:34px;border-top:1px solid #d9dde2;font-size:clamp(24px,3vw,34px)}
-@media(max-width:700px){.ce-partner-tier__heading{align-items:flex-start;flex-direction:column;gap:10px;padding:24px}.ce-partner-tier--champion .ce-partner-tier__heading{padding:29px 24px}.ce-partner-tier__logos{grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:12px;padding:22px}.ce-partner-tier__logos .ce-logo{min-height:120px;padding:13px}.ce-partner-tier__logos .ce-logo img{height:94px;max-height:94px}.ce-partners__additional{margin-top:85px}}
+.ce-partners__lower{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(35px,5vw,78px);align-items:start}
+.ce-partners__lower .ce-partner-tier__heading{min-height:92px}
+.ce-partners__lower .ce-partner-tier__heading h3{font-size:clamp(23px,2.25vw,30px)}
+.ce-partners__lower .ce-partner-tier__logos{grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:16px}
+.ce-partners__lower .ce-partner-tier__logos .ce-logo:only-child{width:min(100%,260px)}
+.ce-partners__additional{margin:clamp(100px,11vw,155px) 0 27px;padding-top:38px;border-top:1px solid #d9dde2;font-size:clamp(24px,3vw,34px)}
+@media(max-width:800px){.ce-partners__lower{grid-template-columns:1fr;gap:60px}.ce-partners__lower .ce-partner-tier__heading{min-height:0}}
+@media(max-width:700px){.ce-partner-tier__heading{align-items:flex-start;flex-direction:column;gap:10px}.ce-partner-tier__logos{grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));padding-top:26px;gap:10px}.ce-partner-tier__logos .ce-logo{min-height:120px}.ce-partner-tier__logos .ce-logo img{height:100px;max-height:100px}.ce-partner-tier--champion .ce-partner-tier__logos .ce-logo img{height:125px;max-height:125px}.ce-partners__additional{margin-top:90px}}
 .ce-news{background:var(--navy);color:#fff;padding:73px 0}.ce-news__grid{display:grid;grid-template-columns:1fr 1fr;gap:45px}.ce-news .ce-eyebrow{color:var(--gold)}.ce-news h2{margin-bottom:20px}.ce-fields{display:grid;grid-template-columns:1fr 1fr;gap:13px}.ce-fields label{font-size:14px;font-weight:700}.ce-fields label:last-child{grid-column:1/-1}.ce-fields input{width:100%;padding:12px;font:inherit;margin-top:4px}.ce-news button{cursor:pointer;margin-top:17px}.ce-news output{display:block;font-size:13px;margin-top:10px}.ce-foot{background:var(--oat);padding:30px 0;font-size:14px}
 @media(max-width:1050px){.ce-reasons__grid{grid-template-columns:repeat(2,1fr)}.ce-tier__grid{grid-template-columns:1fr}.ce-tier h3{min-height:0}}
 @media(max-width:700px){.ce-wide,.ce-narrow{width:calc(100% - 40px)}.ce-hero{grid-template-columns:1fr}.ce-hero__copy{grid-column:1;grid-row:1;padding:65px 24px}.ce-hero__photo{grid-column:1;grid-row:2;min-height:300px}.ce-hero__photo::after{background:linear-gradient(0deg,transparent,#202945)}.ce-intro__layout,.ce-ways__grid,.ce-contact__grid,.ce-news__grid{grid-template-columns:1fr}.ce-intro__text{padding-left:23px}.ce-reasons__grid.ce-fields{grid-template-columns:1fr}.ce-fields label:last-child{grid-column:auto}}
