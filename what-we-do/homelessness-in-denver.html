@@ -164,15 +164,21 @@
  .change::before{background:linear-gradient(90deg,rgba(32,41,69,.97),rgba(32,41,69,.8)),url('../assets/history-hero.webp') center/cover no-repeat}
 }
 
-/* Causes section: dark photographic treatment with uniformly light, readable cards. */
+/* Causes section: show approved photograph without blocking gradient layers. */
 .barriers{
- background:#202945 linear-gradient(rgba(20,27,46,.83),rgba(20,27,46,.87)),
- url('https://denverrescuemission.org/wp-content/uploads/2025/06/homelessness-in-denver-18.webp') center center/cover no-repeat;
+ background:url('https://denverrescuemission.org/wp-content/uploads/2025/06/homelessness-in-denver-18.webp') center center / cover no-repeat;
  color:#fff;
 }
 .barriers .eyebrow{color:#FFC845}
 .barriers .section-heading,.barriers .barrier-lead{color:#fff}
-.barriers .barrier{background:#F6F8F9;border-color:#DCE3E7;color:#202945}
+.barriers .barrier{
+ background:rgba(255,255,255,.35);
+ border:1px solid rgba(255,255,255,.25);
+ color:#fff;
+}
+.barriers .barrier h3,.barriers .barrier .number{color:#FFC845}
+.barriers .barrier p{color:#fff}
+.barriers .barrier .number{border-right-color:rgba(255,255,255,.5)}
 
 /* 2026 PIT count: clean white section with portrait-forward photographic cards.
    Preserve the verified 2026 metrics while keeping faces visible above a dark caption zone. */
