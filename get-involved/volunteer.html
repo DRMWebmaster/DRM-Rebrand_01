@@ -49,9 +49,15 @@
 .vol-group__copy{align-self:center;padding:clamp(62px,7vw,100px) max(32px,calc((100vw - 1240px)/2)) clamp(62px,7vw,100px) clamp(32px,5vw,85px)}
 .vol-group .vol-eyebrow{color:var(--vol-gold)}.vol-group h2{max-width:620px;margin-bottom:20px}.vol-group p{font-size:18px;max-width:590px;line-height:1.65;color:#f0f2f6}
 .vol-group__note{font-size:15px!important;color:#d9e5ea!important;margin-top:18px}
-.vol-depth{padding:clamp(72px,8vw,110px) 0;background:#fff}.vol-depth__grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
-.vol-depth__panel{padding:clamp(33px,4vw,56px);background:#edf4f6;display:flex;flex-direction:column;min-height:0}
-.vol-depth__panel h2{font-size:clamp(30px,3vw,42px);margin-bottom:19px}.vol-depth__panel p{font-size:17px;line-height:1.65;color:#445069;margin-bottom:25px}.vol-depth__panel .vol-actions{margin-top:auto}
+/* Full-bleed reverse of the Group Volunteering split: content left, photo right. */
+.vol-change{display:grid;grid-template-columns:1fr 1fr;background:var(--vol-red);color:#fff;min-height:490px}
+.vol-change__copy{align-self:center;padding:clamp(62px,7vw,100px) clamp(32px,5vw,85px) clamp(62px,7vw,100px) max(32px,calc((100vw - 1240px)/2))}
+.vol-change .vol-eyebrow{color:var(--vol-gold)}
+.vol-change h2{max-width:620px;margin-bottom:20px}
+.vol-change p{font-size:18px;max-width:590px;line-height:1.65;color:#f0f2f6}
+.vol-change__photo{position:relative;min-height:490px}
+.vol-change__photo img{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
+@media(max-width:700px){.vol-change{grid-template-columns:1fr;min-height:0}.vol-change__copy{padding:65px 23px}.vol-change__photo{min-height:290px}}
 .vol-benefits{padding:clamp(60px,6vw,90px) 0;background:var(--vol-water)}.vol-benefits__layout{display:grid;grid-template-columns:.85fr 1.15fr;gap:60px;align-items:center}
 .vol-benefits .vol-eyebrow{color:var(--vol-navy)}.vol-benefits h2{max-width:470px}.vol-benefits p{font-size:18px;line-height:1.6}
 .vol-faq-section{padding:clamp(76px,8vw,115px) 0;background:#fff}.vol-faq-section h2{margin-bottom:29px}
@@ -108,9 +114,10 @@
  <div class="vol-group__copy"><span class="vol-eyebrow">SERVE TOGETHER</span><h2 id="vol-groups-title">Bring your group. Make a difference.</h2><p>Groups of 2–10 people can serve in a variety of ways. Our greatest needs for groups include serving meals and supporting donation sorting at the Ministry Outreach Center.</p><p class="vol-group__note">Meal-service groups: 2–10 people. Warehouse groups: 2–5 people. Have a larger group? Contact the Mission to discuss options.</p>
  <div class="vol-actions"><a class="vol-button" href="https://volunteer.denverrescuemission.org/volunteers/s/groups" target="_blank" rel="noopener noreferrer">Explore Group Opportunities</a><a class="vol-button vol-button--outline" href="https://denverrescuemission.org/who-we-are/contact-us/" target="_blank" rel="noopener noreferrer">Contact Volunteer Services</a></div></div>
 </section>
-<section class="vol-depth" aria-labelledby="vol-change-heading"><div class="vol-wide">
- <article class="vol-depth__panel"><span class="vol-eyebrow">COMMIT TO CONNECTION</span><h2 id="vol-change-heading">Become a Change Maker.</h2><p>Change Makers invest more deeply in the lives of neighbors experiencing homelessness and poverty through ongoing service, relationships and specialized roles.</p><div class="vol-actions"><a class="vol-button" href="https://volunteer.denverrescuemission.org/volunteers/s/change-makers" target="_blank" rel="noopener noreferrer">Explore Change Makers</a></div></article>
- </div></section>
+<section class="vol-change" aria-labelledby="vol-change-heading">
+ <div class="vol-change__copy"><span class="vol-eyebrow">COMMIT TO CONNECTION</span><h2 id="vol-change-heading">Become a Change Maker.</h2><p>Change Makers invest more deeply in the lives of neighbors experiencing homelessness and poverty through ongoing service, relationships and specialized roles.</p><div class="vol-actions"><a class="vol-button" href="https://volunteer.denverrescuemission.org/volunteers/s/change-makers" target="_blank" rel="noopener noreferrer">Explore Change Makers</a></div></div>
+ <div class="vol-change__photo"><img src="https://denverrescuemission.org/wp-content/uploads/2019/05/get-involved-3.webp" alt="A volunteer spending time helping a child with an activity" loading="lazy" decoding="async"></div>
+</section>
 <section class="vol-benefits" aria-labelledby="vol-benefits-heading"><div class="vol-wide vol-benefits__layout">
  <div><span class="vol-eyebrow">VOLUNTEERING HAS ITS PERKS</span><h2 id="vol-benefits-heading">Your employer may support your service.</h2></div>
  <div><p>Some employers offer paid time off for volunteering or grants recognizing hours served. Ask your employer whether they offer volunteer benefits—and how to participate.</p><div class="vol-actions"><a class="vol-button vol-button--outline" href="https://denverrescuemission.org/who-we-are/contact-us/" target="_blank" rel="noopener noreferrer">Contact Us</a></div></div>
