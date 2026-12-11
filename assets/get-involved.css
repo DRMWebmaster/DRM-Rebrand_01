@@ -222,7 +222,8 @@ body{margin:0;background:#fff;color:var(--gi-ink);font-family:Arial,Helvetica,sa
 /* Fold the six-icon quick navigation into the navy involvement section. */
 .gi-statement{padding-bottom:clamp(48px,5vw,75px)}
 .gi-statement p{margin-bottom:38px}
-.gi-statement .gi-pathways{width:100%;margin-top:25px}
+.gi-statement .gi-pathways{width:100%;margin-top:25px;background:var(--gi-red)}
+.gi-statement .gi-pathway:hover,.gi-statement .gi-pathway:focus-visible{background:#70202b}
 .gi-statement .gi-pathways .gi-wide{width:min(1280px,100%);padding:22px 0 0}
 .gi-statement .gi-pathway{border-color:#748099}
 /* Ensure the full-width stories image always paints above the section background. */
