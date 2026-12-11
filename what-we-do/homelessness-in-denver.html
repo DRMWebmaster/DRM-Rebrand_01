@@ -221,6 +221,12 @@
  url('https://denverrescuemission.org/wp-content/uploads/2025/06/homelessness-in-denver-18.webp') center/cover no-repeat;
 }
 
+/* Full-width downward triangle bridging the burgundy response and navy stories sections. */
+.change{overflow:visible;z-index:2}
+.change::after{content:"";position:absolute;left:0;right:0;bottom:-62px;height:63px;background:#862633;clip-path:polygon(0 0,100% 0,50% 100%);pointer-events:none}
+.homeless-stories{padding-top:clamp(115px,11vw,155px)}
+@media(max-width:740px){.change::after{bottom:-38px;height:39px}.homeless-stories{padding-top:100px}}
+
 /* How We Respond: solid DRM burgundy, with accessible contrasting actions. */
 .change{background:#862633}
 .change::before{display:none}
