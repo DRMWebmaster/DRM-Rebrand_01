@@ -271,3 +271,21 @@ body:not(.drm-homepage) section:is(.subscribe,.subscription-section,.ce-news,.vo
   width:100%;
  }
 }
+
+
+/* Sitewide eyebrow typography — standard hero/section eyebrow labels.
+   Keep color contextual (dark/light backgrounds use their existing palette).
+   Do not apply to chapter numbering, form labels, or compact UI metadata. */
+body :is(
+  .eyebrow,
+  .kicker,
+  .drm-hero-kicker,
+  [class*="-eyebrow"],
+  [class*="__eyebrow"]
+){
+  font-size:16px!important;
+  font-weight:400!important;
+  letter-spacing:.13em!important;
+  line-height:1.4!important;
+  text-transform:uppercase!important;
+}
