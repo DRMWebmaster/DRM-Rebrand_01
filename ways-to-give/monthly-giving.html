@@ -16,16 +16,14 @@
 .poh-section{padding:clamp(70px,8vw,108px) 0;scroll-margin-top:120px}
 .poh .btn{display:inline-flex;min-height:52px;align-items:center;justify-content:center;padding:13px 26px;border:0;background:var(--poh-water);color:var(--poh-navy);font:400 18px/1.3 Arial,sans-serif;text-decoration:none;text-transform:uppercase;text-align:center}
 .poh .btn:hover{background:var(--poh-navy);color:white}.poh .btn.poh-gold{background:var(--poh-gold);color:var(--poh-navy)}.poh .btn.poh-gold:hover{background:#ffe29b;color:var(--poh-navy)}
-.poh .btn.poh-outline{background:transparent;border:2px solid white;color:white}.poh .btn.poh-outline:hover{background:white;color:var(--poh-navy)}
 .poh a:focus-visible{outline:3px solid var(--poh-red);outline-offset:4px}.poh-hero a:focus-visible,.poh-join a:focus-visible{outline-color:var(--poh-gold)}
 .poh-hero{display:grid;grid-template-columns:1fr 1fr;min-height:620px;background:var(--poh-navy);color:white;overflow:hidden}
 .poh-hero__photo{position:relative;min-height:620px}.poh-hero__photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:14% center}
 .poh-hero__photo::after{content:"";position:absolute;inset:0;background:linear-gradient(270deg,var(--poh-navy) 0%,rgba(32,41,69,.38) 11%,transparent 24%);pointer-events:none}
 .poh-hero__copy{position:relative;align-self:center;z-index:1;padding:clamp(60px,7vw,110px) max(5vw,calc((100vw - 1170px)/2)) clamp(60px,7vw,110px) 3vw}
 .poh-hero .eyebrow{color:var(--poh-gold)}.poh-hero p{font-size:20px;line-height:1.55;max-width:580px;margin:22px 0 28px;color:white}
-.poh-hero__actions{display:flex;flex-wrap:wrap;gap:12px}
-.poh-member{background:var(--poh-oat);padding:35px 0}.poh-member__grid{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:25px;align-items:center}
-.poh-member h2{font-size:clamp(25px,3vw,36px)!important}.poh-member p{margin-top:10px}
+.poh-hero__actions{display:flex;flex-direction:column;align-items:flex-start;gap:14px}
+.poh-hero__actions .poh-member-link{color:#fff!important;font-size:16px;line-height:1.5;text-decoration:underline;text-underline-offset:4px}.poh-hero__actions .poh-member-link:hover{color:var(--poh-gold)!important}
 .poh-impact__intro{text-align:center;max-width:810px;margin:0 auto 42px}.poh-impact__intro p{color:#48546b;line-height:1.6}
 .poh-impact__grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px;list-style:none;padding:0;margin:0}
 .poh-impact__grid li{display:flex;flex-direction:column;align-items:center;text-align:center;padding:25px 12px;background:var(--poh-oat);border-top:4px solid var(--poh-water);min-width:0}
@@ -41,7 +39,7 @@
 .poh-contact__copy p{max-width:680px}.poh-contact__actions{display:flex;align-items:center;flex-wrap:wrap;gap:16px 25px;margin-top:25px}.poh-phone{font-weight:700;text-decoration:underline;text-underline-offset:4px}
 .subscribe .wrap{margin-inline:auto}.subscribe .eyebrow{display:block}.subscribe h2{letter-spacing:-.035em}
 @media(max-width:1060px){.poh-impact__grid{grid-template-columns:repeat(3,minmax(0,1fr))}.poh-hero,.poh-hero__photo{min-height:540px}}
-@media(max-width:760px){.poh-wrap,.poh-wide{width:calc(100% - 40px)}.poh-hero,.poh-updates,.poh-member__grid,.poh-join__grid,.poh-contact__grid{grid-template-columns:1fr}.poh-hero{min-height:0}.poh-hero__copy{grid-row:1;padding:60px 20px 40px}.poh-hero__photo{grid-row:2;min-height:0;aspect-ratio:16/10}.poh-hero__photo::after{background:linear-gradient(180deg,var(--poh-navy) 0%,rgba(32,41,69,.38) 10%,transparent 28%)}.poh-member .btn,.poh-join .btn{justify-self:start}.poh-updates__photo{min-height:0;aspect-ratio:16/10}.poh-updates__copy{padding:50px 20px 62px}.poh-contact img{max-width:320px}.poh-contact__grid{gap:28px}}
+@media(max-width:760px){.poh-wrap,.poh-wide{width:calc(100% - 40px)}.poh-hero,.poh-updates,.poh-join__grid,.poh-contact__grid{grid-template-columns:1fr}.poh-hero{min-height:0}.poh-hero__copy{grid-row:1;padding:60px 20px 40px}.poh-hero__photo{grid-row:2;min-height:0;aspect-ratio:16/10}.poh-hero__photo::after{background:linear-gradient(180deg,var(--poh-navy) 0%,rgba(32,41,69,.38) 10%,transparent 28%)}.poh-join .btn{justify-self:start}.poh-updates__photo{min-height:0;aspect-ratio:16/10}.poh-updates__copy{padding:50px 20px 62px}.poh-contact img{max-width:320px}.poh-contact__grid{gap:28px}}
 @media(max-width:540px){.poh-impact__grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.poh-impact__grid li{padding:20px 10px}.poh-impact__grid img{width:70px;height:70px}.poh-hero__actions{flex-direction:column;align-items:flex-start}}
 </style>
 </head>
@@ -52,9 +50,8 @@
 <!-- Source: https://denverrescuemission.org/ways-to-give/give-monthly/ -->
 <section class="poh-hero" aria-labelledby="poh-title">
 <div class="poh-hero__photo"><img src="../assets/monthly-giving-hero.webp" alt="A man carrying a bag with the Denver skyline in the background" loading="eager" decoding="async" fetchpriority="high"></div>
-<div class="poh-hero__copy"><span class="eyebrow">Give Monthly</span><h1 id="poh-title">Create lasting hope through monthly giving.</h1><p>Join Pathways of Hope, our online monthly giving program, and walk alongside neighbors on their journey out of homelessness.</p><div class="poh-hero__actions"><a class="btn poh-gold" href="https://denverrescuemission.org/ways-to-give/give-monthly/?campaignid=187305&amp;checkout=drm-poh&amp;showform=true">Join Pathways of Hope</a><a class="btn poh-outline" href="https://pathways.denverrescuemission.org/manage-your-account/">Manage Monthly Gifts</a></div></div>
+<div class="poh-hero__copy"><span class="eyebrow">Give Monthly</span><h1 id="poh-title">Create lasting hope through monthly giving.</h1><p>Join Pathways of Hope, our online monthly giving program, and walk alongside neighbors on their journey out of homelessness.</p><div class="poh-hero__actions"><a class="btn poh-gold" href="https://denverrescuemission.org/ways-to-give/give-monthly/?campaignid=187305&amp;checkout=drm-poh&amp;showform=true">Join Pathways of Hope</a><a class="poh-member-link" href="https://pathways.denverrescuemission.org/">Already a Member?</a></div></div>
 </section>
-<section class="poh-member" aria-labelledby="poh-member-title"><div class="poh-wrap poh-member__grid"><div><h2 id="poh-member-title">Already a Member?</h2><p>Thank you for making hope possible. Visit the member site to review or manage your recurring gifts.</p></div><a class="btn" href="https://pathways.denverrescuemission.org/">Visit Member Site</a></div></section>
 <section class="poh-section poh-impact" aria-labelledby="poh-impact-title"><div class="poh-wide"><div class="poh-impact__intro"><span class="eyebrow">Your Monthly Impact</span><h2 id="poh-impact-title">Support at every step of the journey.</h2><p>Your ongoing generosity helps provide the resources neighbors need to rebuild their lives.</p></div><ul class="poh-impact__grid"><li><img src="https://denverrescuemission.org/wp-content/uploads/2021/08/give-monthly-8.webp" alt="" width="104" height="104" loading="lazy" decoding="async"><h3>Meals and emergency shelter</h3></li>
 <li><img src="https://denverrescuemission.org/wp-content/uploads/2020/07/give-monthly-2.webp" alt="" width="104" height="104" loading="lazy" decoding="async"><h3>Clothing and personal hygiene</h3></li>
 <li><img src="https://denverrescuemission.org/wp-content/uploads/2020/07/give-monthly-5.webp" alt="" width="104" height="104" loading="lazy" decoding="async"><h3>Addiction recovery</h3></li>
