@@ -36,7 +36,13 @@
 @media(max-width:760px){.poh-why__grid{grid-template-columns:1fr;gap:35px}}
 .poh-impact__intro{text-align:center;max-width:810px;margin:0 auto 42px}.poh-impact__intro p{color:#48546b;line-height:1.6}
 .poh-impact__grid{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;list-style:none;padding:0;margin:0}
-.poh-impact__grid li{display:flex;flex-direction:column;align-items:flex-start;text-align:left;flex:0 0 calc((100% - 48px)/5);padding:28px 20px 32px;background:var(--poh-navy);color:#fff;min-width:0;box-sizing:border-box}
+.poh-impact__grid li{display:flex;flex:0 0 calc((100% - 48px)/5);min-width:0;box-sizing:border-box}
+.poh-impact__grid .poh-strategy-card{display:flex;flex-direction:column;align-items:flex-start;text-align:left;width:100%;padding:28px 20px 32px;background:var(--poh-navy);color:#fff;text-decoration:none;border-bottom:4px solid transparent;transition:background-color .2s ease,border-color .2s ease,transform .2s ease,box-shadow .2s ease}
+.poh-impact__grid .poh-strategy-card:hover,.poh-impact__grid .poh-strategy-card:focus-visible{background:#303b5b;border-bottom-color:var(--poh-gold);transform:translateY(-4px);box-shadow:0 8px 20px rgba(32,41,69,.16)}
+.poh-impact__grid .poh-strategy-card:focus-visible{outline:3px solid var(--poh-water);outline-offset:3px}
+.poh-strategy-card__more{display:block;color:var(--poh-gold);font-size:15px;line-height:1.4;padding-top:20px;margin-top:auto}
+.poh-strategy-card:hover .poh-strategy-card__more,.poh-strategy-card:focus-visible .poh-strategy-card__more{text-decoration:underline;text-underline-offset:4px}
+@media(prefers-reduced-motion:reduce){.poh-impact__grid .poh-strategy-card{transition:none}.poh-impact__grid .poh-strategy-card:hover,.poh-impact__grid .poh-strategy-card:focus-visible{transform:none}}
 .poh-impact__grid img{display:block;width:76px;height:76px;object-fit:contain;margin-bottom:22px}
 .poh-impact__grid h3{color:var(--poh-gold);font-size:clamp(22px,2vw,27px)!important;line-height:1.2!important;letter-spacing:-.02em}
 .poh-impact__grid li p{color:white;font-size:16px!important;line-height:1.55;margin:14px 0 0}
@@ -53,7 +59,7 @@
 @media(max-width:1060px){.poh-impact__grid li{flex-basis:calc((100% - 24px)/3)}.poh-hero,.poh-hero__photo{min-height:540px}}
 @media(max-width:760px){.poh-wrap,.poh-wide{width:calc(100% - 40px)}.poh-hero,.poh-updates,.poh-join__grid,.poh-contact__grid{grid-template-columns:1fr}.poh-hero{min-height:0}.poh-hero__copy{grid-row:1;padding:60px 20px 40px}.poh-hero__photo{grid-row:2;min-height:0;aspect-ratio:16/10}.poh-hero__photo::after{background:linear-gradient(180deg,var(--poh-navy) 0%,rgba(32,41,69,.38) 10%,transparent 28%)}.poh-join .btn{justify-self:start}.poh-updates__photo{min-height:0;aspect-ratio:16/10}.poh-updates__copy{padding:50px 20px 62px}.poh-contact img{max-width:160px}.poh-contact__grid{gap:28px}}
 @media(min-width:541px) and (max-width:760px){.poh-impact__grid li{flex-basis:calc((100% - 12px)/2)}}
-@media(max-width:540px){.poh-impact__grid li{flex-basis:100%;padding:24px}.poh-impact__grid img{width:64px;height:64px;margin-bottom:15px}.poh-hero__actions{flex-direction:column;align-items:flex-start}}
+@media(max-width:540px){.poh-impact__grid li{flex-basis:100%}.poh-impact__grid .poh-strategy-card{padding:24px}.poh-impact__grid img{width:64px;height:64px;margin-bottom:15px}.poh-hero__actions{flex-direction:column;align-items:flex-start}}
 </style>
 </head>
 <body>
@@ -74,11 +80,11 @@
 </div></div></section>
 <section class="poh-section poh-impact drm-links-on-white" aria-labelledby="poh-impact-title"><div class="poh-wide"><div class="poh-impact__intro"><span class="eyebrow">Your Monthly Impact</span><h2 id="poh-impact-title">Your monthly gift makes more possible.</h2><p>From preventing homelessness to helping neighbors find stable housing, your ongoing generosity supports five connected strategies that meet people at their unique points of need.</p></div>
 <ul class="poh-impact__grid">
-<li><img src="../assets/core-strategy-icons/2611_DRM_5-Strategies_white_0004_Vector-Smart-Object.png" alt="" width="80" height="80" loading="lazy" decoding="async"><h3>Prevention</h3><p>Help families facing housing instability stay in their homes before homelessness begins.</p></li>
-<li><img src="../assets/core-strategy-icons/2611_DRM_5-Strategies_white_0003_Vector-Smart-Object.png" alt="" width="80" height="80" loading="lazy" decoding="async"><h3>Dignity</h3><p>Help meet immediate needs through meals, shelter, clothing and personal hygiene, with compassion and respect.</p></li>
-<li><img src="../assets/core-strategy-icons/2611_DRM_5-Strategies_white_0002_Vector-Smart-Object.png" alt="" width="80" height="80" loading="lazy" decoding="async"><h3>Recovery</h3><p>Support neighbors pursuing addiction recovery, healing and personal growth through services such as Christian counseling.</p></li>
-<li><img src="../assets/core-strategy-icons/2611_DRM_5-Strategies_white_0001_Vector-Smart-Object.png" alt="" width="80" height="80" loading="lazy" decoding="async"><h3>Readiness</h3><p>Help neighbors build employment and life skills, confidence and relationships for what comes next.</p></li>
-<li><img src="../assets/core-strategy-icons/2611_DRM_5-Strategies_white_0000_Vector-Smart-Object.png" alt="" width="80" height="80" loading="lazy" decoding="async"><h3>Housing</h3><p>Support neighbors as they find and work toward maintaining stable housing.</p></li>
+<li><a class="poh-strategy-card" href="../strategies/prevention.html"><img src="../assets/core-strategy-icons/2611_DRM_5-Strategies_white_0004_Vector-Smart-Object.png" alt="" width="80" height="80" loading="lazy" decoding="async"><h3>Prevention</h3><p>Help families facing housing instability stay in their homes before homelessness begins.</p><span class="poh-strategy-card__more">Learn more <span aria-hidden="true">↗</span></span></a></li>
+<li><a class="poh-strategy-card" href="../strategies/dignity.html"><img src="../assets/core-strategy-icons/2611_DRM_5-Strategies_white_0003_Vector-Smart-Object.png" alt="" width="80" height="80" loading="lazy" decoding="async"><h3>Dignity</h3><p>Help meet immediate needs through meals, shelter, clothing and personal hygiene, with compassion and respect.</p><span class="poh-strategy-card__more">Learn more <span aria-hidden="true">↗</span></span></a></li>
+<li><a class="poh-strategy-card" href="../strategies/recovery.html"><img src="../assets/core-strategy-icons/2611_DRM_5-Strategies_white_0002_Vector-Smart-Object.png" alt="" width="80" height="80" loading="lazy" decoding="async"><h3>Recovery</h3><p>Support neighbors pursuing addiction recovery, healing and personal growth through services such as Christian counseling.</p><span class="poh-strategy-card__more">Learn more <span aria-hidden="true">↗</span></span></a></li>
+<li><a class="poh-strategy-card" href="../strategies/readiness.html"><img src="../assets/core-strategy-icons/2611_DRM_5-Strategies_white_0001_Vector-Smart-Object.png" alt="" width="80" height="80" loading="lazy" decoding="async"><h3>Readiness</h3><p>Help neighbors build employment and life skills, confidence and relationships for what comes next.</p><span class="poh-strategy-card__more">Learn more <span aria-hidden="true">↗</span></span></a></li>
+<li><a class="poh-strategy-card" href="../strategies/housing.html"><img src="../assets/core-strategy-icons/2611_DRM_5-Strategies_white_0000_Vector-Smart-Object.png" alt="" width="80" height="80" loading="lazy" decoding="async"><h3>Housing</h3><p>Support neighbors as they find and work toward maintaining stable housing.</p><span class="poh-strategy-card__more">Learn more <span aria-hidden="true">↗</span></span></a></li>
 </ul>
 <p class="poh-impact__more"><a href="../what-we-do.html#strategies-fullwidth-v2">Explore our five core strategies</a></p>
 </div></section>
