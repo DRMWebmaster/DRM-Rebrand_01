@@ -164,12 +164,22 @@
  .change::before{background:linear-gradient(90deg,rgba(32,41,69,.97),rgba(32,41,69,.8)),url('../assets/history-hero.webp') center/cover no-repeat}
 }
 
+/* Slanted full-bleed transitions: white statistics above, oat Human Side below. */
+.barriers{position:relative;isolation:isolate}
+.barriers::before,.barriers::after{
+ content:"";position:absolute;left:0;right:0;height:clamp(30px,4vw,58px);
+ pointer-events:none;z-index:1;
+}
+.barriers::before{top:0;background:#fff;clip-path:polygon(0 0,100% 0,100% 100%)}
+.barriers::after{bottom:0;background:#F3F1EF;clip-path:polygon(0 100%,100% 0,100% 100%)}
+.barriers>.homeless-narrow{position:relative;z-index:2}
+
 /* Causes section: show approved photograph without blocking gradient layers. */
 .barriers{
  background:url('https://denverrescuemission.org/wp-content/uploads/2025/06/homelessness-in-denver-18.webp') center center / cover no-repeat;
  color:#fff;
 }
-.barriers .eyebrow{color:#FFC845}
+.barriers .eyebrow{color:#62B1BD}
 .barriers .section-heading,.barriers .barrier-lead{color:#fff}
 .barriers .barrier{
  background:rgba(255,255,255,.35);
