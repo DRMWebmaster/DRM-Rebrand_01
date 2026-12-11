@@ -264,7 +264,14 @@
 
 /* How We Respond: solid DRM burgundy, with accessible contrasting actions. */
 .change{background:#862633}
-.change::before{display:none}
+/* Jagged DRM-red top edge between The Human Side and How We Respond. */
+.change::before{
+ content:"";display:block;position:absolute;left:0;right:0;top:-32px;bottom:auto;
+ height:34px;background:#862633;clip-path:polygon(0 100%,0 52%,5% 28%,10% 66%,15% 20%,20% 60%,25% 30%,30% 72%,35% 24%,40% 58%,45% 18%,50% 60%,55% 29%,60% 70%,65% 24%,70% 58%,75% 18%,80% 63%,85% 30%,90% 70%,95% 22%,100% 56%,100% 100%);
+ z-index:1;pointer-events:none;
+}
+@media(max-width:740px){.change::before{top:-22px;height:24px}}
+
 .change .eyebrow{color:#FFC845}
 .change .button{background:#62B1BD;color:#202945;border-color:#62B1BD}
 .change .button.outline{background:transparent;color:#fff;border-color:#fff}
