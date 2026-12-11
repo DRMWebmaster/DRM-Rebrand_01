@@ -37,6 +37,11 @@
 .ce-partners{padding:clamp(65px,7vw,96px) 0;background:#fff}
 /* Sponsor recognition tiers: logo counts can grow independently without changing layouts. */
 .ce-partners__featured{display:grid;gap:32px;margin-top:42px}
+.ce-partners__lower{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px;align-items:stretch}
+.ce-partners__lower .ce-partner-tier__heading{padding:26px 28px;align-items:flex-start;flex-wrap:wrap}
+.ce-partners__lower .ce-partner-tier__heading h3{font-size:clamp(22px,2.2vw,30px)}
+.ce-partners__lower .ce-partner-tier__logos{grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));padding:28px;gap:14px}
+@media(max-width:800px){.ce-partners__lower{grid-template-columns:1fr;gap:24px}}
 .ce-partner-tier{--tier-accent:var(--water);border:1px solid #dce0e4;border-top:5px solid var(--tier-accent);background:#fff;min-width:0}
 .ce-partner-tier--champion{--tier-accent:var(--gold);border:0;border-top:5px solid var(--gold)}
 .ce-partner-tier--builder{--tier-accent:var(--red)}
@@ -96,6 +101,7 @@
  <div class="ce-partner-tier__heading"><div><span class="ce-partner-tier__label">CORPORATE PARTNER RECOGNITION</span><h3 id="ce-champion-heading">CHAMPION OF HOPE</h3></div><strong>$100,000+</strong></div>
  <div class="ce-partner-tier__logos" aria-label="CHAMPION OF HOPE corporate partner logos"><div class="ce-logo"><img src="https://denverrescuemission.org/wp-content/uploads/2021/12/2112_Pinnacle-Steel_Corporate-Sponsor_logo-300x150.webp" alt="Pinnacle Steel logo" loading="lazy" decoding="async"></div></div>
  </section>
+ <div class="ce-partners__lower">
  <section class="ce-partner-tier ce-partner-tier--leader" aria-labelledby="ce-leader-heading">
  <div class="ce-partner-tier__heading"><div><h3 id="ce-leader-heading">COMMUNITY IMPACT LEADERS</h3></div><strong>$50,000+</strong></div>
  <div class="ce-partner-tier__logos" aria-label="COMMUNITY IMPACT LEADERS corporate partner logos"><div class="ce-logo"><img src="https://denverrescuemission.org/wp-content/uploads/2026/02/2602_DRM_Corporate_Oceanview_logo-300x150.webp" alt="Oceanview logo" loading="lazy" decoding="async"></div></div>
@@ -104,6 +110,7 @@
  <div class="ce-partner-tier__heading"><div><h3 id="ce-builder-heading">HOPE BUILDERS</h3></div><strong>$25,000+</strong></div>
  <div class="ce-partner-tier__logos" aria-label="HOPE BUILDERS corporate partner logos"></div>
  </section>
+ </div>
 </div>
 <h3 class="ce-partners__additional">Additional Corporate Sponsors</h3>
 <div class="ce-logo-grid" aria-label="Additional corporate sponsor logos"><div class="ce-logo"><img src="https://denverrescuemission.org/wp-content/uploads/2025/09/BOY-Logo-.png" alt="Boyer's Coffee logo" loading="lazy" decoding="async"></div><div class="ce-logo"><img src="https://denverrescuemission.org/wp-content/uploads/2025/01/corporate-engagement-5.webp" alt="Driven to Care / Discount Tire logo" loading="lazy" decoding="async"></div><div class="ce-logo"><img src="https://denverrescuemission.org/wp-content/uploads/2024/01/2401_Coporate-Donors_First-Interstate-Bank.webp" alt="First Interstate Bank logo" loading="lazy" decoding="async"></div><div class="ce-logo"><img src="https://denverrescuemission.org/wp-content/uploads/2026/10/2611_DRM_Corporate_Griffis-Residential.webp" alt="Griffis Residential logo" loading="lazy" decoding="async"></div><div class="ce-logo"><img src="https://denverrescuemission.org/wp-content/uploads/2025/08/2508_google-fiber_logo.png" alt="Google Fiber logo" loading="lazy" decoding="async"></div><div class="ce-logo"><img src="https://denverrescuemission.org/wp-content/uploads/2025/08/2508_Kroenke_corporate-sponsor_logo-edited.png" alt="Kroenke Sports Charities logo" loading="lazy" decoding="async"></div><div class="ce-logo"><img src="https://denverrescuemission.org/wp-content/uploads/2025/09/2509_Lombardi_Logo.png" alt="Lombardi Brothers Meats logo" loading="lazy" decoding="async"></div><div class="ce-logo"><img src="https://denverrescuemission.org/wp-content/uploads/2023/01/2301_Pine-Tree-Foundation_Corporate-Donor_logo.webp" alt="The Pine Tree Foundation logo" loading="lazy" decoding="async"></div><div class="ce-logo"><img src="https://denverrescuemission.org/wp-content/uploads/2020/10/2011_Turkey-Drive_Roaster_PRG.webp" alt="PRG logo" loading="lazy" decoding="async"></div><div class="ce-logo"><img src="https://denverrescuemission.org/wp-content/uploads/2024/01/corporate-engagement-4.webp" alt="Rocky Mountain Sewing &amp; Vacuum logo" loading="lazy" decoding="async"></div><div class="ce-logo"><img src="https://denverrescuemission.org/wp-content/uploads/2025/09/2509_Seattle-Fish_Logo.png" alt="Seattle Fish logo" loading="lazy" decoding="async"></div><div class="ce-logo"><img src="https://denverrescuemission.org/wp-content/uploads/2026/10/2611_DRM_Corporate_ServPro.webp" alt="SERVPRO logo" loading="lazy" decoding="async"></div><div class="ce-logo"><img src="https://denverrescuemission.org/wp-content/uploads/2026/05/2605_DRM_Corporate_logo_Turner-Morris-Roofing.webp" alt="Turner Morris Commercial Roofing logo" loading="lazy" decoding="async"></div><div class="ce-logo"><img src="https://denverrescuemission.org/wp-content/uploads/2020/03/2003_Corporate-Sponsors_Venture.webp" alt="Venture Sports logo" loading="lazy" decoding="async"></div></div>
