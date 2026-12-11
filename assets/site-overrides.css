@@ -178,3 +178,17 @@ body :is(a,button).drm-nav-donate,
 body button[type="submit"],
 body input[type="submit"],
 body input[type="button"]{font-size:18px!important;line-height:1.3}
+
+
+/* Link colors by surface: apply the matching drm-links-on-* class to a section or container.
+   Applies only to text links, not CTA/buttons, menus, or linked image/logo tiles.
+   Reuse these surface classes across the redesigned pages.
+   Water blue #62B1BD: white. White and light blue: DRM red.
+   Blueberry #202945: banana yellow. */
+:where(.drm-links-on-water,.drm-links-on-white,.drm-links-on-light-blue,.drm-links-on-blueberry)
+  a:not([class*="btn"]):not([class*="button"]):not([class*="cta"]):not([class*="nav"]):not([class*="logo"]):not([class*="tile"]):not([class*="card"]) {
+  color:var(--drm-surface-link-color)!important;
+}
+.drm-links-on-water{--drm-surface-link-color:#FFFFFF}
+.drm-links-on-white,.drm-links-on-light-blue{--drm-surface-link-color:#862633}
+.drm-links-on-blueberry{--drm-surface-link-color:#FFC845}
