@@ -59,24 +59,169 @@
 .subscription-section .subscribe-note{font-size:12px;color:#fff;margin:10px 0 0;line-height:1.45;opacity:.85}
 @media(max-width:800px){.subscription-section .subscribe-layout{grid-template-columns:1fr;gap:25px}.subscription-section{padding:42px 0}}
 @media(max-width:460px){.subscription-section .subscribe-fields{grid-template-columns:1fr}.subscription-section .subscribe-field:last-child{grid-column:auto}.subscription-section .subscribe-submit.btn.blue{width:100%}}
+
+/* Homelessness in Denver — full-page editorial redesign using existing site palette. */
+.hero.homelessness-hero,.hero.homelessness-hero>.wrap,.hero.homelessness-hero h1,.hero.homelessness-hero .intro{background-color:transparent!important;box-shadow:none!important}
+.hero.homelessness-hero{background-color:#202945!important;background-image:linear-gradient(90deg,rgba(32,41,69,.08) 0%,rgba(32,41,69,.22) 39%,rgba(32,41,69,.85) 52%,#202945 100%),url('../assets/homelessness-in-denver-hero.webp')!important}
+.hero.homelessness-hero>.wrap{background:transparent!important}
+.homeless-wide{width:min(1280px,calc(100% - 48px));margin:0 auto}
+.homeless-narrow{width:min(940px,calc(100% - 48px));margin:0 auto}
+.stat-section{background:#F3F1EF;position:relative;padding:clamp(68px,7vw,100px) 0}
+.stat-section .eyebrow,.barriers .eyebrow,.homeless-human .eyebrow{color:#862633}
+.stat-section .section-heading{max-width:1050px;margin:13px 0 16px}
+.stat-section .lead{max-width:1010px;margin:0;font-size:18px}
+.stat-section .stats{grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin:46px 0 28px}
+.stat-section .stat{border-top:0;border-right:1px solid #bfc4c8;padding:4px clamp(16px,2.25vw,32px) 8px}
+.stat-section .stat:first-child{padding-left:0}
+.stat-section .stat:last-child{border-right:0}
+.stat-section .stat strong{color:#862633;font-size:clamp(39px,4.4vw,66px)}
+.stat-section .stat span{max-width:220px;margin-top:12px;font-size:16px}
+.stat-section .stat-note{max-width:none;border-top:1px solid #ccd0d4;padding-top:22px}
+.stat-section .stat-note p{font-size:14px;line-height:1.55}
+.stat-section .stat-note small{font-size:12px}
+.barriers{padding:clamp(70px,8vw,108px) 0;background:#fff}
+.barriers .section-heading{max-width:900px}
+.barrier-lead{margin:0 0 35px;font-size:18px}
+.barrier-list{display:grid;grid-template-columns:1fr;border:0;gap:10px}
+.barrier{display:grid;grid-template-columns:80px 1fr;gap:22px;padding:21px 28px;border:0;border-radius:8px;background:#F3F1EF;align-items:start}
+.barrier .number{font-size:clamp(28px,3vw,37px);line-height:1.1;color:#862633;border-right:1px solid #bec2c9;padding:4px 16px 4px 0}
+.barrier h3{font-size:clamp(20px,2.2vw,25px);margin:0 0 5px}
+.barrier p{font-size:16px;line-height:1.48}
+.homeless-human{display:grid;grid-template-columns:1fr 1fr;align-items:stretch;min-height:470px;background:#F3F1EF}
+.homeless-human-photo{grid-column:2;grid-row:1;min-height:470px;background:#666 url('../assets/mission-vision-hero.webp') center/cover no-repeat}
+.homeless-human-copy{grid-column:1;grid-row:1;padding:clamp(62px,7vw,100px) clamp(25px,6vw,105px) clamp(62px,7vw,100px) max(24px,calc((100vw - 1280px)/2));align-self:center}
+.homeless-human-copy .section-heading{max-width:640px;margin:12px 0 18px}
+.homeless-human-copy p{max-width:560px;font-size:17px;line-height:1.65}
+.change{position:relative;isolation:isolate;overflow:hidden;min-height:445px;display:flex;align-items:center;background:#202945}
+.change::before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#202945 0%,rgba(32,41,69,.96) 36%,rgba(32,41,69,.55) 100%),url('../assets/history-hero.webp') center/cover no-repeat}
+.change-inner{padding:clamp(70px,7vw,100px) 0}
+.change .eyebrow{color:#FFC845}
+.change .section-heading{margin:12px 0 16px;color:#fff}
+.change p{max-width:660px;font-size:18px}
+.change .button{background:#862633;color:#fff;border:2px solid #862633}
+.change .button.outline{background:#fff;color:#202945;border-color:#fff}
+.change .button:hover{background:#FFC845;color:#202945;border-color:#FFC845}
+.homeless-stories{position:relative;isolation:isolate;padding:clamp(70px,7vw,105px) 0;background:#202945;color:#fff}
+.homeless-stories::before{content:'';position:absolute;z-index:-1;inset:0;background:linear-gradient(90deg,rgba(32,41,69,.96),rgba(32,41,69,.82)),url('../assets/history-hero.webp') center/cover no-repeat}
+.homeless-stories-heading{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:28px}
+.homeless-stories .eyebrow{color:#FFC845}
+.homeless-stories .section-heading{color:#fff;max-width:790px;margin:12px 0}
+.homeless-stories-heading p{margin:0;font-size:17px}
+.homeless-stories-all{color:#fff;text-decoration:underline;text-underline-offset:5px;font-weight:700;white-space:nowrap}
+.homeless-story-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.homeless-story-card{display:block;background:#fff;color:#202945;min-width:0;text-decoration:none;overflow:hidden;border-radius:3px;transition:transform .2s ease}
+.homeless-story-card:hover,.homeless-story-card:focus-visible{transform:translateY(-4px)}
+.homeless-story-art{height:240px;background:#666 center/cover no-repeat}
+.homeless-story-art--one{background-image:url('../assets/impact-hero.webp')}
+.homeless-story-art--two{background-image:url('../assets/mission-vision-hero.webp')}
+.homeless-story-art--three{background-image:url('../assets/get-involved-hero.webp')}
+.homeless-story-text{padding:22px 23px 26px}
+.homeless-story-text>span{font-size:11px;letter-spacing:.12em;color:#862633;font-weight:800}
+.homeless-story-text h3{font-size:23px;line-height:1.2;margin:10px 0}
+.homeless-story-text p{font-size:15px;line-height:1.5;margin:0 0 15px}
+.homeless-story-text strong{font-size:14px;color:#862633}
+.homeless-next{text-align:center;padding:clamp(68px,7vw,96px) 0;background:#fff}
+.homeless-next .section-heading{margin:0 auto 18px;max-width:880px}
+.homeless-next p{margin:0 auto;max-width:730px;font-size:18px}
+.homeless-next .buttons{justify-content:center}
+.homeless-next .button{background:#862633;color:#fff;border:2px solid #862633;min-width:160px}
+.homeless-next .button.outline{background:#fff;color:#862633}
+.homeless-next .button:hover{background:#FFC845;color:#202945;border-color:#FFC845}
+@media(max-width:900px){
+ .stat-section .stats{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:25px}
+ .stat-section .stat:nth-child(2){border-right:0}
+ .stat-section .stat:nth-child(3){padding-left:0}
+ .homeless-story-grid{gap:14px}
+}
+@media(max-width:740px){
+ .homeless-human{grid-template-columns:1fr}
+ .homeless-human-photo{grid-column:1;grid-row:1;min-height:320px}
+ .homeless-human-copy{grid-column:1;grid-row:2;padding:48px 24px 56px}
+ .homeless-stories-heading{display:block}
+ .homeless-stories-all{display:inline-block;margin-top:18px}
+ .homeless-story-grid{grid-template-columns:1fr}
+ .homeless-story-art{height:260px}
+}
+@media(max-width:560px){
+ .stat-section .stats{grid-template-columns:1fr;gap:0}
+ .stat-section .stat,.stat-section .stat:first-child,.stat-section .stat:nth-child(3){border:0;border-bottom:1px solid #cbd0d2;padding:19px 0}
+ .stat-section .stat:last-child{border-bottom:0}
+ .stat-section .stat strong{font-size:48px}
+ .barrier{grid-template-columns:50px 1fr;padding:19px 15px;gap:14px}
+ .barrier .number{font-size:25px;padding-right:10px}
+ .change::before{background:linear-gradient(90deg,rgba(32,41,69,.97),rgba(32,41,69,.8)),url('../assets/history-hero.webp') center/cover no-repeat}
+}
 </style></head>
 <body><main id="main">
 <section class="hero homelessness-hero"><div class="wrap"><h1>Homelessness in Denver</h1><p class="intro">Behind every statistic is a person, a family and a story. Understanding the challenges our neighbors face is an important step toward helping people find stability.</p></div></section>
-<section class="stat-section" id="faces-and-families"><div class="wrap"><div class="eyebrow">Understanding the need / 2026 Point-in-Time Count</div><h2 class="section-heading">The Faces and Families Behind Homelessness</h2><p class="lead">Homelessness affects thousands of our neighbors across the seven-county Metro Denver region. These figures come from the January 2026 Point-in-Time Count, which records people experiencing sheltered and unsheltered homelessness on a single night.</p><div class="stats">
-<div class="stat"><strong>9,950</strong><span>People experiencing homelessness across Metro Denver</span></div>
-<div class="stat"><strong>8,247</strong><span>People counted in shelters or transitional housing</span></div>
-<div class="stat"><strong>1,703</strong><span>People counted experiencing unsheltered homelessness</span></div>
-<div class="stat"><strong>17.1%</strong><span>Of people counted were experiencing unsheltered homelessness</span></div>
-</div><div class="stat-note"><p>Behind every number is a person. The Point-in-Time Count captures a <strong>single night in January 2026</strong>, not everyone who experiences homelessness over the course of a year. Unsheltered homelessness includes people sleeping outdoors, in vehicles, or in other places not intended for habitation. The count may miss people and families who are not visible or are staying temporarily with others.</p><small>Source: <a href="https://www.mdhi.org/blog/press-release-metro-denver-homeless-initiative-releases-2026-point-in-time-count-data" target="_blank" rel="noopener noreferrer">Metro Denver Homeless Initiative, 2026 Point-in-Time Count results (May 20, 2026)</a>. Also see <a href="https://www.mdhi.org/pit" target="_blank" rel="noopener noreferrer">MDHI reports and methodology</a>. Sheltered count (8,247) is total count minus unsheltered count; 17.1% is calculated from 1,703 ÷ 9,950.</small></div></div></section>
-<section class="barriers" id="causes"><div class="wrap"><div class="eyebrow">Why homelessness happens</div><h2 class="section-heading">Causes and Barriers</h2><p class="barrier-lead">Homelessness is complex. These are some of the challenges that can make housing difficult to obtain or maintain.</p><div class="barrier-list">
-<article class="barrier"><span class="number">01</span><div><h3>Lack of affordable housing</h3><p>Rapidly rising housing costs can put stable homes beyond the reach of people and families with low incomes.</p></div></article>
-<article class="barrier"><span class="number">02</span><div><h3>Chronic health conditions</h3><p>Illness, injury and limited access to healthcare may disrupt work, income and the ability to maintain housing.</p></div></article>
-<article class="barrier"><span class="number">03</span><div><h3>Domestic violence</h3><p>Leaving an unsafe home can mean losing housing and the support or resources needed to begin again.</p></div></article>
-<article class="barrier"><span class="number">04</span><div><h3>Job loss</h3><p>Unemployment, low wages and the cost of living can quickly put a household at risk of losing its housing.</p></div></article>
-<article class="barrier"><span class="number">05</span><div><h3>Substance abuse</h3><p>Without access to appropriate treatment and support, addiction can become a major barrier to stability.</p></div></article>
-</div></div></section>
-<section class="change"><div class="wrap"><div class="eyebrow">How we respond</div><h2 class="section-heading">Creating Lasting Change</h2><p>Lasting change requires understanding the challenges people face and walking alongside them as they address those challenges. Denver Rescue Mission responds to physical and spiritual needs through the transformative love of Jesus Christ.</p><div class="buttons"><a class="button" href="how-we-help.html">See How We Help</a><a class="button outline" href="../get-help.html">Get Help</a></div></div></div></section>
-<section class="next"><div class="wrap"><h2>From the problem to the solution.</h2><p>Explore the Mission’s connected approach to homelessness, then learn about the programs that put that approach into action.</p><div class="next-links"><a href="how-we-help.html">How We Help</a><a href="../what-we-do.html#programs">Our Programs</a></div></div></section>
+
+<section class="stat-section" id="faces-and-families" aria-labelledby="homeless-stats-title">
+ <div class="homeless-wide">
+  <div class="eyebrow">UNDERSTANDING THE NEED / 2026 POINT-IN-TIME COUNT</div>
+  <h2 class="section-heading" id="homeless-stats-title">The faces and families behind homelessness.</h2>
+  <p class="lead">Homelessness affects thousands of our neighbors across the seven-county Metro Denver region. These figures reflect people experiencing sheltered and unsheltered homelessness on a single night in January 2026.</p>
+  <div class="stats">
+   <div class="stat"><strong>9,950</strong><span>People experiencing homelessness across Metro Denver</span></div>
+   <div class="stat"><strong>8,247</strong><span>People counted in shelters or transitional housing</span></div>
+   <div class="stat"><strong>1,703</strong><span>People counted experiencing unsheltered homelessness</span></div>
+   <div class="stat"><strong>17.1%</strong><span>Of people counted were experiencing unsheltered homelessness</span></div>
+  </div>
+  <div class="stat-note"><p><strong>One night, not a full year.</strong> The Point-in-Time Count is a snapshot of a single night in January 2026. Unsheltered homelessness includes people sleeping outdoors, in vehicles, or in places not intended for habitation. Some people and families are not captured by this count.</p><small>Source: <a href="https://www.mdhi.org/blog/press-release-metro-denver-homeless-initiative-releases-2026-point-in-time-count-data" target="_blank" rel="noopener noreferrer">Metro Denver Homeless Initiative, 2026 Point-in-Time Count</a>. Sheltered count is calculated as 9,950 − 1,703; unsheltered share is 1,703 ÷ 9,950.</small></div>
+ </div>
+</section>
+
+<section class="barriers" id="causes" aria-labelledby="homeless-causes-title">
+ <div class="homeless-narrow">
+  <div class="eyebrow">WHY HOMELESSNESS HAPPENS</div>
+  <h2 class="section-heading" id="homeless-causes-title">There is no single cause of homelessness.</h2>
+  <p class="barrier-lead">Homelessness is complex. These challenges can overlap, making housing difficult to obtain or maintain.</p>
+  <div class="barrier-list">
+   <article class="barrier"><span class="number">01</span><div><h3>Lack of affordable housing</h3><p>Rapidly rising housing costs can put stable homes beyond the reach of people and families with low incomes.</p></div></article>
+   <article class="barrier"><span class="number">02</span><div><h3>Chronic health conditions</h3><p>Illness, injury, and limited access to healthcare may disrupt work, income, and the ability to maintain housing.</p></div></article>
+   <article class="barrier"><span class="number">03</span><div><h3>Domestic violence</h3><p>Leaving an unsafe home can mean losing housing and the support or resources needed to begin again.</p></div></article>
+   <article class="barrier"><span class="number">04</span><div><h3>Job loss</h3><p>Unemployment, low wages, and the cost of living can quickly put a household at risk of losing its housing.</p></div></article>
+   <article class="barrier"><span class="number">05</span><div><h3>Substance use challenges</h3><p>Without access to appropriate treatment and support, addiction can become a major barrier to stability.</p></div></article>
+  </div>
+ </div>
+</section>
+
+<section class="homeless-human" aria-labelledby="homeless-human-title">
+ <div class="homeless-human-photo" role="img" aria-label="Denver Rescue Mission community and outreach photography"></div>
+ <div class="homeless-human-copy">
+  <div class="eyebrow">THE HUMAN SIDE</div>
+  <h2 class="section-heading" id="homeless-human-title">Every story is different.</h2>
+  <p>Homelessness is rarely caused by just one thing. A health condition, the loss of income, and a lack of affordable housing can overlap, making it even harder to find stability.</p>
+  <p>People experiencing homelessness are our neighbors—parents, children, veterans, and individuals from all walks of life—each with a unique story and God-given value and potential.</p>
+ </div>
+</section>
+
+<section class="change" aria-labelledby="homeless-change-title">
+ <div class="homeless-wide change-inner">
+  <div class="eyebrow">HOW WE RESPOND</div>
+  <h2 class="section-heading" id="homeless-change-title">Creating lasting change.</h2>
+  <p>Denver Rescue Mission responds to the physical and spiritual needs of people experiencing homelessness through the transformative love of Jesus Christ. We come alongside our neighbors with practical support, care, and encouragement as they move toward stability.</p>
+  <div class="buttons"><a class="button" href="how-we-help.html">See How We Help</a><a class="button outline" href="../get-help.html">Get Help</a></div>
+ </div>
+</section>
+
+<section class="homeless-stories" aria-labelledby="homeless-stories-title">
+ <div class="homeless-wide">
+  <div class="homeless-stories-heading"><div><div class="eyebrow">STORIES OF CHANGED LIVES</div><h2 class="section-heading" id="homeless-stories-title">Your partnership changes lives.</h2><p>Meet neighbors whose stories show the difference compassionate support can make.</p></div><a href="../stories-of-changed-lives.html" class="homeless-stories-all">More stories of changed lives</a></div>
+  <div class="homeless-story-grid">
+   <a class="homeless-story-card" href="https://denverrescuemission.org/dignity-restored/" target="_blank" rel="noopener noreferrer"><div class="homeless-story-art homeless-story-art--one" aria-hidden="true"></div><div class="homeless-story-text"><span>STORY OF CHANGED LIFE</span><h3>Dignity Restored</h3><p>Abel's story of recovery, renewed confidence, and restored dignity.</p><strong>Read story <span aria-hidden="true">↗</span></strong></div></a>
+   <a class="homeless-story-card" href="../stories-of-changed-lives.html"><div class="homeless-story-art homeless-story-art--two" aria-hidden="true"></div><div class="homeless-story-text"><span>STORIES OF CHANGED LIVES</span><h3>A new chapter begins.</h3><p>Explore the people and stories behind the Mission's work.</p><strong>Explore stories <span aria-hidden="true">↗</span></strong></div></a>
+   <a class="homeless-story-card" href="../what-we-do.html"><div class="homeless-story-art homeless-story-art--three" aria-hidden="true"></div><div class="homeless-story-text"><span>FROM HOPE TO STABILITY</span><h3>Support for the journey.</h3><p>See how connected programs help neighbors take their next steps.</p><strong>See our programs <span aria-hidden="true">↗</span></strong></div></a>
+  </div>
+ </div>
+</section>
+
+<section class="homeless-next" aria-labelledby="homeless-next-title">
+ <div class="homeless-narrow">
+  <h2 class="section-heading" id="homeless-next-title">Be part of someone’s next chapter.</h2>
+  <p>You can help our neighbors move toward stability by volunteering your time, giving generously, and engaging with our community in meaningful ways.</p>
+  <div class="buttons"><a class="button" href="../get-involved.html">Get Involved</a><a class="button outline" href="../ways-to-give.html">Ways to Give</a></div>
+ </div>
+</section>
 <section class="section navy subscription-section" id="subscribe"><div class="container subscribe-layout">
 <div class="subscribe-copy">
 <div class="eyebrow">NEWS &amp; STORIES</div>
