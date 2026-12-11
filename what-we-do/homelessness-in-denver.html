@@ -171,6 +171,24 @@
   url('https://denverrescuemission.org/wp-content/uploads/2025/06/homelessness-in-denver-20.webp') center center/cover no-repeat;
 }
 .barriers .barrier{background:rgba(255,255,255,.93);border-color:#DCE3E7}
+
+/* 2026 statistics: approved photos on four metrics, fifth as subtle backdrop. */
+.stat-section{background:linear-gradient(rgba(234,241,244,.94),rgba(234,241,244,.94)),url('https://denverrescuemission.org/wp-content/uploads/2025/06/homelessness-in-denver-14.webp') center/cover no-repeat}
+.stat-section .stats{gap:18px;align-items:stretch}
+.stat-section .stat{display:flex;flex-direction:column;min-width:0;border:1px solid #D4DEE3;background:#fff;padding:0 0 24px!important;overflow:hidden}
+.stat-section .stat:first-child,.stat-section .stat:nth-child(3){padding-left:0}
+.stat-section .stat::before{content:"";display:block;width:100%;aspect-ratio:16/9;background:#666 center/cover no-repeat;margin-bottom:22px}
+.stat-section .stat:nth-child(1)::before{background-image:url('https://denverrescuemission.org/wp-content/uploads/2025/06/homelessness-in-denver-19.webp')}
+.stat-section .stat:nth-child(2)::before{background-image:url('https://denverrescuemission.org/wp-content/uploads/2025/06/homelessness-in-denver-17.webp')}
+.stat-section .stat:nth-child(3)::before{background-image:url('https://denverrescuemission.org/wp-content/uploads/2025/06/homelessness-in-denver-16.webp')}
+.stat-section .stat:nth-child(4)::before{background-image:url('https://denverrescuemission.org/wp-content/uploads/2025/06/homelessness-in-denver-15.webp')}
+.stat-section .stat strong{font-size:clamp(38px,4vw,58px);margin:0 18px}
+.stat-section .stat span{margin:11px 18px 0;max-width:none}
+@media(max-width:900px){.stat-section .stats{gap:16px}.stat-section .stat:nth-child(2){border-right:1px solid #D4DEE3}}
+@media(max-width:560px){.stat-section .stats{gap:16px}.stat-section .stat,.stat-section .stat:first-child,.stat-section .stat:nth-child(3){padding:0 0 23px!important;border:1px solid #D4DEE3}.stat-section .stat strong{font-size:48px}}
+/* Mission response: supplied mission-specific photograph, replacing History imagery. */
+.change::before{background:linear-gradient(90deg,#202945 0%,rgba(32,41,69,.96) 36%,rgba(32,41,69,.55) 100%),url('https://denverrescuemission.org/wp-content/uploads/2025/03/help-end-homelessness-through-christs-love.webp') center/cover no-repeat}
+@media(max-width:560px){.change::before{background:linear-gradient(90deg,rgba(32,41,69,.97),rgba(32,41,69,.8)),url('https://denverrescuemission.org/wp-content/uploads/2025/03/help-end-homelessness-through-christs-love.webp') center/cover no-repeat}}
 </style></head>
 <body><main id="main">
 <section class="hero homelessness-hero"><div class="wrap"><div class="eyebrow">What We Do / Understanding Homelessness</div><h1>Homelessness in Denver</h1><p class="intro">Behind every statistic is a person, a family and a story. Understanding the challenges our neighbors face is an important step toward helping people find stability.</p></div></section>
