@@ -60,8 +60,6 @@
 .vol-faq summary::-webkit-details-marker{display:none}.vol-faq__plus{width:15px;height:15px;border-right:2px solid var(--vol-red);border-bottom:2px solid var(--vol-red);transform:rotate(45deg);flex:none;transition:transform .15s}
 .vol-faq[open] .vol-faq__plus{transform:rotate(225deg)}.vol-faq__answer{padding:0 42px 23px 4px;color:#45516b;font-size:17px;line-height:1.62}
 .vol-faq__answer p+p{margin-top:14px}.vol-faq__answer ul{padding-left:22px;margin:13px 0}.vol-faq__answer li{margin:6px 0}.vol-faq__answer a{color:var(--vol-red);font-weight:700}
-.vol-tour{background:var(--vol-red);color:#fff;padding:clamp(65px,7vw,96px) 0}.vol-tour__layout{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center}
-.vol-tour .vol-eyebrow{color:var(--vol-gold)}.vol-tour h2{margin-bottom:17px}.vol-tour p{max-width:720px}.vol-tour__action{display:flex;justify-content:flex-end}
 .vol-newsletter{background:var(--vol-navy);color:#fff;padding:clamp(63px,6vw,87px) 0}.vol-newsletter__grid{display:grid;grid-template-columns:1fr 1fr;gap:45px}
 .vol-newsletter .vol-eyebrow{color:var(--vol-gold)}.vol-newsletter h2{font-size:clamp(33px,3.5vw,46px);margin-bottom:18px}.vol-newsletter p{font-size:17px;color:#e4eaf0}
 .vol-newsletter__fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}.vol-newsletter label{display:block;font-size:14px;font-weight:700}
@@ -70,10 +68,10 @@
 .vol-footer{background:var(--vol-oat);padding:30px 0;font-size:13px}.vol-footer .vol-wide{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 @media(max-width:1000px){.vol-opportunities__grid{grid-template-columns:repeat(2,minmax(0,1fr))}.vol-group__copy{padding-right:35px}.vol-benefits__layout{gap:32px}}
 @media(max-width:700px){.vol-wide,.vol-narrow{width:calc(100% - 40px)}.vol-hero{grid-template-columns:1fr;min-height:0}.vol-hero__copy{padding:65px 20px 58px;grid-row:1}.vol-hero__photo{grid-row:2;min-height:320px}.vol-hero__photo::after{background:linear-gradient(180deg,var(--vol-navy),transparent 42%)}
-.vol-intro__grid,.vol-group,.vol-depth__grid,.vol-benefits__layout,.vol-tour__layout,.vol-newsletter__grid{grid-template-columns:1fr}
+.vol-intro__grid,.vol-group,.vol-depth__grid,.vol-benefits__layout,.vol-newsletter__grid{grid-template-columns:1fr}
 .vol-intro__copy{padding-left:22px}.vol-opportunities__grid{grid-template-columns:1fr}.vol-opportunity{min-height:205px}
 .vol-group__photo{min-height:280px}.vol-group__copy{padding:55px 23px 70px}.vol-depth__panel{min-height:0}
-.vol-benefits__layout{gap:22px}.vol-tour__action{justify-content:flex-start}.vol-newsletter__fields{grid-template-columns:1fr}.vol-newsletter label:last-child{grid-column:auto}
+.vol-benefits__layout{gap:22px}.vol-newsletter__fields{grid-template-columns:1fr}.vol-newsletter label:last-child{grid-column:auto}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.vol-opportunity,.vol-faq__plus{transition:none}}
 </style>
@@ -128,10 +126,7 @@
 <details class="vol-faq"><summary>Can I bring an emotional support animal or service animal?<span class="vol-faq__plus" aria-hidden="true"></span></summary><div class="vol-faq__answer"><p>Emotional support animals are not permitted during volunteer shifts. Service animals are permitted, but volunteers must contact Volunteer Services at least one week in advance to complete the required documents. Animals must never be left unattended in vehicles during a shift.</p></div></details>
 <details class="vol-faq"><summary>Why aren't any shifts appearing in my search?<span class="vol-faq__plus" aria-hidden="true"></span></summary><div class="vol-faq__answer"><p>Open shifts may not match your date or location filters, or opportunities may already be full. Check again as shifts are released, or call Volunteer Services at <a href="tel:+13039533955">303.953.3955</a> for scheduling help.</p></div></details>
  </div></section>
-<section class="vol-tour" aria-labelledby="vol-tour-title"><div class="vol-wide vol-tour__layout">
- <div><span class="vol-eyebrow">GET TO KNOW THE MISSION</span><h2 id="vol-tour-title">See the Mission for yourself.</h2><p>Tour a Mission facility to learn about our programs, services and volunteer opportunities—and see how your involvement helps make a difference.</p></div>
- <div class="vol-tour__action"><a class="vol-button vol-button--gold" href="https://volunteer.denverrescuemission.org/volunteers/s/tours" target="_blank" rel="noopener noreferrer">Schedule a Tour</a></div>
- </div></section>
+
 <section class="vol-newsletter" aria-labelledby="vol-newsletter-heading"><div class="vol-wide vol-newsletter__grid">
  <div><span class="vol-eyebrow">NEWS & STORIES</span><h2 id="vol-newsletter-heading">Stay connected.</h2><p>Receive Denver Rescue Mission's newsletter, stories of changed lives, and updates from across our community.</p></div>
  <form onsubmit="event.preventDefault();this.querySelector('output').hidden=false"><div class="vol-newsletter__fields"><label>First Name<input name="first_name" autocomplete="given-name" required></label><label>Last Name<input name="last_name" autocomplete="family-name" required></label><label>Email<input type="email" name="email" autocomplete="email" required></label></div><button class="vol-button" type="submit">Subscribe</button><output hidden>Design preview — subscription form not connected.</output></form>
