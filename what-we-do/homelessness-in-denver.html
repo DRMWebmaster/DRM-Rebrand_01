@@ -41,6 +41,24 @@
  .hero.homelessness-hero{display:block;min-height:430px;background-image:linear-gradient(90deg,rgba(32,41,69,.92),rgba(32,41,69,.72)),url('../assets/homelessness-in-denver-hero.webp');background-position:center}
  .hero.homelessness-hero>.wrap{width:calc(100% - 40px);margin:0 auto;padding:72px 0 85px}
 }
+
+/* Match the What We Do page's newsletter subscribe footer. */
+.subscription-section{background:#202945!important;color:#fff;padding:58px 0 62px}
+.subscription-section .container{max-width:1200px;margin:0 auto;padding-left:24px;padding-right:24px}
+.subscribe-layout{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(300px,.8fr);align-items:center;gap:54px}
+.subscription-section .eyebrow{color:#b5e3e9;letter-spacing:.13em;text-transform:uppercase;font-size:15px;font-weight:400;margin-bottom:10px}
+.subscription-section h2{max-width:580px;margin:0 0 14px;font-size:clamp(29px,3.2vw,42px);line-height:1.14;color:#fff}
+.subscription-section .subscribe-copy p{max-width:590px;color:#fff;opacity:.92;line-height:1.7;margin:0}
+.subscription-section .subscribe-fields{display:grid;grid-template-columns:1fr 1fr;gap:15px 12px;margin-bottom:17px}
+.subscription-section .subscribe-field{min-width:0}
+.subscription-section .subscribe-field:last-child{grid-column:1/-1}
+.subscription-section .subscribe-field label{display:block;color:#fff;font-size:14px;font-weight:700;margin-bottom:8px}
+.subscription-section .subscribe-field input{width:100%;box-sizing:border-box;min-width:0;min-height:52px;padding:14px 16px;background:#fff;color:#202945;border:1px solid #cbd5e1;border-radius:5px;font:inherit}
+.subscription-section .subscribe-field input:focus-visible{outline:3px solid #62B1BD;outline-offset:2px}
+.subscription-section .subscribe-submit.btn.blue{display:inline-flex;justify-content:center;align-items:center;min-height:50px;border:0;border-radius:0;background:#62B1BD!important;color:#fff!important;cursor:pointer;padding:13px 36px;font-size:18px;font-weight:400;text-transform:uppercase}
+.subscription-section .subscribe-note{font-size:12px;color:#fff;margin:10px 0 0;line-height:1.45;opacity:.85}
+@media(max-width:800px){.subscription-section .subscribe-layout{grid-template-columns:1fr;gap:25px}.subscription-section{padding:42px 0}}
+@media(max-width:460px){.subscription-section .subscribe-fields{grid-template-columns:1fr}.subscription-section .subscribe-field:last-child{grid-column:auto}.subscription-section .subscribe-submit.btn.blue{width:100%}}
 </style></head>
 <body><main id="main">
 <section class="hero homelessness-hero"><div class="wrap"><h1>Homelessness in Denver</h1><p class="intro">Behind every statistic is a person, a family and a story. Understanding the challenges our neighbors face is an important step toward helping people find stability.</p></div></section>
@@ -59,5 +77,22 @@
 </div></div></section>
 <section class="change"><div class="wrap"><div class="eyebrow">How we respond</div><h2 class="section-heading">Creating Lasting Change</h2><p>Lasting change requires understanding the challenges people face and walking alongside them as they address those challenges. Denver Rescue Mission responds to physical and spiritual needs through the transformative love of Jesus Christ.</p><div class="buttons"><a class="button" href="how-we-help.html">See How We Help</a><a class="button outline" href="../get-help.html">Get Help</a></div></div></div></section>
 <section class="next"><div class="wrap"><h2>From the problem to the solution.</h2><p>Explore the Mission’s connected approach to homelessness, then learn about the programs that put that approach into action.</p><div class="next-links"><a href="how-we-help.html">How We Help</a><a href="../what-we-do.html#programs">Our Programs</a></div></div></section>
-<section class="subscribe"><div class="wrap subscribe-grid"><div><div class="eyebrow">News &amp; Stories</div><h2>Stay connected.</h2><p>Receive stories of changed lives, the latest from Denver Rescue Mission and opportunities to make a difference.</p></div><form onsubmit="event.preventDefault();this.querySelector('output').hidden=false"><div class="fields"><label>First Name<input name="first_name" autocomplete="given-name" required></label><label>Last Name<input name="last_name" autocomplete="family-name" required></label><label>Email<input type="email" name="email" autocomplete="email" required></label></div><button type="submit">Subscribe</button><output hidden style="display:block;font-size:13px;margin-top:8px">Design preview only — this form is not connected.</output></form></div></section>
+<section class="section navy subscription-section" id="subscribe"><div class="container subscribe-layout">
+<div class="subscribe-copy">
+<div class="eyebrow">NEWS &amp; STORIES</div>
+<h2>Stay connected.</h2>
+<p>Together, we can end homelessness, one life at a time. Sign up for emails from Denver Rescue Mission to receive our newsletter, stories of changed lives, and updates from across our community.</p>
+</div>
+<div class="subscribe-action">
+<form aria-label="Email newsletter signup" class="subscribe-form" onsubmit="event.preventDefault();document.getElementById('subscribe-demo-note').hidden=false;">
+<div class="subscribe-fields">
+<div class="subscribe-field"><label for="newsletter-first-name">First Name</label><input autocomplete="given-name" id="newsletter-first-name" name="first_name" placeholder="First Name" required type="text"></div>
+<div class="subscribe-field"><label for="newsletter-last-name">Last Name</label><input autocomplete="family-name" id="newsletter-last-name" name="last_name" placeholder="Last Name" required type="text"></div>
+<div class="subscribe-field"><label for="newsletter-email">Email</label><input autocomplete="email" id="newsletter-email" name="email" placeholder="Email" required type="email"></div>
+</div>
+<button class="btn blue subscribe-submit" type="submit">Subscribe</button>
+<p class="subscribe-note" hidden id="subscribe-demo-note">This is a design preview. Connect the form to your email subscription platform before publishing.</p>
+</form>
+</div>
+</div></section>
 </main><footer class="site-foot"><div class="wrap"><span>Denver Rescue Mission · Ending homelessness, one life at a time.</span><a href="../who-we-are/contact.html">Contact Us</a></div></footer><script src="../assets/navigation.js" defer></script></body></html>
