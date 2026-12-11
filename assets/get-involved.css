@@ -74,16 +74,16 @@ body{margin:0;background:#fff;color:var(--gi-ink);font-family:Arial,Helvetica,sa
 .gi-option:hover{box-shadow:0 7px 19px rgba(32,41,69,.12)}
 .gi-option .gi-text-link:focus-visible{outline-offset:5px}
 
-.gi-impact{display:grid;grid-template-columns:1fr 1fr;background:var(--gi-navy);color:#fff}
+.gi-impact{display:grid;grid-template-columns:1fr 1fr;background:#62b1bd;color:#202945}
 .gi-impact__image{min-height:460px}
 .gi-impact__copy{align-self:center;padding:clamp(55px,6vw,83px) max(32px,calc((100vw - 1170px)/2)) clamp(55px,6vw,83px) clamp(40px,5.5vw,78px)}
 .gi-impact h2{margin-bottom:24px;max-width:570px}
-.gi-impact p{max-width:560px;color:#e8edf5;font-size:19px;line-height:1.6;margin-bottom:24px}
+.gi-impact p{max-width:560px;color:#202945;font-size:19px;line-height:1.6;margin-bottom:24px}
 .gi-impact__stats{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:25px}
-.gi-impact__stat+ .gi-impact__stat{border-left:1px solid #8290a9;padding-left:30px}
+.gi-impact__stat+ .gi-impact__stat{border-left:1px solid rgba(32,41,69,.4);padding-left:30px}
 .gi-impact__stat strong{font-size:clamp(43px,4.4vw,67px);line-height:1;font-weight:700;letter-spacing:-.055em;display:block}
 .gi-impact__stat span{font-size:14px;line-height:1.4;letter-spacing:.045em;display:block;text-transform:uppercase;margin-top:10px}
-.gi-impact__source{font-size:13px!important;margin:17px 0 0!important;color:#c6ccda!important}
+.gi-impact__source{font-size:13px!important;margin:17px 0 0!important;color:#202945!important}
 
 /* Homepage stories: reuse full-bleed image, overlay and Kadence mountain dividers.
    The neighboring impact module remains a split image/content layout; dividers belong
