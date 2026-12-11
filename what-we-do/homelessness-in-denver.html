@@ -181,7 +181,7 @@
 .barriers .barrier .number{border-right-color:rgba(255,255,255,.5)}
 
 /* 2026 PIT count: clean white section with portrait-forward photographic cards.
-   Preserve the verified 2026 metrics while keeping faces visible above a dark caption zone. */
+   Preserve the verified 2026 metrics and show the portraits without gradient overlays. */
 .stat-section{background:#fff}
 .stat-section .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:44px 0 30px}
 .stat-section .stat,.stat-section .stat:first-child,.stat-section .stat:nth-child(3){
@@ -194,10 +194,7 @@
  background-position:center top;background-size:cover;background-repeat:no-repeat;
  filter:grayscale(100%) brightness(1.1) contrast(1.07);
 }
-.stat-section .stat::after{
- content:"";position:absolute;z-index:-1;inset:0;
- background:linear-gradient(180deg,rgba(15,19,34,0) 0%,rgba(15,19,34,0) 35%,rgba(15,19,34,.20) 57%,rgba(20,26,44,.70) 80%,rgba(20,26,44,.89) 100%);
-}
+.stat-section .stat::after{content:none;display:none}
 .stat-section .stat:nth-child(1)::before{background-image:url('https://denverrescuemission.org/wp-content/uploads/2025/06/homelessness-in-denver-19.webp')}
 .stat-section .stat:nth-child(2)::before{background-image:url('https://denverrescuemission.org/wp-content/uploads/2025/06/homelessness-in-denver-17.webp')}
 .stat-section .stat:nth-child(3)::before{background-image:url('https://denverrescuemission.org/wp-content/uploads/2025/06/homelessness-in-denver-16.webp')}
