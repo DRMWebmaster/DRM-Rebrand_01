@@ -73,26 +73,27 @@
 @media(max-width:760px){.ch-wide,.ch-wrap{width:calc(100% - 40px)}.ch-hero{grid-template-columns:1fr}.ch-hero__copy{padding:65px 20px 58px}.ch-hero__photo{min-height:310px}.ch-hero__photo::before{background:linear-gradient(180deg,var(--ch-navy) 0%,rgba(32,41,69,.6) 16%,transparent 52%)}.ch-intro__grid,.ch-training__intro,.ch-quotes__grid,.ch-contact__grid,.ch-form__grid,.ch-subscribe__grid{grid-template-columns:1fr}.ch-prayer-card{padding:28px 25px}.ch-quotes__grid .ch-quote:first-child{grid-row:auto}.ch-training__topics{grid-template-columns:1fr}.ch-subscribe__grid{gap:26px}}
 @media(max-width:550px){.ch-ways__grid,.ch-approach__grid,.ch-subscribe__fields{grid-template-columns:1fr}.ch-subscribe__fields label:last-child{grid-column:auto}.ch-principle img{aspect-ratio:4/3;object-position:center 35%}.ch-prayer-card__number{white-space:normal}}
 
-/* Partner testimonial carousel: real Church Engagement photography, no invented attribution. */
-.ch-quote-carousel{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(280px,.85fr);margin-top:38px;background:#fff;box-shadow:0 12px 32px rgba(32,41,69,.07);min-height:400px;overflow:hidden}
-.ch-quote-carousel__content{min-width:0;padding:clamp(28px,4vw,62px);display:flex;flex-direction:column;justify-content:center}
-.ch-quote-carousel__eyebrow{font-size:13px;letter-spacing:.13em;color:var(--ch-red);text-transform:uppercase;margin-bottom:20px}
-.ch-quote-carousel__quote{margin:0;font-size:clamp(19px,1.95vw,24px);font-style:normal;line-height:1.55;letter-spacing:-.01em}
-.ch-quote-carousel__source{display:block;font-style:normal;color:var(--ch-red);font-weight:700;margin-top:25px;font-size:16px}
-.ch-quote-carousel__visual{position:relative;min-height:340px;background:#dce6e8}
-.ch-quote-carousel__visual img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.ch-quote-carousel__controls{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-top:22px}
-.ch-quote-carousel__buttons{display:flex;gap:10px}
-.ch-quote-carousel__buttons button{width:48px;height:48px;border:1px solid #c6cdd5;background:#fff;color:var(--ch-navy);font-size:27px;cursor:pointer}
-.ch-quote-carousel__buttons button:hover{background:#edf4f5}
-.ch-quote-carousel__dots{display:flex;align-items:center;gap:11px}
-.ch-quote-carousel__dots button{width:12px;height:12px;border-radius:50%;border:0;background:#abb1bc;padding:0;cursor:pointer}
-.ch-quote-carousel__dots button[aria-current="true"]{background:var(--ch-red);outline:2px solid var(--ch-red);outline-offset:3px}
-.ch-quote-carousel__counter{font-size:14px;color:#536077}
+/* Quote carousel matches the centered, editorial treatment used for Corporate Engagement. */
+.ch-quotes{text-align:center}
+.ch-testimonials{width:min(980px,100%);margin:0 auto}
+.ch-testimonials__frame{min-height:315px;display:grid;align-items:center}
+.ch-testimonials__slide[hidden]{display:none!important}
+.ch-testimonials__slide{grid-area:1/1;align-self:center}
+.ch-testimonials__quote{margin:0;padding:22px clamp(18px,4vw,58px);background:transparent;border:0;font-size:clamp(19px,2.3vw,26px);line-height:1.6}
+.ch-testimonials__quote p{margin:0;font-style:italic}
+.ch-testimonials__quote cite{display:block;margin-top:26px;color:var(--ch-red);font-size:16px;font-style:normal;font-weight:700}
+.ch-testimonials__controls{display:flex;align-items:center;justify-content:center;gap:24px;margin-top:24px}
+.ch-testimonials__arrow{display:grid;place-items:center;width:46px;height:46px;border:1px solid #aeb4c1;border-radius:50%;background:transparent;color:var(--ch-navy);font-size:23px;line-height:1;cursor:pointer}
+.ch-testimonials__arrow:hover,.ch-testimonials__arrow:focus-visible{background:var(--ch-navy);border-color:var(--ch-navy);color:#fff}
+.ch-testimonials__dots{display:flex;align-items:center;gap:11px}
+.ch-testimonials__dot{width:12px;height:12px;padding:0;border:0;border-radius:50%;background:#b6bec9;cursor:pointer}
+.ch-testimonials__dot[aria-current="true"]{background:var(--ch-red)}
+.ch-testimonials__photos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:clamp(38px,5vw,65px)}
+.ch-testimonials__photos img{display:block;width:100%;height:100%;aspect-ratio:5/3;object-fit:cover}
 .ch .mv-section.mv-values{padding:clamp(76px,8vw,110px) 0}
 .ch .mv-values-heading .eyebrow{font-weight:400!important}
-@media(max-width:760px){.ch-quote-carousel{grid-template-columns:1fr}.ch-quote-carousel__visual{order:-1;min-height:260px}.ch-quote-carousel__content{padding:30px 24px}.ch-quote-carousel__controls{gap:12px}}
-
+@media(max-width:700px){.ch-testimonials__frame{min-height:420px}.ch-testimonials__quote{padding:15px 0;font-size:19px}.ch-testimonials__controls{gap:19px}.ch-testimonials__photos{gap:8px}.ch-testimonials__photos img{aspect-ratio:3/4}}
+@media(prefers-reduced-motion:reduce){.ch-testimonials__arrow{transition:none}}
 /* Core Values — layered source artwork; responsive accessible value navigation. */
 .mv-values{background:#fbf7f0;color:#202945;overflow:hidden}
 .mv-values .mv-values-wrap{width:min(1200px,calc(100% - 32px));margin:auto}
@@ -213,16 +214,20 @@
  </div>
 </div></section>
 <section class="ch-quotes" aria-labelledby="ch-quotes-heading"><div class="ch-wrap">
-<span class="ch-eyebrow">FROM CHURCH PARTNERS</span><h2 id="ch-quotes-heading">What Our Church Partners Say</h2>
-<div class="ch-quote-carousel" data-church-carousel role="region" aria-roledescription="carousel" aria-label="Church partner testimonials">
-<div class="ch-quote-carousel__content" aria-live="polite" aria-atomic="true">
-<span class="ch-quote-carousel__eyebrow">A PARTNER'S PERSPECTIVE</span>
-<blockquote class="ch-quote-carousel__quote">“Denver Rescue Mission’s poverty education class was incredibly beneficial for our church (Denver Presbyterian Church) in learning how to better serve the poor in our community. Having regular group volunteer shifts at DRM’s Lawrence St shelter has been eye opening for us. It’s encouraging to see the Holy Spirit at work – through DRM and those it serves – to grow compassion and mercy within our congregation.”</blockquote><cite class="ch-quote-carousel__source">Denver Presbyterian Church</cite></div>
-<div class="ch-quote-carousel__visual"><img src="https://denverrescuemission.org/wp-content/uploads/2024/01/church-engagement-6.webp" alt="Church participants attending a group training at Denver Rescue Mission" loading="lazy" decoding="async"></div></div>
-<div class="ch-quote-carousel__controls"><div class="ch-quote-carousel__buttons">
-<button type="button" class="ch-quote-carousel__prev" aria-label="Previous testimonial">‹</button>
-<button type="button" class="ch-quote-carousel__next" aria-label="Next testimonial">›</button>
-</div><div class="ch-quote-carousel__dots" role="group" aria-label="Choose a testimonial"><button type="button" data-slide="0" aria-label="Testimonial 1" aria-current="true"></button><button type="button" data-slide="1" aria-label="Testimonial 2" aria-current="false"></button><button type="button" data-slide="2" aria-label="Testimonial 3" aria-current="false"></button><button type="button" data-slide="3" aria-label="Testimonial 4" aria-current="false"></button><button type="button" data-slide="4" aria-label="Testimonial 5" aria-current="false"></button></div><span class="ch-quote-carousel__counter">01 / 05</span></div>
+<div class="ch-testimonials"><span class="ch-eyebrow">FROM CHURCH PARTNERS</span><h2 id="ch-quotes-heading">What Our Church Partners Say</h2>
+<div class="ch-testimonials__frame" aria-roledescription="carousel" aria-label="Church partner testimonials">
+<div class="ch-testimonials__slide" id="ch-testimonial-1" role="group" aria-roledescription="slide" aria-label="1 of 5"><blockquote class="ch-testimonials__quote"><p>“Denver Rescue Mission’s poverty education class was incredibly beneficial for our church (Denver Presbyterian Church) in learning how to better serve the poor in our community. Having regular group volunteer shifts at DRM’s Lawrence St shelter has been eye opening for us. It’s encouraging to see the Holy Spirit at work – through DRM and those it serves – to grow compassion and mercy within our congregation.”</p><cite>Denver Presbyterian Church</cite></blockquote></div>
+<div class="ch-testimonials__slide" id="ch-testimonial-2" role="group" aria-roledescription="slide" aria-label="2 of 5" hidden><blockquote class="ch-testimonials__quote"><p>“This learning experience and journey has touched us all. We are all so moved and impressed by everything going on there and we pray it continues to change lives and grow.”</p><cite>Pine Lake Covenant Church</cite></blockquote></div>
+<div class="ch-testimonials__slide" id="ch-testimonial-3" role="group" aria-roledescription="slide" aria-label="3 of 5" hidden><blockquote class="ch-testimonials__quote"><p>“Our church had already been serving one Saturday a month for years but we wanted to get more involved. DRM provided us with a day of serving, touring and engaging – a behind the scenes day. Our team was able to learn more about the homeless problem in Denver, better understand services that DRM provides and experience first hand serving others — all in one trip. It was a great introduction for our new members that will hopefully lead to ongoing serving at DRM.”</p><cite>Mosaic Church</cite></blockquote></div>
+<div class="ch-testimonials__slide" id="ch-testimonial-4" role="group" aria-roledescription="slide" aria-label="4 of 5" hidden><blockquote class="ch-testimonials__quote"><p>“Since 2005, a team of volunteer mentors from Broomfield United Methodist Church have collectively mentored about 20 families. We realized we had the heart for helping local families. We have gotten a lot out of the mentor program and met some wonderful families.”</p><cite>Broomfield United Methodist</cite></blockquote></div>
+<div class="ch-testimonials__slide" id="ch-testimonial-5" role="group" aria-roledescription="slide" aria-label="5 of 5" hidden><blockquote class="ch-testimonials__quote"><p>“All glory to God for the success of Thanksgiving outreach this year. I want to appreciate Denver Rescue Mission, for your kindness, generosity and labor of love for Christ and His Kingdom. We got the Turkeys and distributed to the Community.”</p><cite>Deeper Life Church</cite></blockquote></div>
+</div>
+<div class="ch-testimonials__controls" aria-label="Testimonial controls">
+<button class="ch-testimonials__arrow" type="button" data-testimonial-prev aria-label="Previous testimonial">←</button>
+<div class="ch-testimonials__dots" role="group" aria-label="Choose a testimonial"><button type="button" class="ch-testimonials__dot" data-testimonial-index="0" aria-label="Show testimonial 1 of 5" aria-current="true"></button><button type="button" class="ch-testimonials__dot" data-testimonial-index="1" aria-label="Show testimonial 2 of 5"></button><button type="button" class="ch-testimonials__dot" data-testimonial-index="2" aria-label="Show testimonial 3 of 5"></button><button type="button" class="ch-testimonials__dot" data-testimonial-index="3" aria-label="Show testimonial 4 of 5"></button><button type="button" class="ch-testimonials__dot" data-testimonial-index="4" aria-label="Show testimonial 5 of 5"></button></div>
+<button class="ch-testimonials__arrow" type="button" data-testimonial-next aria-label="Next testimonial">→</button>
+</div></div>
+<div class="ch-testimonials__photos" aria-label="Church engagement photography"><img src="https://denverrescuemission.org/wp-content/uploads/2024/01/church-engagement-6.webp" alt="Church participants attending a group training at Denver Rescue Mission" loading="lazy" decoding="async"><img src="https://denverrescuemission.org/wp-content/uploads/2024/01/2401_DRM_Church-Engagement_featured_b.webp" alt="A family photographed outside a Denver Rescue Mission facility" loading="lazy" decoding="async"></div>
 </div></section>
 <section class="ch-contact drm-links-on-water" aria-labelledby="ch-contact-heading"><div class="ch-wrap ch-contact__grid"><div><span class="ch-eyebrow">GO DEEPER TOGETHER</span><h2 id="ch-contact-heading">Contact Us to Learn More</h2></div><div class="ch-contact__action"><p>Have questions? Want to learn more about how your church can go deeper in helping share the love of Jesus with people experiencing homelessness in Denver? Connect with our Church Engagement Manager.</p><a class="ch-btn ch-btn--gold" href="https://denrescue.formstack.com/forms/contact_us_church_engagement" target="_blank" rel="noopener noreferrer">Contact Us</a></div></div></section>
 <section class="ch-approach" aria-labelledby="ch-approach-heading"><div class="ch-wide"><div class="ch-approach__intro"><span class="ch-eyebrow">FAITH AT THE CENTER</span><h2 id="ch-approach-heading">Our Christ-Centered Approach</h2><p>In an ever-changing world, Christ has always been at the center of our work. Our Christ-Centered Approach focuses on four key areas:</p></div><div class="ch-approach__grid">
@@ -295,29 +300,29 @@
 </main>
 <footer class="ch-foot"><div class="ch-wide"><span>Denver Rescue Mission — design preview</span> · <a href="../website-design-standards.html">Website Design Standards</a> · <a href="../index.html">Home</a></div></footer>
 <script src="../assets/navigation.js" defer></script>
-<script id="ch-church-testimonials">(function(){
+<script id="ch-church-testimonials">
+(function(){
 "use strict";
-const root=document.querySelector("[data-church-carousel]");if(!root)return;
-const slides=[{"text":"Denver Rescue Mission’s poverty education class was incredibly beneficial for our church (Denver Presbyterian Church) in learning how to better serve the poor in our community. Having regular group volunteer shifts at DRM’s Lawrence St shelter has been eye opening for us. It’s encouraging to see the Holy Spirit at work – through DRM and those it serves – to grow compassion and mercy within our congregation.","source":"Denver Presbyterian Church"},{"text":"This learning experience and journey has touched us all. We are all so moved and impressed by everything going on there and we pray it continues to change lives and grow.","source":"Pine Lake Covenant Church"},{"text":"Our church had already been serving one Saturday a month for years but we wanted to get more involved. DRM provided us with a day of serving, touring and engaging – a behind the scenes day. Our team was able to learn more about the homeless problem in Denver, better understand services that DRM provides and experience first hand serving others — all in one trip. It was a great introduction for our new members that will hopefully lead to ongoing serving at DRM.","source":"Mosaic Church"},{"text":"Since 2005, a team of volunteer mentors from Broomfield United Methodist Church have collectively mentored about 20 families. We realized we had the heart for helping local families. We have gotten a lot out of the mentor program and met some wonderful families.","source":"Broomfield United Methodist"},{"text":"All glory to God for the success of Thanksgiving outreach this year. I want to appreciate Denver Rescue Mission, for your kindness, generosity and labor of love for Christ and His Kingdom. We got the Turkeys and distributed to the Community.","source":"Deeper Life Church"}];
-const photos=[{"src":"https://denverrescuemission.org/wp-content/uploads/2024/01/church-engagement-6.webp","alt":"Church participants attending a group training at Denver Rescue Mission"},{"src":"https://denverrescuemission.org/wp-content/uploads/2024/01/2401_DRM_Church-Engagement_featured_b.webp","alt":"A family photographed outside a Denver Rescue Mission facility"}];
+const root=document.querySelector(".ch-testimonials");if(!root)return;
+const slides=Array.from(root.querySelectorAll(".ch-testimonials__slide"));
+const dots=Array.from(root.querySelectorAll("[data-testimonial-index]"));
 let current=0;
-const quote=root.querySelector(".ch-quote-carousel__quote"),source=root.querySelector(".ch-quote-carousel__source"),image=root.querySelector(".ch-quote-carousel__visual img"),counter=root.parentNode.querySelector(".ch-quote-carousel__counter"),dots=Array.from(root.parentNode.querySelectorAll("[data-slide]"));
-function render(index){
-current=(index+slides.length)%slides.length;
-const decoded=document.createElement("textarea");
-decoded.innerHTML=slides[current].text;
-quote.textContent="“"+decoded.value+"”";
-decoded.innerHTML=slides[current].source;
-source.textContent=decoded.value;
-image.src=photos[current%photos.length].src;image.alt=photos[current%photos.length].alt;
-counter.textContent=String(current+1).padStart(2,"0")+" / "+String(slides.length).padStart(2,"0");
-dots.forEach((dot,i)=>dot.setAttribute("aria-current",String(i===current)));
+function show(next,focusDot=false){
+ current=(next+slides.length)%slides.length;
+ slides.forEach((slide,i)=>{slide.hidden=i!==current;});
+ dots.forEach((dot,i)=>{if(i===current)dot.setAttribute("aria-current","true");else dot.removeAttribute("aria-current");});
+ if(focusDot)dots[current].focus();
 }
-root.parentNode.querySelector(".ch-quote-carousel__prev").addEventListener("click",()=>render(current-1));
-root.parentNode.querySelector(".ch-quote-carousel__next").addEventListener("click",()=>render(current+1));
-dots.forEach((dot,i)=>dot.addEventListener("click",()=>render(i)));
-root.parentNode.addEventListener("keydown",e=>{if(e.target.matches("button")){if(e.key==="ArrowLeft"){e.preventDefault();render(current-1)}if(e.key==="ArrowRight"){e.preventDefault();render(current+1)}}});
-})();</script>
+root.querySelector("[data-testimonial-prev]").addEventListener("click",()=>show(current-1));
+root.querySelector("[data-testimonial-next]").addEventListener("click",()=>show(current+1));
+dots.forEach((dot,i)=>dot.addEventListener("click",()=>show(i)));
+root.querySelector(".ch-testimonials__controls").addEventListener("keydown",e=>{
+ if(e.key==="ArrowLeft"){e.preventDefault();show(current-1,true)}
+ else if(e.key==="ArrowRight"){e.preventDefault();show(current+1,true)}
+});
+show(0);
+})();
+</script>
 <script id="mv-core-values-interaction">
 (function(){
 "use strict";
