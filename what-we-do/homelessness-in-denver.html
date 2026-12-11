@@ -171,7 +171,8 @@
  pointer-events:none;z-index:1;
 }
 .barriers::before{top:0;background:#fff;clip-path:polygon(0 0,100% 0,100% 100%)}
-.barriers::after{bottom:0;background:#F3F1EF;clip-path:polygon(0 100%,100% 0,100% 100%)}
+/* Extend the lower diagonal across the section seam to eliminate the straight hairline. */
+.barriers::after{bottom:-2px;height:clamp(32px,4vw,60px);background:#F3F1EF;clip-path:polygon(0 100%,100% 0,100% 100%)}
 .barriers>.homeless-narrow{position:relative;z-index:2}
 
 /* Causes section: show approved photograph without blocking gradient layers. */
@@ -261,6 +262,7 @@
 .change .button.outline{background:transparent;color:#fff;border-color:#fff}
 .change .button:hover,.change .button:focus-visible{background:#FFC845;color:#202945;border-color:#FFC845}
 
+.homeless-human{margin-top:-2px}
 /* The Human Side: photo spans the whole section, blending into an oat-colored
    left content area instead of appearing in a separate half-width photo column. */
 .homeless-human{
