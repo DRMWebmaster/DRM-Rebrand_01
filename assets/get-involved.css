@@ -74,7 +74,7 @@ body{margin:0;background:#fff;color:var(--gi-ink);font-family:Arial,Helvetica,sa
 .gi-option:hover{box-shadow:0 7px 19px rgba(32,41,69,.12)}
 .gi-option .gi-text-link:focus-visible{outline-offset:5px}
 
-.gi-impact{display:grid;grid-template-columns:1fr 1fr;background:#62b1bd;color:#202945}
+.gi-impact{display:grid;grid-template-columns:1fr 1fr;background:#fff;color:#202945;padding-bottom:clamp(50px,6vw,88px)}
 .gi-impact__image{min-height:460px}
 .gi-impact__copy{align-self:center;padding:clamp(55px,6vw,83px) max(32px,calc((100vw - 1170px)/2)) clamp(55px,6vw,83px) clamp(40px,5.5vw,78px)}
 .gi-impact h2{margin-bottom:24px;max-width:570px}
