@@ -35,24 +35,23 @@
 @media(max-width:1050px){.ce-logo-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:700px){.ce-logo-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.ce-logo-grid .ce-logo{min-height:115px;padding:14px}.ce-logo-grid .ce-logo img{max-height:94px}}
 .ce-partners{padding:clamp(65px,7vw,96px) 0;background:#fff}
-.ce-partners__featured{margin-top:40px}
-.ce-partner{min-width:0}
-.ce-partner__heading h3{font-size:clamp(22px,2.35vw,30px);line-height:1.17;margin:0 0 12px;letter-spacing:-.025em}
-.ce-partner__heading strong{display:block;font-size:clamp(23px,2.5vw,32px);line-height:1.2}
-.ce-partner__level{display:block;font-size:12px;letter-spacing:.15em;color:var(--gold);margin-bottom:13px}
-.ce-partner--champion{display:grid;grid-template-columns:1fr minmax(250px,.85fr);align-items:center;gap:40px;background:var(--navy);color:#fff;padding:clamp(38px,5vw,64px);border-left:7px solid var(--gold)}
-.ce-partner--champion .ce-partner__heading h3{font-size:clamp(28px,3.5vw,44px)}
-.ce-partner--champion .ce-logo{margin:0;min-height:180px;padding:24px 36px;background:#fff}
-.ce-partner--champion .ce-logo img{max-height:170px}
-.ce-partners__secondary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:25px;margin-top:25px}
-.ce-partners__secondary .ce-partner{display:flex;align-items:center;justify-content:space-between;gap:25px;padding:31px 32px;border:1px solid #d9dde2;border-top:5px solid var(--water);background:#fff}
-.ce-partner--builder{border-top-color:var(--red)!important;justify-content:flex-start!important}
-.ce-partners__secondary .ce-logo{min-height:110px;width:min(48%,230px);padding:8px;background:#fff;flex-shrink:0}
-.ce-partners__secondary .ce-logo img{max-height:110px}
+/* Sponsor recognition tiers: logo counts can grow independently without changing layouts. */
+.ce-partners__featured{display:grid;gap:32px;margin-top:42px}
+.ce-partner-tier{--tier-accent:var(--water);border:1px solid #dce0e4;border-top:5px solid var(--tier-accent);background:#fff;min-width:0}
+.ce-partner-tier--champion{--tier-accent:var(--gold);border:0;border-top:5px solid var(--gold)}
+.ce-partner-tier--builder{--tier-accent:var(--red)}
+.ce-partner-tier__heading{display:flex;justify-content:space-between;align-items:center;gap:22px;padding:30px clamp(24px,3.5vw,46px);border-bottom:1px solid #e5e8eb}
+.ce-partner-tier--champion .ce-partner-tier__heading{background:var(--navy);color:#fff;border-bottom:0;padding-block:36px}
+.ce-partner-tier__heading h3{font-size:clamp(24px,2.8vw,37px);line-height:1.16;letter-spacing:-.035em;margin:0}
+.ce-partner-tier__heading strong{font-size:clamp(22px,2.4vw,30px);line-height:1.2;white-space:nowrap}
+.ce-partner-tier__label{display:block;font-size:12px;letter-spacing:.15em;color:var(--gold);margin-bottom:12px}
+.ce-partner-tier__logos{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:18px;padding:clamp(24px,3vw,40px);align-items:stretch}
+.ce-partner-tier__logos .ce-logo{min-height:145px;border:1px solid #e6e9ec;background:#fff;padding:18px}
+.ce-partner-tier__logos .ce-logo img{display:block;width:100%;height:110px;max-height:110px;object-fit:contain}
+.ce-partner-tier__logos .ce-logo:only-child{grid-column:1/-1;justify-self:center;width:min(100%,300px)}
+.ce-partner-tier__logos:empty{display:none}
 .ce-partners__additional{margin:clamp(90px,10vw,145px) 0 27px;padding-top:34px;border-top:1px solid #d9dde2;font-size:clamp(24px,3vw,34px)}
-@media(max-width:950px){.ce-partner--champion{gap:25px}.ce-partners__secondary .ce-partner{flex-direction:column;align-items:flex-start}.ce-partners__secondary .ce-logo{width:100%;max-width:260px}}
-@media(max-width:700px){.ce-partner--champion{grid-template-columns:1fr;padding:33px 25px;gap:24px}.ce-partners__secondary{grid-template-columns:1fr}.ce-partners__secondary .ce-partner{flex-direction:row;align-items:center}.ce-partners__secondary .ce-logo{max-width:170px}.ce-partners__additional{margin-top:85px}}
-@media(max-width:420px){.ce-partners__secondary .ce-partner{flex-direction:column;align-items:flex-start}.ce-partners__secondary .ce-logo{width:100%}}
+@media(max-width:700px){.ce-partner-tier__heading{align-items:flex-start;flex-direction:column;gap:10px;padding:24px}.ce-partner-tier--champion .ce-partner-tier__heading{padding:29px 24px}.ce-partner-tier__logos{grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:12px;padding:22px}.ce-partner-tier__logos .ce-logo{min-height:120px;padding:13px}.ce-partner-tier__logos .ce-logo img{height:94px;max-height:94px}.ce-partners__additional{margin-top:85px}}
 .ce-news{background:var(--navy);color:#fff;padding:73px 0}.ce-news__grid{display:grid;grid-template-columns:1fr 1fr;gap:45px}.ce-news .ce-eyebrow{color:var(--gold)}.ce-news h2{margin-bottom:20px}.ce-fields{display:grid;grid-template-columns:1fr 1fr;gap:13px}.ce-fields label{font-size:14px;font-weight:700}.ce-fields label:last-child{grid-column:1/-1}.ce-fields input{width:100%;padding:12px;font:inherit;margin-top:4px}.ce-news button{cursor:pointer;margin-top:17px}.ce-news output{display:block;font-size:13px;margin-top:10px}.ce-foot{background:var(--oat);padding:30px 0;font-size:14px}
 @media(max-width:1050px){.ce-reasons__grid{grid-template-columns:repeat(2,1fr)}.ce-tier__grid{grid-template-columns:1fr}.ce-tier h3{min-height:0}}
 @media(max-width:700px){.ce-wide,.ce-narrow{width:calc(100% - 40px)}.ce-hero{grid-template-columns:1fr}.ce-hero__copy{grid-column:1;grid-row:1;padding:65px 24px}.ce-hero__photo{grid-column:1;grid-row:2;min-height:300px}.ce-hero__photo::after{background:linear-gradient(0deg,transparent,#202945)}.ce-intro__layout,.ce-ways__grid,.ce-contact__grid,.ce-news__grid{grid-template-columns:1fr}.ce-intro__text{padding-left:23px}.ce-reasons__grid.ce-fields{grid-template-columns:1fr}.ce-fields label:last-child{grid-column:auto}}
@@ -93,19 +92,18 @@
 <section class="ce-partners drm-links-on-white" aria-labelledby="partners-title"><div class="ce-wide">
 <span class="ce-eyebrow">OUR CORPORATE PARTNERS</span><h2 id="partners-title">Thanks to Our Corporate Partners</h2>
 <div class="ce-partners__featured" aria-label="Featured corporate partnership recognition">
- <article class="ce-partner ce-partner--champion">
-  <div class="ce-partner__heading"><span class="ce-partner__level">CORPORATE PARTNER RECOGNITION</span><h3>CHAMPION OF HOPE</h3><strong>$100,000+</strong></div>
-  <div class="ce-logo"><img src="https://denverrescuemission.org/wp-content/uploads/2021/12/2112_Pinnacle-Steel_Corporate-Sponsor_logo-300x150.webp" alt="Pinnacle Steel logo" loading="lazy" decoding="async"></div>
- </article>
- <div class="ce-partners__secondary">
-  <article class="ce-partner ce-partner--leader">
-   <div class="ce-partner__heading"><h3>COMMUNITY IMPACT LEADERS</h3><strong>$50,000+</strong></div>
-   <div class="ce-logo"><img src="https://denverrescuemission.org/wp-content/uploads/2026/02/2602_DRM_Corporate_Oceanview_logo-300x150.webp" alt="Oceanview logo" loading="lazy" decoding="async"></div>
-  </article>
-  <article class="ce-partner ce-partner--builder">
-   <div class="ce-partner__heading"><h3>HOPE BUILDERS</h3><strong>$25,000+</strong></div>
-  </article>
- </div>
+ <section class="ce-partner-tier ce-partner-tier--champion" aria-labelledby="ce-champion-heading">
+ <div class="ce-partner-tier__heading"><div><span class="ce-partner-tier__label">CORPORATE PARTNER RECOGNITION</span><h3 id="ce-champion-heading">CHAMPION OF HOPE</h3></div><strong>$100,000+</strong></div>
+ <div class="ce-partner-tier__logos" aria-label="CHAMPION OF HOPE corporate partner logos"><div class="ce-logo"><img src="https://denverrescuemission.org/wp-content/uploads/2021/12/2112_Pinnacle-Steel_Corporate-Sponsor_logo-300x150.webp" alt="Pinnacle Steel logo" loading="lazy" decoding="async"></div></div>
+ </section>
+ <section class="ce-partner-tier ce-partner-tier--leader" aria-labelledby="ce-leader-heading">
+ <div class="ce-partner-tier__heading"><div><h3 id="ce-leader-heading">COMMUNITY IMPACT LEADERS</h3></div><strong>$50,000+</strong></div>
+ <div class="ce-partner-tier__logos" aria-label="COMMUNITY IMPACT LEADERS corporate partner logos"><div class="ce-logo"><img src="https://denverrescuemission.org/wp-content/uploads/2026/02/2602_DRM_Corporate_Oceanview_logo-300x150.webp" alt="Oceanview logo" loading="lazy" decoding="async"></div></div>
+ </section>
+ <section class="ce-partner-tier ce-partner-tier--builder" aria-labelledby="ce-builder-heading">
+ <div class="ce-partner-tier__heading"><div><h3 id="ce-builder-heading">HOPE BUILDERS</h3></div><strong>$25,000+</strong></div>
+ <div class="ce-partner-tier__logos" aria-label="HOPE BUILDERS corporate partner logos"></div>
+ </section>
 </div>
 <h3 class="ce-partners__additional">Additional Corporate Sponsors</h3>
 <div class="ce-logo-grid" aria-label="Additional corporate sponsor logos"><div class="ce-logo"><img src="https://denverrescuemission.org/wp-content/uploads/2025/09/BOY-Logo-.png" alt="Boyer's Coffee logo" loading="lazy" decoding="async"></div><div class="ce-logo"><img src="https://denverrescuemission.org/wp-content/uploads/2025/01/corporate-engagement-5.webp" alt="Driven to Care / Discount Tire logo" loading="lazy" decoding="async"></div><div class="ce-logo"><img src="https://denverrescuemission.org/wp-content/uploads/2024/01/2401_Coporate-Donors_First-Interstate-Bank.webp" alt="First Interstate Bank logo" loading="lazy" decoding="async"></div><div class="ce-logo"><img src="https://denverrescuemission.org/wp-content/uploads/2026/10/2611_DRM_Corporate_Griffis-Residential.webp" alt="Griffis Residential logo" loading="lazy" decoding="async"></div><div class="ce-logo"><img src="https://denverrescuemission.org/wp-content/uploads/2025/08/2508_google-fiber_logo.png" alt="Google Fiber logo" loading="lazy" decoding="async"></div><div class="ce-logo"><img src="https://denverrescuemission.org/wp-content/uploads/2025/08/2508_Kroenke_corporate-sponsor_logo-edited.png" alt="Kroenke Sports Charities logo" loading="lazy" decoding="async"></div><div class="ce-logo"><img src="https://denverrescuemission.org/wp-content/uploads/2025/09/2509_Lombardi_Logo.png" alt="Lombardi Brothers Meats logo" loading="lazy" decoding="async"></div><div class="ce-logo"><img src="https://denverrescuemission.org/wp-content/uploads/2023/01/2301_Pine-Tree-Foundation_Corporate-Donor_logo.webp" alt="The Pine Tree Foundation logo" loading="lazy" decoding="async"></div><div class="ce-logo"><img src="https://denverrescuemission.org/wp-content/uploads/2020/10/2011_Turkey-Drive_Roaster_PRG.webp" alt="PRG logo" loading="lazy" decoding="async"></div><div class="ce-logo"><img src="https://denverrescuemission.org/wp-content/uploads/2024/01/corporate-engagement-4.webp" alt="Rocky Mountain Sewing &amp; Vacuum logo" loading="lazy" decoding="async"></div><div class="ce-logo"><img src="https://denverrescuemission.org/wp-content/uploads/2025/09/2509_Seattle-Fish_Logo.png" alt="Seattle Fish logo" loading="lazy" decoding="async"></div><div class="ce-logo"><img src="https://denverrescuemission.org/wp-content/uploads/2026/10/2611_DRM_Corporate_ServPro.webp" alt="SERVPRO logo" loading="lazy" decoding="async"></div><div class="ce-logo"><img src="https://denverrescuemission.org/wp-content/uploads/2026/05/2605_DRM_Corporate_logo_Turner-Morris-Roofing.webp" alt="Turner Morris Commercial Roofing logo" loading="lazy" decoding="async"></div><div class="ce-logo"><img src="https://denverrescuemission.org/wp-content/uploads/2020/03/2003_Corporate-Sponsors_Venture.webp" alt="Venture Sports logo" loading="lazy" decoding="async"></div></div>
