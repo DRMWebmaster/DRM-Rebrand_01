@@ -23,14 +23,18 @@
 .wg-hero__photo{position:relative;min-height:620px;overflow:hidden}.wg-hero__photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:right center}
 .wg-hero__photo::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,var(--wg-navy) 0%,rgba(32,41,69,.38) 11%,transparent 24%),linear-gradient(0deg,rgba(32,41,69,.27),transparent 55%)}
 .wg-hero__actions{display:flex;align-items:center;flex-wrap:wrap;gap:14px;margin-top:29px}
-/* Photo + introduction + compact trust callout directly below the hero. */
-.wg-intro{padding:clamp(35px,4.2vw,60px) 0;background:#fff}
-.wg-intro__grid{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.18fr) minmax(265px,.87fr);align-items:center;gap:clamp(24px,2.8vw,40px)}
-.wg-intro__photo{display:block;width:100%;height:100%;min-height:350px;max-height:445px;object-fit:cover;object-position:center;background:#d8dbdc}
-.wg-intro__main{display:flex;flex-direction:column;justify-content:center;min-width:0}
-.wg-intro__main h2{font-size:clamp(30px,3vw,42px);max-width:520px;margin-bottom:20px}
-.wg-intro__main p{max-width:530px;font-size:18px;line-height:1.6;color:#47536b}
-.wg-trust{background:var(--wg-oat);padding:clamp(22px,2.2vw,30px);border-top:4px solid var(--wg-water);align-self:center;min-width:0}
+/* One generosity story: title above a photo-and-copy pair, plus a compact trust sidebar. */
+.wg-intro{padding:clamp(42px,5vw,66px) 0;background:#fff}
+.wg-intro__grid{display:grid;grid-template-columns:minmax(0,2.12fr) minmax(265px,.88fr);align-items:center;gap:clamp(24px,3vw,42px)}
+.wg-intro__feature{min-width:0}
+.wg-intro__heading{margin-bottom:24px}
+.wg-intro__heading .wg-eyebrow{margin-bottom:13px}
+.wg-intro__heading h2{font-size:clamp(33px,3.4vw,48px);max-width:780px}
+.wg-intro__media{display:grid;grid-template-columns:minmax(0,.94fr) minmax(0,1.06fr);align-items:stretch;background:var(--wg-oat)}
+.wg-intro__photo{display:block;width:100%;height:100%;min-height:275px;object-fit:cover;object-position:center;background:#d8dbdc}
+.wg-intro__main{display:flex;flex-direction:column;justify-content:center;padding:clamp(25px,3vw,44px);min-width:0}
+.wg-intro__main p{max-width:510px;font-size:18px;line-height:1.65;color:#47536b}
+.wg-trust{background:#fff;border:1px solid #d9dadd;border-top:4px solid var(--wg-water);padding:clamp(22px,2.2vw,30px);align-self:center;min-width:0}
 .wg-trust .wg-eyebrow{margin-bottom:10px}
 .wg-trust h3{font-size:clamp(23px,2vw,28px);line-height:1.17;letter-spacing:-.035em}
 .wg-trust p{font-size:15px;line-height:1.5;color:#47536b;margin-top:12px}
@@ -39,11 +43,7 @@
 .wg-trust__stat span{display:block;font-size:14px;line-height:1.45;margin-top:5px;color:#47536b}
 .wg-trust__links{display:flex;flex-direction:column;align-items:flex-start;gap:10px;margin-top:18px}
 .wg-trust .wg-text-link{display:inline-block;font-size:14px}
-@media(max-width:1080px) and (min-width:761px){
- .wg-intro__grid{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr)}
- .wg-intro__photo{min-height:325px;grid-row:span 2}
- .wg-trust{grid-column:2;justify-self:stretch}
-}
+@media(max-width:1050px) and (min-width:761px){.wg-intro__grid{grid-template-columns:1fr}.wg-trust{width:100%}.wg-trust__links{flex-direction:row;flex-wrap:wrap}}
 .wg-feature{padding:clamp(44px,5vw,68px) 0;background:var(--wg-oat)}
 .wg-feature__grid{display:grid;grid-template-columns:.9fr 1.1fr;align-items:center;gap:clamp(36px,6vw,90px)}
 .wg-feature__photo{width:100%;aspect-ratio:1.15;display:block;object-fit:cover}
@@ -83,7 +83,7 @@
 .wg-subscribe button{min-height:50px;padding:13px 36px;border:0;background:var(--wg-water);color:#fff;font:inherit;text-transform:uppercase;cursor:pointer}
 .wg-footer{background:var(--wg-oat);padding:30px 0;font-size:14px}.wg-footer .wg-wide{display:flex;gap:18px;flex-wrap:wrap;justify-content:space-between}
 @media(max-width:1050px){.wg-ways__grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:760px){.wg-wide,.wg-wrap{width:calc(100% - 40px)}.wg-hero{grid-template-columns:1fr;min-height:0}.wg-hero__copy{padding:66px 20px 58px}.wg-hero h1{font-size:clamp(42px,8.5vw,60px)}.wg-hero__photo{min-height:310px}.wg-hero__photo::after{background:linear-gradient(180deg,var(--wg-navy),rgba(32,41,69,.48) 17%,transparent 52%)}.wg-intro__grid,.wg-feature__grid,.wg-legacy,.wg-mail__grid,.wg-subscribe__grid{grid-template-columns:1fr}.wg-intro__grid{gap:26px}.wg-intro__photo{height:auto;min-height:0;max-height:none;aspect-ratio:16/10}.wg-intro__main{padding:0}.wg-intro__main h2{margin-bottom:20px}.wg-legacy{min-height:0}.wg-legacy__copy{padding:65px 20px}.wg-legacy__photo{min-height:320px;max-height:450px}.wg-feature__photo{aspect-ratio:5/3}.wg-subscribe__grid{gap:28px}}
+@media(max-width:760px){.wg-wide,.wg-wrap{width:calc(100% - 40px)}.wg-hero{grid-template-columns:1fr;min-height:0}.wg-hero__copy{padding:66px 20px 58px}.wg-hero h1{font-size:clamp(42px,8.5vw,60px)}.wg-hero__photo{min-height:310px}.wg-hero__photo::after{background:linear-gradient(180deg,var(--wg-navy),rgba(32,41,69,.48) 17%,transparent 52%)}.wg-intro__grid,.wg-feature__grid,.wg-legacy,.wg-mail__grid,.wg-subscribe__grid{grid-template-columns:1fr}.wg-intro__grid{gap:26px}.wg-intro__media{grid-template-columns:1fr}.wg-intro__photo{height:auto;min-height:0;aspect-ratio:16/10}.wg-intro__main{padding:24px}.wg-intro__heading{margin-bottom:20px}.wg-legacy{min-height:0}.wg-legacy__copy{padding:65px 20px}.wg-legacy__photo{min-height:320px;max-height:450px}.wg-feature__photo{aspect-ratio:5/3}.wg-subscribe__grid{gap:28px}}
 @media(max-width:560px){.wg-ways__grid,.wg-more__list,.wg-subscribe__fields{grid-template-columns:1fr}.wg-subscribe__fields label:last-child{grid-column:auto}.wg-ways{padding:70px 0}.wg-way{min-height:0}.wg-hero__actions .wg-button{width:100%}}
 </style></head>
 <body>
@@ -97,11 +97,17 @@
 </section>
 <section class="wg-intro" aria-labelledby="wg-intro-heading">
   <div class="wg-wide wg-intro__grid">
-    <img class="wg-intro__photo" src="https://denverrescuemission.org/wp-content/uploads/2025/01/2502_DRM_CLN_James_CD_0256_Edit.webp" alt="Denver Rescue Mission staff member connecting with a neighbor" loading="lazy" decoding="async">
-    <div class="wg-intro__main">
-      <span class="wg-eyebrow">GENEROSITY THAT MAKES A DIFFERENCE</span>
-      <h2 id="wg-intro-heading">Give in a way that's meaningful to you.</h2>
-      <p>Whether you give a financial gift, provide everyday essentials, invite your workplace to take part or plan a legacy gift, your support helps provide compassionate care and opportunities for lasting change.</p>
+    <div class="wg-intro__feature">
+      <div class="wg-intro__heading">
+        <span class="wg-eyebrow">GENEROSITY THAT MAKES A DIFFERENCE</span>
+        <h2 id="wg-intro-heading">Give in a way that's meaningful to you.</h2>
+      </div>
+      <div class="wg-intro__media">
+        <img class="wg-intro__photo" src="https://denverrescuemission.org/wp-content/uploads/2025/01/2502_DRM_CLN_James_CD_0256_Edit.webp" alt="Denver Rescue Mission staff member connecting with a neighbor" loading="lazy" decoding="async">
+        <div class="wg-intro__main">
+          <p>Whether you give a financial gift, provide everyday essentials, invite your workplace to take part or plan a legacy gift, your support helps provide compassionate care and opportunities for lasting change.</p>
+        </div>
+      </div>
     </div>
     <aside class="wg-trust" aria-labelledby="wg-trust-heading">
       <span class="wg-eyebrow">WORTHY OF YOUR TRUST</span>
