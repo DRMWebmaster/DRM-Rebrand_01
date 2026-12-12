@@ -23,8 +23,21 @@
 .wg-hero__photo{position:relative;min-height:620px;overflow:hidden}.wg-hero__photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:right center}
 .wg-hero__photo::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,var(--wg-navy) 0%,rgba(32,41,69,.38) 11%,transparent 24%),linear-gradient(0deg,rgba(32,41,69,.27),transparent 55%)}
 .wg-hero__actions{display:flex;align-items:center;flex-wrap:wrap;gap:14px;margin-top:29px}
-.wg-intro{padding:clamp(76px,8vw,115px) 0;background:#fff}.wg-intro__grid{display:grid;grid-template-columns:.86fr 1.14fr;gap:clamp(30px,5vw,85px)}
-.wg-intro__copy{border-left:2px solid var(--wg-water);padding-left:clamp(24px,3.5vw,49px)}.wg-intro__copy p{font-size:20px;color:#47536b}
+/* Two-thirds introduction + one-third trust callout immediately below the hero. */
+.wg-intro{padding:clamp(58px,6vw,90px) 0;background:#fff}
+.wg-intro__grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(300px,1fr);align-items:stretch;gap:clamp(32px,5vw,72px)}
+.wg-intro__main{display:flex;flex-direction:column;justify-content:center;padding:16px 0}
+.wg-intro__main h2{max-width:720px;margin-bottom:26px}
+.wg-intro__main p{max-width:730px;font-size:20px;line-height:1.7;color:#47536b}
+.wg-trust{background:var(--wg-oat);padding:clamp(28px,3vw,40px);border-top:5px solid var(--wg-water)}
+.wg-trust .wg-eyebrow{margin-bottom:15px}
+.wg-trust h3{font-size:clamp(26px,2.25vw,32px);line-height:1.17;letter-spacing:-.035em}
+.wg-trust p{font-size:16px;line-height:1.6;color:#47536b;margin-top:16px}
+.wg-trust__stat{border-top:1px solid #ced0d4;margin-top:22px;padding-top:16px}
+.wg-trust__stat strong{display:block;font-size:clamp(40px,4vw,57px);letter-spacing:-.055em;line-height:1.05}
+.wg-trust__stat span{display:block;font-size:15px;line-height:1.5;margin-top:7px;color:#47536b}
+.wg-trust__links{display:flex;flex-direction:column;align-items:flex-start;gap:12px;margin-top:24px}
+.wg-trust .wg-text-link{display:inline-block}
 .wg-feature{padding:clamp(44px,5vw,68px) 0;background:var(--wg-oat)}
 .wg-feature__grid{display:grid;grid-template-columns:.9fr 1.1fr;align-items:center;gap:clamp(36px,6vw,90px)}
 .wg-feature__photo{width:100%;aspect-ratio:1.15;display:block;object-fit:cover}
@@ -55,10 +68,6 @@
 .wg-more__label{flex:1}.wg-more__arrow{font-size:24px;font-weight:400;color:var(--wg-red)}
 .wg-mail{background:var(--wg-water);padding:clamp(67px,7vw,98px) 0}.wg-mail__grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(35px,6vw,80px)}
 .wg-mail h2{margin-bottom:20px}.wg-mail p{font-size:18px}.wg-mail address{font-style:normal;font-size:19px;line-height:1.65;margin-top:21px}.wg-mail__note{border-left:3px solid #fff;padding:17px 0 17px 30px}.wg-mail__note p+p{margin-top:17px}
-.wg-trust{padding:clamp(74px,8vw,100px) 0;background:#fff}.wg-trust__grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(36px,6vw,80px);align-items:center}
-.wg-trust p{font-size:19px;color:#47536b;margin-top:18px}.wg-trust__links{display:flex;flex-wrap:wrap;align-items:center;gap:12px 30px;margin-top:24px}.wg-trust .wg-text-link{display:inline-block}
-.wg-trust__stat{border-left:4px solid var(--wg-water);padding:18px 0 18px clamp(26px,4vw,55px)}
-.wg-trust__stat strong{display:block;font-size:clamp(43px,5vw,73px);letter-spacing:-.06em;line-height:1.1}.wg-trust__stat span{display:block;font-size:16px;margin-top:13px}
 .wg-subscribe{background:var(--wg-navy);padding:58px 0 62px;color:#fff}.wg-subscribe__grid{display:grid;grid-template-columns:1.2fr .8fr;gap:54px;align-items:center}
 .wg-subscribe .wg-eyebrow{color:#b5e3e9}.wg-subscribe h2{font-size:clamp(30px,3.2vw,42px);margin-bottom:14px}
 .wg-subscribe p{font-size:18px;color:#fff;line-height:1.7;max-width:590px}
@@ -68,7 +77,7 @@
 .wg-subscribe button{min-height:50px;padding:13px 36px;border:0;background:var(--wg-water);color:#fff;font:inherit;text-transform:uppercase;cursor:pointer}
 .wg-footer{background:var(--wg-oat);padding:30px 0;font-size:14px}.wg-footer .wg-wide{display:flex;gap:18px;flex-wrap:wrap;justify-content:space-between}
 @media(max-width:1050px){.wg-ways__grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:760px){.wg-wide,.wg-wrap{width:calc(100% - 40px)}.wg-hero{grid-template-columns:1fr;min-height:0}.wg-hero__copy{padding:66px 20px 58px}.wg-hero h1{font-size:clamp(42px,8.5vw,60px)}.wg-hero__photo{min-height:310px}.wg-hero__photo::after{background:linear-gradient(180deg,var(--wg-navy),rgba(32,41,69,.48) 17%,transparent 52%)}.wg-intro__grid,.wg-feature__grid,.wg-legacy,.wg-mail__grid,.wg-trust__grid,.wg-subscribe__grid{grid-template-columns:1fr}.wg-legacy{min-height:0}.wg-legacy__copy{padding:65px 20px}.wg-legacy__photo{min-height:320px;max-height:450px}.wg-feature__photo{aspect-ratio:5/3}.wg-subscribe__grid{gap:28px}}
+@media(max-width:760px){.wg-wide,.wg-wrap{width:calc(100% - 40px)}.wg-hero{grid-template-columns:1fr;min-height:0}.wg-hero__copy{padding:66px 20px 58px}.wg-hero h1{font-size:clamp(42px,8.5vw,60px)}.wg-hero__photo{min-height:310px}.wg-hero__photo::after{background:linear-gradient(180deg,var(--wg-navy),rgba(32,41,69,.48) 17%,transparent 52%)}.wg-intro__grid,.wg-feature__grid,.wg-legacy,.wg-mail__grid,.wg-subscribe__grid{grid-template-columns:1fr}.wg-intro__grid{gap:30px}.wg-intro__main{padding:0}.wg-intro__main h2{margin-bottom:20px}.wg-legacy{min-height:0}.wg-legacy__copy{padding:65px 20px}.wg-legacy__photo{min-height:320px;max-height:450px}.wg-feature__photo{aspect-ratio:5/3}.wg-subscribe__grid{gap:28px}}
 @media(max-width:560px){.wg-ways__grid,.wg-more__list,.wg-subscribe__fields{grid-template-columns:1fr}.wg-subscribe__fields label:last-child{grid-column:auto}.wg-ways{padding:70px 0}.wg-way{min-height:0}.wg-hero__actions .wg-button{width:100%}}
 </style></head>
 <body>
@@ -80,8 +89,22 @@
 <div class="wg-hero__actions"><a class="wg-button wg-button--gold" href="https://my.denverrescuemission.org/denver-rescue-mission/checkout/drm-donate?campaign=325804&amp;utm_campaign=drm&amp;utm_source=web&amp;utm_term=waystogivenav" target="_blank" rel="noopener noreferrer">Give Now</a><a class="wg-button wg-button--outline" href="ways-to-give/monthly-giving.html">Give Monthly</a></div></div>
 <div class="wg-hero__photo"><img src="assets/ways-to-give-hero.webp" alt="Denver Rescue Mission volunteers and supporters" fetchpriority="high" decoding="async"></div>
 </section>
-<section class="wg-trust" aria-labelledby="wg-trust-heading"><div class="wg-wrap wg-trust__grid"><div><span class="wg-eyebrow">WORTHY OF YOUR TRUST</span><h2 id="wg-trust-heading">Your generosity, handled with care.</h2><p>Denver Rescue Mission is committed to accountability and thoughtful stewardship of the resources entrusted to us.</p><div class="wg-trust__links"><a class="wg-text-link" href="who-we-are/financial-accountability.html">Explore Financial Accountability</a><a class="wg-text-link" href="who-we-are/development-team.html">Meet Our Development Team</a></div></div><div class="wg-trust__stat"><strong>83%</strong><span>Of every dollar received goes directly to serving people in need, as reported by the Mission.</span></div></div></section>
-<section class="wg-intro" aria-labelledby="wg-intro-heading"><div class="wg-wrap wg-intro__grid"><div><span class="wg-eyebrow">GENEROSITY THAT MAKES A DIFFERENCE</span><h2 id="wg-intro-heading">Give in a way that's meaningful to you.</h2></div><div class="wg-intro__copy"><p>Whether you give a financial gift, provide everyday essentials, invite your workplace to take part or plan a legacy gift, your support helps provide compassionate care and opportunities for lasting change.</p></div></div></section>
+<section class="wg-intro" aria-labelledby="wg-intro-heading">
+  <div class="wg-wide wg-intro__grid">
+    <div class="wg-intro__main">
+      <span class="wg-eyebrow">GENEROSITY THAT MAKES A DIFFERENCE</span>
+      <h2 id="wg-intro-heading">Give in a way that's meaningful to you.</h2>
+      <p>Whether you give a financial gift, provide everyday essentials, invite your workplace to take part or plan a legacy gift, your support helps provide compassionate care and opportunities for lasting change.</p>
+    </div>
+    <aside class="wg-trust" aria-labelledby="wg-trust-heading">
+      <span class="wg-eyebrow">WORTHY OF YOUR TRUST</span>
+      <h3 id="wg-trust-heading">Your generosity, handled with care.</h3>
+      <p>Denver Rescue Mission is committed to accountability and thoughtful stewardship of the resources entrusted to us.</p>
+      <div class="wg-trust__stat"><strong>83%</strong><span>Of every dollar received goes directly to serving people in need, as reported by the Mission.</span></div>
+      <div class="wg-trust__links"><a class="wg-text-link" href="who-we-are/financial-accountability.html">Explore Financial Accountability</a><a class="wg-text-link" href="who-we-are/development-team.html">Meet Our Development Team</a></div>
+    </aside>
+  </div>
+</section>
 <section class="wg-feature" aria-labelledby="wg-monthly-heading"><div class="wg-wrap wg-feature__grid"><img class="wg-feature__photo" src="assets/monthly-giving-hero.webp" alt="Denver Rescue Mission community member" loading="lazy" decoding="async"><div class="wg-feature__copy"><span class="wg-eyebrow">PATHWAYS OF HOPE</span><h2 id="wg-monthly-heading">Make hope a monthly commitment.</h2><p>By joining Pathways of Hope, you provide reliable ongoing support for the people and programs you care about.</p><ul class="wg-feature__benefits"><li>Receive stories of lives changed by your support</li><li>Get updates on how your generosity makes a difference</li><li>See how ongoing gifts help sustain Mission programs</li></ul><a class="wg-button" href="ways-to-give/monthly-giving.html">Explore Monthly Giving</a></div></div></section>
 <section class="wg-ways" id="ways" aria-labelledby="wg-ways-heading"><div class="wg-wide"><div class="wg-ways__intro"><span class="wg-eyebrow">WAYS TO GIVE</span><h2 id="wg-ways-heading">Find your way to give.</h2><p>Every kind of generosity has a role in helping people move toward stability. Explore the opportunities below.</p></div><div class="wg-ways__grid">
 <article class="wg-way"><img class="wg-way__photo" src="assets/monthly-giving-hero.webp" alt="Denver Rescue Mission monthly giving imagery" loading="lazy" decoding="async"><div class="wg-way__body"><span class="wg-way__number">01 / GIVING OPPORTUNITY</span><h3>Monthly Giving</h3><p>Make an ongoing commitment through Pathways of Hope.</p><a class="wg-text-link" href="ways-to-give/monthly-giving.html">Learn More</a></div></article>
