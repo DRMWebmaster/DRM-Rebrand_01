@@ -127,20 +127,33 @@ function installSupportDrawer(){
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",installSupportDrawer,{once:true});
 else installSupportDrawer();
 
-/* Apply the shared Burgundy background to all Stay Connected signup sections.
-   Match the heading so unrelated elements named subscribe are not restyled. */
+/* Normalize legacy newsletter markup to the shared What We Do presentation.
+   Preserve the homepage's Burgundy design and do not change form endpoints. */
 function styleStayConnectedSections(){
   const headings=document.querySelectorAll("main h2, main h3, section h2, section h3");
   for(const heading of headings){
     if(!/^stay connected[.!]?$/i.test(heading.textContent.trim()))continue;
     const section=heading.closest("section");
-    if(section)section.classList.add("drm-stay-connected");
+    if(!section)continue;
+    section.classList.add("drm-stay-connected");
+    if(document.body.classList.contains("drm-homepage"))continue;
+    const form=section.querySelector("form");
+    if(!form)continue;
+    const inner=Array.from(section.children).find(el=>el.contains(heading)&&el.contains(form));
+    if(inner)inner.classList.add("drm-stay-connected-inner");
+    const eyebrow=section.querySelector('.eyebrow,.kicker,[class$="-eyebrow"],[class*="-eyebrow "]');
+    if(eyebrow)eyebrow.classList.add("drm-stay-connected-eyebrow");
+    const inputs=Array.from(form.querySelectorAll('input:not([type="hidden"]):not([type="submit"])'));
+    if(inputs.length===3){
+      let fields=inputs[0].parentElement;
+      while(fields&&fields!==form&&!inputs.every(input=>fields.contains(input)))fields=fields.parentElement;
+      if(fields)fields.classList.add("drm-stay-connected-fields");
+    }
+    section.querySelectorAll("p,small").forEach(el=>{
+      if(/^(design preview\s*[—–-]\s*subscription form not connected\.?|this is a design preview\. connect the subscription form.*)$/i.test(el.textContent.trim()))el.classList.add("drm-stay-connected-preview-note");
+    });
   }
 }
-const stayConnectedStyle=document.createElement("style");
-stayConnectedStyle.id="drm-stay-connected-shared-style";
-stayConnectedStyle.textContent=".drm-stay-connected{background:#862633!important;color:#fff!important}.drm-stay-connected h2,.drm-stay-connected h3,.drm-stay-connected .subscribe-copy p{color:#fff!important}";
-document.head.appendChild(stayConnectedStyle);
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",styleStayConnectedSections,{once:true});
 else styleStayConnectedSections();
 const dividerScript=document.createElement("script");dividerScript.src=local("assets/section-dividers.js");dividerScript.defer=true;document.head.appendChild(dividerScript);
