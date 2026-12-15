@@ -162,8 +162,8 @@ img[src*="placehold.co/"]{display:block;background:#666666!important;color:#fff;
 .hero .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
 .hero .hero-actions .btn{display:inline-flex;gap:16px;min-height:54px;padding:13px 23px;border:2px solid transparent;align-items:center;justify-content:center;font-size:14px;font-weight:800;letter-spacing:.025em;text-transform:uppercase;text-decoration:none;transition:transform .2s ease,background-color .2s ease,border-color .2s ease,color .2s ease}
 .hero .hero-actions .btn span{font-size:19px;line-height:1}
-.hero .hero-actions .btn.light{background:#FFC845;color:#202945;border-color:#FFC845}
-.hero .hero-actions .btn.light:hover{background:#62B1BD;color:#fff;border-color:#62B1BD}
+.hero .hero-actions .btn.light{background:#FFC845;color:#202945!important;border-color:#FFC845}
+.hero .hero-actions .btn.light:is(:hover,:focus-visible){background:#62B1BD;color:#fff!important;border-color:#62B1BD}
 .hero .hero-actions .btn.outline{background:rgba(255,255,255,.04);color:#fff;border-color:rgba(255,255,255,.8)}
 .hero .hero-actions .btn.outline:hover,.hero .hero-actions .btn.outline:focus-visible{background:#62b1bd!important;border-color:#62b1bd!important;color:#fff!important}
 .hero .hero-actions .btn:focus-visible{outline:3px solid #FFC845;outline-offset:4px}
