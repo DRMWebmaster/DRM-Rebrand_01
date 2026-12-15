@@ -7,7 +7,7 @@ function apply(){
   if(!main)return;
   const sections=[...main.children].filter(el=>el.tagName==="SECTION");
   if(sections.length<2)return;
-  const ignore=el=>el.matches(".hero,.hero-screenshot,.subscription-section,.subscribe,.prototype-directory,[id^='drm-migration-links']");
+  const ignore=el=>el.matches(".hero,.hero-screenshot,.subscription-section,.subscribe,.ce-news,.vol-newsletter,.news,.gi-signup,.ip-subscribe,.drm-stay-connected,.wg-subscribe,.ch-subscribe,.ca-subscribe,.prototype-directory,[id^='drm-migration-links']");
   const color=el=>{
     const c=getComputedStyle(el).backgroundColor;
     const m=c.match(/^rgba?\(([^)]+)\)$/);
