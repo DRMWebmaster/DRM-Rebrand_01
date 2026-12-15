@@ -300,3 +300,7 @@ body:not(.drm-homepage) section.drm-stay-connected form.drm-stay-connected-field
 body:not(.drm-homepage) section.drm-stay-connected form.drm-stay-connected-fields > button{grid-column:1/-1!important;justify-self:start}
 body:not(.drm-homepage) section.drm-stay-connected .drm-stay-connected-preview-note{display:none!important}
 @media(max-width:460px){body:not(.drm-homepage) section.drm-stay-connected form.drm-stay-connected-fields{grid-template-columns:1fr!important}body:not(.drm-homepage) section.drm-stay-connected form.drm-stay-connected-fields > button{width:100%!important}}
+
+/* Outlined CTA hover/focus standard. Applies only to button variants, not carousel controls or plain links. */
+body :is(a,button,input):is(.btn.outline,.button.outline,.button.secondary,.btn-outline,.gh-button--outline,.wg-button--outline,.vol-button--outline,.ip-button--outline,.drm-support-cta:not(.drm-support-give)):is(:hover,:focus-visible){background:#62b1bd!important;border-color:#62b1bd!important;color:#fff!important}
+body .st-more button:is(:hover,:focus-visible){background:#62b1bd!important;border-color:#62b1bd!important;color:#fff!important}
