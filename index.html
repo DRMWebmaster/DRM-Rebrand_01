@@ -255,7 +255,28 @@ section.hero.hero-screenshot .hero-screenshot-image{display:block!important;widt
 @media(max-width:940px){.drm-portrait-card{flex-basis:calc((100% - 20px)/2);aspect-ratio:.75}}
 @media(max-width:640px){.drm-stories-carousel__wrap{width:calc(100% - 36px)}.drm-stories-carousel__top{align-items:start;gap:18px}.drm-stories-carousel__controls{align-self:end}.drm-stories-carousel__arrow{width:40px;height:40px;font-size:22px}.drm-portrait-card{flex-basis:86%;aspect-ratio:.72;min-height:390px}.drm-portrait-card__overlay{padding:25px}.drm-stories-carousel__bottom{align-items:flex-start;flex-direction:column;gap:12px}}
 @media(prefers-reduced-motion:reduce){.drm-stories-carousel__viewport{scroll-behavior:auto}.drm-portrait-card__photo img{transition:none}}
-</style></head><body class="drm-homepage"><a class="skip" href="#main">Skip to content</a><header aria-label="Denver Rescue Mission site header prototype" class="drm-live-header">
+</style><style id="drm-home-new-hero-styles">
+/* Homepage hero concept — intentionally shown beneath the existing screenshot banner.
+   Scoped to avoid changing the approved interior hero and homepage screenshot. */
+.drm-home-new-hero{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);min-height:585px;background:#202945;color:#fff;overflow:hidden}
+.drm-home-new-hero *{box-sizing:border-box}
+.drm-home-new-hero__copy{position:relative;z-index:1;align-self:center;padding:clamp(65px,7vw,105px) clamp(28px,3.5vw,54px) clamp(65px,7vw,105px) max(32px,calc((100vw - 1170px)/2))}
+.drm-home-new-hero .drm-home-new-hero__eyebrow{display:block;margin:0 0 18px;color:#FFC845;font-size:16px;font-weight:400;letter-spacing:.13em;line-height:1.4;text-transform:uppercase}
+.drm-home-new-hero h2{margin:0 0 23px;max-width:620px;color:#fff;font-size:clamp(46px,4.8vw,71px);line-height:1.08;letter-spacing:-.044em;font-weight:700}
+.drm-home-new-hero__copy>p{margin:0;max-width:535px;color:#ecf0f4;font-size:20px;line-height:1.55}
+.drm-home-new-hero__actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:31px}
+.drm-home-new-hero__button{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:13px 26px;border:2px solid #FFC845;background:#FFC845;color:#202945!important;text-align:center;text-transform:uppercase;text-decoration:none;font-size:18px;font-weight:400;line-height:1.3;transition:background-color .2s,border-color .2s,color .2s}
+.drm-home-new-hero__button:hover{background:#ffe096;border-color:#ffe096}
+.drm-home-new-hero__button--outline{background:transparent;color:#fff!important;border-color:#fff}
+.drm-home-new-hero__button--outline:hover{background:#fff;color:#202945!important}
+.drm-home-new-hero__button:focus-visible{outline:3px solid #62B1BD;outline-offset:3px}
+.drm-home-new-hero__visual{position:relative;min-height:585px;overflow:hidden}
+.drm-home-new-hero__visual img{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
+.drm-home-new-hero__visual::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#202945 0%,rgba(32,41,69,.38) 11%,rgba(32,41,69,0) 24%)}
+@media(max-width:760px){.drm-home-new-hero{grid-template-columns:1fr;min-height:0}.drm-home-new-hero__copy{padding:64px 24px 56px}.drm-home-new-hero h2{font-size:clamp(42px,9vw,60px)}.drm-home-new-hero__visual{min-height:330px}.drm-home-new-hero__visual::after{background:linear-gradient(180deg,#202945,rgba(32,41,69,.42) 20%,transparent 53%)}}
+@media(max-width:480px){.drm-home-new-hero__actions{flex-direction:column}.drm-home-new-hero__button{width:100%}}
+</style>
+</head><body class="drm-homepage"><a class="skip" href="#main">Skip to content</a><header aria-label="Denver Rescue Mission site header prototype" class="drm-live-header">
 <div class="drm-head-inner">
 <a aria-label="Denver Rescue Mission — home" class="drm-official-wordmark" href="index.html">
 <img alt="Denver Rescue Mission" class="drm-actual-logo" height="90" src="assets/DRM_logo.svg" width="101"/>
@@ -263,6 +284,20 @@ section.hero.hero-screenshot .hero-screenshot-image{display:block!important;widt
 <button aria-controls="drm-shared-menu" aria-expanded="false" class="drm-nav-toggle" onclick="var p=document.getElementById('drm-shared-menu');var isOpen=p.classList.toggle('drm-open');this.setAttribute('aria-expanded',String(isOpen));" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"></path></svg> Menu</button>
 <nav aria-label="Main navigation" class="drm-nav-panel" id="drm-shared-menu"><div class="drm-nav-panel-inner"><a href="what-we-do.html">What We Do</a><a href="https://denverrescuemission.org/who-we-are/">Who We Are</a><a href="https://denverrescuemission.org/get-involved/">Get Involved</a><a href="https://denverrescuemission.org/blog/">Stories &amp; News</a><a href="https://denverrescuemission.org/ways-to-give/">Ways to Give</a></div></nav><div aria-label="Utility menu" class="drm-head-actions"><a class="drm-head-action drm-donate" href="https://denverrescuemission.org/ways-to-give/">Donate Now</a><a class="drm-head-action" href="get-help.html">Get Help</a><a class="drm-head-action" href="https://denverrescuemission.org/volunteer/">Volunteer</a></div></div>
 </header><main id="main"><section class="hero hero-screenshot"><img alt="Denver Rescue Mission campaign banner: One open door changed everything for Vernon. Your gift can open that same door for someone else. Give Now." class="hero-screenshot-image" height="780" src="assets/2610_DRM_Rebranding_Hero_01.webp" width="1903"/></section>
+<section class="drm-home-new-hero" aria-labelledby="drm-home-new-hero-title">
+  <div class="drm-home-new-hero__copy">
+    <span class="drm-home-new-hero__eyebrow">DENVER RESCUE MISSION</span>
+    <h2 id="drm-home-new-hero-title">One open door can change everything.</h2>
+    <p>Your generosity helps neighbors experiencing homelessness find immediate care, meaningful connection, and opportunities for a more stable future.</p>
+    <div class="drm-home-new-hero__actions">
+      <a class="drm-home-new-hero__button" href="https://my.denverrescuemission.org/denver-rescue-mission/checkout/drm-donate?campaign=325804&amp;utm_campaign=drm&amp;utm_source=web&amp;utm_term=waystogivenav">Give Now</a>
+      <a class="drm-home-new-hero__button drm-home-new-hero__button--outline" href="what-we-do.html">Explore Our Approach</a>
+    </div>
+  </div>
+  <div class="drm-home-new-hero__visual">
+    <img src="https://denverrescuemission.org/wp-content/uploads/2026/05/2606_DRM_CLN_DSC4643.webp" alt="Denver Rescue Mission volunteers preparing and serving meals; temporary hero concept photo" loading="lazy" decoding="async">
+  </div>
+</section>
 <section aria-label="Denver Rescue Mission vision statement" class="drm-vision-statement">
 <div class="container drm-vision-inner">
 <p class="drm-vision-copy">Through the <strong><em>power of Christ</em></strong>, working to bring an <strong class="drm-vision-accent"><em>end to homelessness</em></strong> in Metro Denver and Northern Colorado, <strong class="drm-vision-accent"><em>one life at a time</em></strong>.</p>
