@@ -1,4 +1,325 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Website Design Standards | DRM Rebranding</title><link rel="stylesheet" href="assets/site-overrides.css"><style>body{margin:0;font-family:Arial,Helvetica,sans-serif;color:#202945;background:#F3F1EF;line-height:1.6}header{background:#202945;color:white;padding:32px max(24px,calc((100vw - 1170px)/2))}header a{color:white}main{max-width:1170px;margin:auto;padding:54px 24px 100px}h1{font-size:clamp(38px,4.2vw,64px);line-height:1.13}h2{font-size:clamp(30px,3vw,44px)}p,li{font-size:18px}.eyebrow{font-size:16px;letter-spacing:.11em;font-weight:bold;text-transform:uppercase;color:#535A6D}.card{background:white;padding:28px;margin:28px 0;border-top:5px solid #62B1BD}.specs{width:100%;border-collapse:collapse}.specs th,.specs td{text-align:left;padding:15px;border-bottom:1px solid #D7D2CB;font-size:18px}.specs th{background:#202945;color:white}code,pre{background:#E3DFDA;padding:4px 8px}pre{padding:20px;overflow:auto}footer{background:#202945;color:white;padding:24px;text-align:center}footer a{color:#FFC845}@media(max-width:600px){main{padding:30px 18px 70px}.specs th,.specs td{font-size:15px;padding:10px}}</style></head><body><header><a href="index.html">← Back to Homepage</a></header><main><p class="eyebrow">DRM Rebranding Phase One · v1.1</p><h1>Website Design Standards</h1><p>Working implementation notes for translating our GitHub prototypes into Denver Rescue Mission's WordPress/Kadence website. These are recommendations, not changes to the live WordPress theme.</p><section class="card"><h2>Content widths</h2><table class="specs"><thead><tr><th>Layout</th><th>Recommended maximum</th><th>Use</th></tr></thead><tbody><tr><td>Normal</td><td><strong>1,170px</strong></td><td>Default content sections and common two-column layouts</td></tr><tr><td>Wide</td><td><strong>1,280px</strong></td><td>Cards, strategy layouts and expansive content sections</td></tr><tr><td>Full width</td><td><strong>100%</strong></td><td>Edge-to-edge backgrounds, hero sections and banners</td></tr></tbody></table><p>The prototypes use several nearby container sizes—commonly 1,170px, 1,180px and 1,240px. The recommended normal and wide values simplify those into a consistent WordPress system. A few expansive components, including the story carousel and strategy selector, use a 1,440px inset width in the prototypes. Treat this as a deliberate extra-wide exception to review in Kadence, not a replacement for the 1,280px default wide setting. Full-bleed backgrounds can contain normal, wide or extra-wide content.</p><p>Keep long-form text blocks around <strong>750–850px</strong> maximum for comfortable reading, even when the containing row is wider.</p><pre><code>:root {
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Website Design Standards | DRM Rebranding</title><style data-merged-from="assets/site-overrides.css">
+:root{--drm-navy:#202945;--drm-water:#62b1bd;--drm-burgundy:#862633;--drm-placeholder:#666666;--drm-white:#ffffff}
+/* Shared prototype refinements. Link from HTML after any page-specific styles. */
+a.btn[href],button.btn,.button-primary{transition:background-color .2s ease,color .2s ease}
+button[style*="#62b1bd"],a[style*="#62b1bd"]{color:#fff}
+img[src*="placehold.co"]{background:#666666;object-fit:cover}
+
+/* DRM Rebrand 1.1 — brand color foundation (applies where linked after page styles) */
+:root{
+ --drm-red:#862633;
+ --drm-blueberry:#202945;--drm-blueberry-medium:#535A6D;--drm-blueberry-light:#A5A5B1;
+ --drm-water:#62B1BD;--drm-water-medium:#94C5CC;--drm-water-light:#CCE1E4;
+ --drm-banana:#FFC845;--drm-banana-medium:#F8D378;--drm-banana-light:#FCE9C1;
+ --drm-oatmeal:#D7D2CB;--drm-oatmeal-medium:#E3DFDA;--drm-oatmeal-light:#F3F1EF;
+ --drm-pumpkin:#F68A32;--drm-pumpkin-medium:#FEAF6C;--drm-pumpkin-light:#FFDCBE;
+ --drm-bell-pepper:#648C1C;--drm-bell-pepper-medium:#92AC63;--drm-bell-pepper-light:#CFDAB8;
+ --drm-apple:#D8292F;--drm-apple-medium:#ED7567;--drm-apple-light:#FDC4BB;
+ --drm-navy:var(--drm-blueberry);--drm-water-blue:var(--drm-water);--drm-white:#fff;
+}
+/* Blueberry-led strategy cards; no multicolored category coding. */
+.strategy-tab,.strategy-card,.strategy-tile{--strategy-color:var(--drm-blueberry)}
+.strategy-tab:hover,.strategy-tab[aria-selected="true"]{background:var(--drm-blueberry-medium);color:white}
+/* Consistent high-contrast CTA behavior, respecting existing visual variants. */
+a.btn:not(.outline):not(.light):not(.white),button.btn:not(.outline):not(.light):not(.white){
+ background:var(--drm-water);border-color:var(--drm-water);color:white;
+}
+a.btn:not(.outline):not(.light):not(.white):hover,button.btn:not(.outline):not(.light):not(.white):hover{
+ background:var(--drm-blueberry);border-color:var(--drm-blueberry);color:white;
+}
+a.btn:focus-visible,button.btn:focus-visible{outline:3px solid var(--drm-banana);outline-offset:3px}
+
+/* v1.1 visual hierarchy: keep Blueberry predominant, add warm neutrals and selective Banana. */
+:root{--paper:var(--drm-oatmeal-light);--cream:var(--drm-oatmeal-light);--fog:var(--drm-oatmeal-light);--gray:var(--drm-oatmeal-light);--yellow:var(--drm-banana);--gold:var(--drm-banana)}
+/* A bright accent on dark fields; yellow always uses Blueberry text. */
+.section.navy .eyebrow,.continuum .eyebrow,.hero .eyebrow,.band .eyebrow,
+.story .eyebrow,.final .eyebrow,.bridge .eyebrow{color:var(--drm-banana)}
+/* Give the homepage a softer, warmer rhythm without replacing the hero. */
+.section.fog,.intro,.chapter.tinted,.faq,.programs:not(.story){background-color:var(--drm-oatmeal-light)}
+/* Unify core strategies in Blueberry, including selected cards. */
+.continuum .tile,.continuum .tile.active{background:var(--drm-blueberry);color:white}
+.continuum .tile:hover,.continuum .tile:focus-visible{background:var(--drm-blueberry-medium);color:white}
+.strategy-tab,.strategy-tab[aria-selected="true"]{background:var(--drm-blueberry);color:white}
+.strategy-tab:hover{background:var(--drm-blueberry-medium);color:white}
+/* White text on dark feature blocks, Blueberry text on yellow. */
+.band[style*="background"] .eyebrow{color:inherit}
+.drm-banana-highlight{background:var(--drm-banana);color:var(--drm-blueberry)}
+.drm-banana-highlight :is(h1,h2,h3,p,span){color:var(--drm-blueberry)}
+/* Restrict strong DRM Red to intentionally chosen components rather than strategy coding. */
+.program-card:nth-child(2n),.program-card,.action-card{border-top-color:var(--drm-water)}
+/* Accessible keyboard indication, motion reduced for people who request it. */
+:where(a,button,summary):focus-visible{outline:3px solid var(--drm-banana);outline-offset:3px}
+
+/* Shared heading system for the DRM redesign (December 2026).
+   One editorial scale across pages. WordPress/Kadence implementation reference:
+   Hero / H1 72px max; Section / H2 52px max; Subsection / H3 30px max;
+   Detail / H4 24px max. Use semantic elements rather than size-only headings.
+   Specificity below intentionally beats legacy inline page stylesheet rules. */
+:root{
+  --drm-body-size:20px;
+  --drm-h1-size:clamp(42px,5.4vw,72px);
+  --drm-h2-size:clamp(32px,4vw,52px);
+  --drm-h3-size:clamp(24px,2.5vw,30px);
+  --drm-h4-size:clamp(20px,2vw,24px);
+  --drm-heading-leading:1.1;
+  --drm-heading-tracking:-.04em;
+}
+body :is(main,section,article) p:not(.note):not(.prototype-label):not(.eyebrow):not(.tag):not(.chip):not(.drm-vision-copy){
+  font-size:var(--drm-body-size);
+  line-height:1.6;
+}
+body h1,body .hero h1,body .mv-hero h1{
+  font-size:var(--drm-h1-size)!important;
+  line-height:1.06!important;
+  letter-spacing:var(--drm-heading-tracking);
+}
+body h2,
+body .section h2,
+body .band h2,
+body .drm-involved-header h2,
+body .drm-stories-carousel__top h2,
+body #strategy-stories-concept .ss-heading h2,
+body #strategies-fullwidth-v2 .fw-heading h2,
+body .mv-section h2{
+  font-size:var(--drm-h2-size)!important;
+  line-height:var(--drm-heading-leading)!important;
+  letter-spacing:var(--drm-heading-tracking);
+}
+body h3,
+body .section h3,
+body .mv-principle h3{
+  font-size:var(--drm-h3-size)!important;
+  line-height:1.18!important;
+  letter-spacing:-.03em;
+}
+body h4{font-size:var(--drm-h4-size)!important;line-height:1.2!important;letter-spacing:-.025em}
+/* Intentional component roles: smaller text in dense cards and forms. */
+body .subscription-section h2,
+body .subscribe h2,
+body .subgrid h2{
+  font-size:clamp(30px,3.2vw,42px)!important;
+  line-height:1.14!important;
+}
+body .drm-portrait-card h3,
+body .drm-involved-body h3,
+body .program-card h3,
+body #strategy-stories-concept .ss-card h3{
+  font-size:clamp(22px,2vw,28px)!important;
+  line-height:1.17!important;
+}
+body #strategy-stories-concept .ss-feature h3,
+body #strategies-fullwidth-v2 .fw-panel h3,
+body .strategy-copy h3{
+  font-size:clamp(28px,3vw,38px)!important;
+  line-height:1.14!important;
+}
+/* The homepage vision is a distinct display statement, not a section heading. */
+body :is(.vision,.vision-statement) :is(h1,h2,h3,p){
+  font-size:clamp(23px,2.6vw,30px)!important;
+}
+@media(max-width:640px){
+  body :is(main,section,article) p:not(.note):not(.prototype-label):not(.eyebrow):not(.tag):not(.chip){line-height:1.55}
+}
+
+/* Readable pre-heading labels across all prototypes (formerly ~11–13px). */
+body :is(.eyebrow,.kicker,.chapter-number,.section-label){font-size:clamp(15px,1.25vw,17px) !important;line-height:1.45;letter-spacing:.11em;}
+
+/* Homepage vision: independent editable font size, rather than inherited body text. */
+.drm-vision-statement .drm-vision-copy{font-size:2.5em!important;line-height:1.38;}
+/* Site-wide normal-weight button labels; leave navigation links and body links alone. */
+:is(a,button,input[type="submit"],input[type="button"]).btn,
+:is(a,button).button,
+:is(a,button).button-primary,
+:is(a,button).cta-button,
+:is(a,button).drm-nav-donate,
+:is(a,button).drm-nav-toggle,
+button[type="submit"],input[type="submit"],input[type="button"]{font-weight:400!important;text-transform:uppercase!important;}
+/* Remove decorative arrow pseudo-elements from CTA/button designs. */
+:is(.btn,.button,.button-primary,.cta-button,.drm-nav-donate)::after,
+:is(.btn,.button,.button-primary,.cta-button,.drm-nav-donate)::before{content:none!important;}
+
+/* Eyebrow labels: regular weight throughout the redesign. */
+body :is(.eyebrow,.kicker,.chapter-number,.section-label){font-weight:400!important;}
+
+/* Subscribe footer colors: Burgundy on homepage; Blueberry on interior pages. */
+body:not(.drm-homepage) section:is(.subscribe,.subscription-section){background-color:#202945!important;}
+body.drm-homepage section:is(.subscribe,.subscription-section){background-color:#862633!important;}
+
+/* Button-like actions beyond the shared .btn classes. */
+body :is(a,button,input)[class*="button"],
+body :is(a,button,input)[class*="-cta"],
+body button,
+body input[type="submit"],
+body input[type="button"]{font-weight:400!important;}
+
+
+/* 2026-12 sitewide typography: 18px body baseline and normal-weight action buttons.
+   Target links styled as CTAs too; selectors intentionally exclude tiny icon-only controls. */
+body{font-size:18px}
+body :is(a,button,input)[class*="btn"],
+body :is(a,button,input)[class*="button"],
+body :is(a,button,input)[class*="-cta"],
+body :is(a,button).drm-nav-donate,
+body :is(a,button).fw-panel-link,
+body :is(a,button).ip-button,
+body :is(a,button).drm-support-cta,
+body button,
+body input[type="submit"],
+body input[type="button"]{font-weight:400!important}
+/* 18px is the base for text-bearing CTA buttons. Preserve compact icon/menu
+   controls and the narrow support drawer at their designed sizes. */
+body :is(a,button).btn,
+body :is(a,button).button,
+body :is(a,button).button-primary,
+body :is(a,button).cta-button,
+body :is(a,button).drm-water-btn,
+body :is(a,button).fw-panel-link,
+body :is(a,button).ip-button,
+body :is(a,button).drm-nav-donate,
+body button[type="submit"],
+body input[type="submit"],
+body input[type="button"]{font-size:18px!important;line-height:1.3}
+
+
+/* Link colors by surface: apply the matching drm-links-on-* class to a section or container.
+   Applies only to text links, not CTA/buttons, menus, or linked image/logo tiles.
+   Reuse these surface classes across the redesigned pages.
+   Water blue #62B1BD: white. White and light blue: DRM red.
+   Blueberry #202945: banana yellow. */
+:where(.drm-links-on-water,.drm-links-on-white,.drm-links-on-light-blue,.drm-links-on-blueberry)
+  a:not([class*="btn"]):not([class*="button"]):not([class*="cta"]):not([class*="nav"]):not([class*="logo"]):not([class*="tile"]):not([class*="card"]) {
+  color:var(--drm-surface-link-color)!important;
+}
+.drm-links-on-water{--drm-surface-link-color:#FFFFFF}
+.drm-links-on-white,.drm-links-on-light-blue{--drm-surface-link-color:#862633}
+.drm-links-on-blueberry{--drm-surface-link-color:#FFC845}
+
+/* Unified interior newsletter signup — What We Do reference.
+   Home page intentionally excluded. Works with legacy and current section names.
+   This is presentation only; it does not imply a connected subscription service. */
+body:not(.drm-homepage) section:is(.subscribe,.subscription-section,.ce-news,.vol-newsletter,.news,.gi-signup,.ip-subscribe,.drm-stay-connected){
+  background:#202945!important;color:#fff!important;padding:58px 0 62px!important;
+}
+body:not(.drm-homepage) section:is(.subscribe,.subscription-section,.ce-news,.vol-newsletter,.news,.gi-signup,.ip-subscribe,.drm-stay-connected) > :is(.container,.wrap,.wide,.ce-wide,.vol-wide,.gi-wide,.ip-wrap,.drm-stay-connected-inner){
+  display:grid!important;grid-template-columns:minmax(0,1.2fr) minmax(300px,.8fr)!important;
+  gap:54px!important;align-items:center!important;
+  width:min(1200px,calc(100% - 48px))!important;max-width:1200px!important;margin-inline:auto!important;
+}
+body:not(.drm-homepage) section:is(.subscribe,.subscription-section,.ce-news,.vol-newsletter,.news,.gi-signup,.ip-subscribe,.drm-stay-connected) :is(.eyebrow,.kicker,.gi-eyebrow,.ce-eyebrow,.vol-eyebrow,.ip-eyebrow,.drm-stay-connected-eyebrow){
+  color:#b5e3e9!important;letter-spacing:.13em!important;font-weight:400!important;text-transform:uppercase;
+  margin-bottom:10px!important;
+}
+body:not(.drm-homepage) section:is(.subscribe,.subscription-section,.ce-news,.vol-newsletter,.news,.gi-signup,.ip-subscribe,.drm-stay-connected) h2{
+  color:#fff!important;font-size:clamp(29px,3.2vw,42px)!important;
+  line-height:1.14!important;max-width:580px;margin:0 0 14px!important;
+}
+body:not(.drm-homepage) section:is(.subscribe,.subscription-section,.ce-news,.vol-newsletter,.news,.gi-signup,.ip-subscribe,.drm-stay-connected) p{
+  color:#fff!important;font-size:18px!important;line-height:1.7!important;opacity:.92;max-width:590px;margin:0!important;
+}
+body:not(.drm-homepage) section:is(.subscribe,.subscription-section,.ce-news,.vol-newsletter,.news,.gi-signup,.ip-subscribe,.drm-stay-connected) form{
+  display:block!important;min-width:0;
+}
+body:not(.drm-homepage) section:is(.subscribe,.subscription-section,.ce-news,.vol-newsletter,.news,.gi-signup,.ip-subscribe,.drm-stay-connected) :is(.fields,.ce-fields,.vol-newsletter__fields,.subscribe-fields,.drm-stay-connected-fields){
+  display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:15px 12px!important;margin:0 0 17px!important;
+}
+body:not(.drm-homepage) section:is(.subscribe,.subscription-section,.ce-news,.vol-newsletter,.news,.gi-signup,.ip-subscribe,.drm-stay-connected) :is(.fields,.ce-fields,.vol-newsletter__fields,.subscribe-fields,.drm-stay-connected-fields) > :last-child{
+  grid-column:1/-1!important;
+}
+body:not(.drm-homepage) section:is(.gi-signup,.ip-subscribe,.drm-stay-connected) :is(.gi-form,.ip-subscribe-form){
+  display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px 12px;
+}
+body:not(.drm-homepage) section:is(.gi-signup,.ip-subscribe,.drm-stay-connected) :is(.gi-form,.ip-subscribe-form) > label:nth-of-type(3){
+  grid-column:1/-1;
+}
+body:not(.drm-homepage) section:is(.gi-signup,.ip-subscribe,.drm-stay-connected) :is(.gi-form,.ip-subscribe-form) > button{
+  justify-self:start;grid-column:1/-1;
+}
+body:not(.drm-homepage) section:is(.subscribe,.subscription-section,.ce-news,.vol-newsletter,.news,.gi-signup,.ip-subscribe,.drm-stay-connected) label{
+  display:block!important;color:#fff!important;font-size:14px!important;font-weight:700!important;
+  line-height:1.5;margin:0!important;min-width:0;
+}
+body:not(.drm-homepage) section:is(.subscribe,.subscription-section,.ce-news,.vol-newsletter,.news,.gi-signup,.ip-subscribe,.drm-stay-connected) label input{
+  display:block!important;box-sizing:border-box!important;width:100%!important;min-width:0!important;
+  min-height:52px!important;background:#fff!important;color:#202945!important;
+  border:1px solid #cbd5e1!important;border-radius:5px!important;padding:14px 16px!important;
+  font:inherit!important;margin:8px 0 0!important;
+}
+body:not(.drm-homepage) section:is(.subscribe,.subscription-section,.ce-news,.vol-newsletter,.news,.gi-signup,.ip-subscribe,.drm-stay-connected) :is(button[type="submit"],button:not([type])){
+  background:#62B1BD!important;border:0!important;border-radius:0!important;color:#fff!important;
+  min-height:50px!important;padding:13px 36px!important;font-size:18px!important;line-height:1.3!important;
+  font-weight:400!important;text-transform:uppercase!important;cursor:pointer!important;margin:0!important;
+}
+body:not(.drm-homepage) section:is(.subscribe,.subscription-section,.ce-news,.vol-newsletter,.news,.gi-signup,.ip-subscribe,.drm-stay-connected) label input:focus-visible{
+  outline:3px solid #62b1bd!important;outline-offset:2px;
+}
+@media(max-width:800px){
+ body:not(.drm-homepage) section:is(.subscribe,.subscription-section,.ce-news,.vol-newsletter,.news,.gi-signup,.ip-subscribe,.drm-stay-connected){
+  padding:42px 0!important;
+ }
+ body:not(.drm-homepage) section:is(.subscribe,.subscription-section,.ce-news,.vol-newsletter,.news,.gi-signup,.ip-subscribe,.drm-stay-connected) > :is(.container,.wrap,.wide,.ce-wide,.vol-wide,.gi-wide,.ip-wrap,.drm-stay-connected-inner){
+  grid-template-columns:1fr!important;gap:25px!important;
+ }
+}
+@media(max-width:460px){
+ body:not(.drm-homepage) section:is(.subscribe,.subscription-section,.ce-news,.vol-newsletter,.news,.gi-signup,.ip-subscribe,.drm-stay-connected) :is(.fields,.ce-fields,.vol-newsletter__fields,.subscribe-fields,.gi-form,.ip-subscribe-form,.drm-stay-connected-fields){
+  grid-template-columns:1fr!important;
+ }
+ body:not(.drm-homepage) section:is(.subscribe,.subscription-section,.ce-news,.vol-newsletter,.news,.gi-signup,.ip-subscribe,.drm-stay-connected) :is(.fields,.ce-fields,.vol-newsletter__fields,.subscribe-fields,.drm-stay-connected-fields) > :last-child{
+  grid-column:auto!important;
+ }
+ body:not(.drm-homepage) section:is(.subscribe,.subscription-section,.ce-news,.vol-newsletter,.news,.gi-signup,.ip-subscribe,.drm-stay-connected) :is(button[type="submit"],button:not([type])){
+  width:100%;
+ }
+}
+
+
+/* Sitewide eyebrow typography — standard hero/section eyebrow labels.
+   Keep color contextual (dark/light backgrounds use their existing palette).
+   Do not apply to chapter numbering, form labels, or compact UI metadata. */
+body :is(
+  .eyebrow,
+  .kicker,
+  .drm-hero-kicker,
+  [class*="-eyebrow"],
+  [class*="__eyebrow"]
+){
+  font-size:16px!important;
+  font-weight:400!important;
+  letter-spacing:.13em!important;
+  line-height:1.4!important;
+  text-transform:uppercase!important;
+}
+
+/* Legacy page markup normalized by navigation.js; the homepage keeps its own layout. */
+body:not(.drm-homepage) section.drm-stay-connected{background:#202945!important;color:#fff!important}
+body.drm-homepage section.drm-stay-connected{background:#862633!important;color:#fff!important}
+body:not(.drm-homepage) section.drm-stay-connected .drm-stay-connected-eyebrow{display:block!important;font-size:clamp(15px,1.25vw,17px)!important;line-height:1.45;color:#b5e3e9!important}
+body:not(.drm-homepage) section.drm-stay-connected :is(label input,.subscribe-field input){box-sizing:border-box;display:block;width:100%!important;min-width:0!important;min-height:52px!important;background:#fff!important;color:#202945!important;border:1px solid #cbd5e1!important;border-radius:5px!important;padding:14px 16px!important;font:inherit!important;margin:8px 0 0!important}
+body:not(.drm-homepage) section.drm-stay-connected form.drm-stay-connected-fields{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:15px 12px!important}
+body:not(.drm-homepage) section.drm-stay-connected form.drm-stay-connected-fields > :nth-child(3){grid-column:1/-1!important}
+body:not(.drm-homepage) section.drm-stay-connected form.drm-stay-connected-fields > button{grid-column:1/-1!important;justify-self:start}
+body:not(.drm-homepage) section.drm-stay-connected .drm-stay-connected-preview-note{display:none!important}
+@media(max-width:460px){body:not(.drm-homepage) section.drm-stay-connected form.drm-stay-connected-fields{grid-template-columns:1fr!important}body:not(.drm-homepage) section.drm-stay-connected form.drm-stay-connected-fields > button{width:100%!important}}
+
+/* Outlined CTA hover/focus standard. Applies only to button variants, not carousel controls or plain links. */
+body :is(a,button,input):is(.btn.outline,.button.outline,.button.secondary,.btn-outline,.gh-button--outline,.wg-button--outline,.vol-button--outline,.ip-button--outline,.drm-support-cta:not(.drm-support-give)):is(:hover,:focus-visible){background:#62b1bd!important;border-color:#62b1bd!important;color:#fff!important}
+body .st-more button:is(:hover,:focus-visible){background:#62b1bd!important;border-color:#62b1bd!important;color:#fff!important}
+
+/* Hero Banana actions: preserve dark labels even where legacy button rules apply white text. */
+body :is(.hero,.ce-hero,.vol-hero,.g-hero,.gh-hero,.wg-hero,.pr-hero,.ca-hero,.poh-hero,.gi-hero) :is(a,button):is(.button.gold,.ce-btn--gold,.vol-button--gold,.ch-btn--gold,.g-btn.g-gold,.wg-button--gold,.pr-btn--gold,.gi-button--yellow,.btn.ca-gold,.btn.poh-gold):not(:hover):not(:focus-visible){color:#202945!important}
+
+/* Mandatory jagged top divider for every newsletter / Stay Connected block.
+   Reuse the shared mountain silhouette; retain the homepage's Burgundy color. */
+body section:is(.subscribe,.subscription-section,.ce-news,.vol-newsletter,.news,.gi-signup,.ip-subscribe,.drm-stay-connected,.wg-subscribe,.ch-subscribe,.ca-subscribe){position:relative;overflow:visible;--drm-subscribe-divider:#202945}
+body.drm-homepage section:is(.subscribe,.subscription-section,.ce-news,.vol-newsletter,.news,.gi-signup,.ip-subscribe,.drm-stay-connected,.wg-subscribe,.ch-subscribe,.ca-subscribe){--drm-subscribe-divider:#862633}
+body section:is(.subscribe,.subscription-section,.ce-news,.vol-newsletter,.news,.gi-signup,.ip-subscribe,.drm-stay-connected,.wg-subscribe,.ch-subscribe,.ca-subscribe)::before{
+ content:""!important;display:block!important;position:absolute!important;left:0;right:0;top:-25px!important;bottom:auto;width:100%;height:26px!important;background:var(--drm-subscribe-divider)!important;border:0!important;border-radius:0!important;transform:none!important;pointer-events:none;z-index:1;
+ clip-path:polygon(0 75%,12% 33%,23% 68%,38% 0,51% 65%,65% 19%,78% 63%,90% 26%,100% 75%,100% 100%,0 100%)!important;
+}
+@media(max-width:700px){body section:is(.subscribe,.subscription-section,.ce-news,.vol-newsletter,.news,.gi-signup,.ip-subscribe,.drm-stay-connected,.wg-subscribe,.ch-subscribe,.ca-subscribe)::before{top:-15px!important;height:16px!important}}
+
+</style><style>body{margin:0;font-family:Arial,Helvetica,sans-serif;color:#202945;background:#F3F1EF;line-height:1.6}header{background:#202945;color:white;padding:32px max(24px,calc((100vw - 1170px)/2))}header a{color:white}main{max-width:1170px;margin:auto;padding:54px 24px 100px}h1{font-size:clamp(38px,4.2vw,64px);line-height:1.13}h2{font-size:clamp(30px,3vw,44px)}p,li{font-size:18px}.eyebrow{font-size:16px;letter-spacing:.11em;font-weight:bold;text-transform:uppercase;color:#535A6D}.card{background:white;padding:28px;margin:28px 0;border-top:5px solid #62B1BD}.specs{width:100%;border-collapse:collapse}.specs th,.specs td{text-align:left;padding:15px;border-bottom:1px solid #D7D2CB;font-size:18px}.specs th{background:#202945;color:white}code,pre{background:#E3DFDA;padding:4px 8px}pre{padding:20px;overflow:auto}footer{background:#202945;color:white;padding:24px;text-align:center}footer a{color:#FFC845}@media(max-width:600px){main{padding:30px 18px 70px}.specs th,.specs td{font-size:15px;padding:10px}}</style></head><body><header><a href="index.html">← Back to Homepage</a></header><main><p class="eyebrow">DRM Rebranding Phase One · v1.1</p><h1>Website Design Standards</h1><p>Working implementation notes for translating our GitHub prototypes into Denver Rescue Mission's WordPress/Kadence website. These are recommendations, not changes to the live WordPress theme.</p><section class="card"><h2>Content widths</h2><table class="specs"><thead><tr><th>Layout</th><th>Recommended maximum</th><th>Use</th></tr></thead><tbody><tr><td>Normal</td><td><strong>1,170px</strong></td><td>Default content sections and common two-column layouts</td></tr><tr><td>Wide</td><td><strong>1,280px</strong></td><td>Cards, strategy layouts and expansive content sections</td></tr><tr><td>Full width</td><td><strong>100%</strong></td><td>Edge-to-edge backgrounds, hero sections and banners</td></tr></tbody></table><p>The prototypes use several nearby container sizes—commonly 1,170px, 1,180px and 1,240px. The recommended normal and wide values simplify those into a consistent WordPress system. A few expansive components, including the story carousel and strategy selector, use a 1,440px inset width in the prototypes. Treat this as a deliberate extra-wide exception to review in Kadence, not a replacement for the 1,280px default wide setting. Full-bleed backgrounds can contain normal, wide or extra-wide content.</p><p>Keep long-form text blocks around <strong>750–850px</strong> maximum for comfortable reading, even when the containing row is wider.</p><pre><code>:root {
   --content-width: 1170px;
   --wide-width: 1280px;
 }</code></pre><p>These are illustrative variables; map the widths into the actual Kadence theme configuration rather than assuming these variable names already exist.</p></section><section class="card"><h2>Typography</h2><p><strong>Shared typography standards — updated December 11, 2026.</strong> Use one editorial hierarchy across redesign pages. Heading elements should follow document structure; apply the appropriate visual treatment through Kadence styles or component classes when the semantics differ.</p><table class="specs"><thead><tr><th>Role</th><th>Desktop maximum</th><th>Guidance</th></tr></thead><tbody><tr><td>H1 / Page hero</td><td><strong>72px</strong></td><td>Primary page title or editorial hero statement.</td></tr><tr><td>H2 / Main section heading</td><td><strong>52px</strong></td><td>Consistent section headings throughout the site, including homepage feature sections.</td></tr><tr><td>H3 / Subsection heading</td><td><strong>30px</strong></td><td>Standard interior heading for content groupings.</td></tr><tr><td>H4 / Detail heading</td><td><strong>24px</strong></td><td>Smaller headings within a subsection.</td></tr><tr><td>Dense card headings</td><td><strong>28px</strong></td><td>Story portrait cards, program cards, Get Involved cards, and compact strategy cards.</td></tr><tr><td>Feature story / strategy heading</td><td><strong>38px</strong></td><td>A larger heading inside a prominently featured card or interactive panel.</td></tr><tr><td>Stay Connected heading</td><td><strong>42px</strong></td><td>Deliberately smaller to preserve balance beside the signup form.</td></tr><tr><td>Body text / Paragraphs</td><td><strong>18px</strong> baseline</td><td>Default reading size across the main website. Dense labels, notes, and utility text may be smaller.</td></tr><tr><td>CTA buttons</td><td><strong>18px</strong></td><td>Use normal font weight (400) for text-bearing buttons and links styled as buttons. Compact menu and icon-only controls may keep their component-specific sizing.</td></tr><tr><td>Eyebrow labels</td><td><strong>16px</strong></td><td>Regular weight, uppercase, .13em tracking for hero and section eyebrows; utility labels are separate.</td></tr></tbody></table><p>Headings retain their own responsive size rules and do <strong>not</strong> all scale proportionally with the 18px body setting. Values expressed in <code>rem</code> follow the root font size, while <code>clamp()</code> and explicit pixel values define independent responsive heading sizes. Keep consistent approximate line height (1.1 for section headings) and slightly tightened letter spacing. The homepage vision statement has its own intentional display treatment and is not part of the H1–H4 scale.</p><p><strong>Prototype source:</strong> <code>assets/site-overrides.css</code> is the shared reference for these values. Translate the hierarchy into WordPress/Kadence global typography settings and reusable blocks rather than copying each page's older embedded heading declarations.</p></section><section class="card"><h2>Color guidance</h2><p>Blueberry <strong>#202945</strong> is the dominant theme. Water <strong>#62B1BD</strong> is a regular button color with white (#FFFFFF) text and Blueberry hover states. Banana <strong>#FFC845</strong> is an accent, paired with Blueberry text. Light Oatmeal <strong>#F3F1EF</strong> softens content backgrounds. DRM Red (Burgundy) <strong>#862633</strong> is used selectively, including navigation dropdowns and selected mission, response and involvement bands. White and light cool-blue backgrounds provide additional contrast between editorial sections. Avoid widespread Pumpkin/orange and Bell Pepper/green usage. Keep all five strategy sections within a Blueberry-based identity.</p></section><section class="card" id="content-architecture"><h2>Content architecture: strategies, programs and help</h2><p><strong>Five core strategies:</strong> Dignity, Readiness, Recovery, Housing, and Prevention. These describe interconnected ways DRM helps people move toward stability, <strong>not five exclusive program categories</strong>. Do not assign every program to one strategy or imply strategies operate in a fixed sequence.</p><table class="specs"><thead><tr><th>Strategy</th><th>Editorial meaning</th></tr></thead><tbody><tr><td>Dignity</td><td>Respect and compassionate treatment throughout every program and service.</td></tr><tr><td>Readiness</td><td>Building practical skills and readiness for employment, relationships, and independent life where appropriate.</td></tr><tr><td>Recovery</td><td>Supporting recovery from addiction and related barriers as relevant to individual participants.</td></tr><tr><td>Housing</td><td>Helping people find and maintain stable housing; do not imply DRM currently owns or operates permanent housing as part of this strategy.</td></tr><tr><td>Prevention</td><td>Helping avert homelessness before it occurs; distinguish the broad strategy from the specific Prevention Program.</td></tr></tbody></table><p><strong>Programs</strong> describe actual services offered. On program pages, explain how multiple relevant strategies work together, without requiring five identical sections on every page. Use approved descriptions, eligibility, and current program names.</p><p><strong>Get Help</strong> is the exception to strategy-led navigation. Organize it by the person's needs, with direct pathways to shelter, meals, family assistance, recovery help, housing support and essentials. Use first-person needs headings before official program names. The current prototype includes eight needs pathways, arrival guidance, a starting point for uncertain visitors and a separate five-strategy explanation. Review program mapping before launch. Confirm eligibility, location, intake steps and contact information against the live source before publishing.</p><p><strong>Legacy model:</strong> Emergency Services, Rehabilitation, Transitional Programs and Community Outreach are the former four strategies. Replace strategy-level references with the new five, but preserve historical quotations and documents accurately. Never simply rename a program based on its former category.</p></section><section class="card" id="reusable-patterns"><h2>Reusable design patterns</h2><p><strong>Established direction — December 10, 2026.</strong> Build these as reusable Kadence rows and components rather than independently styling each page.</p><h3>Photography and heroes</h3><p>Use authentic Mission photography with an edge-to-edge Blueberry-to-photo gradient. The main Who We Are, What We Do and Get Involved pages place copy on the left; Mission &amp; Vision and the History, Leadership, Financial Accountability, Locations and Homelessness in Denver interior pages use the mirrored right-copy treatment. Choose the image crop to keep people visible, and avoid a hard seam between copy and photography. On smaller screens, preserve readable copy and the subject rather than forcing the desktop composition. Hero actions are optional: Get Involved has no hero CTA. Keep hero button text simple without decorative arrows; external-link indicators are a separate utility pattern. Plain white title heroes are appropriate for technical giving pages without suitable photography, including IRA gifts and HCTC.</p><h3>Navigation and section transitions</h3><p>Use a sticky shared header, uppercase top-level navigation and Title Case dropdown labels. Dropdowns use DRM Red (#862633), white text and darker red hover (#6D1E28). In-page anchors must remain visible below the header. Use jagged mountain silhouettes, diagonal transitions and occasional broad downward triangles selectively to connect full-width sections; match the divider to its adjoining section color and avoid gaps or clipped photography. These are reusable options, not mandatory decorations on every row.</p><h3>Stories, pathways and calls to action</h3><p>Reuse the homepage portrait-led stories carousel on relevant landing pages: full-bleed photographic backdrop, readable dark overlays on story portraits, Banana accent labels, keyboard-accessible controls and a More Stories link at the bottom right on desktop. Get Involved now uses six photo-led pathways (Volunteer, Ways to Give, Young Professionals, Corporate Engagement, Church Engagement and Careers), followed by the homepage stories carousel and a white impact section. The separate six-icon navigation and involvement statement were archived for possible reuse, not current requirements. Reuse the shared interior Stay Connected block.</p><p>For paired CTAs, establish a clear filled primary action and an outlined secondary action where useful. All outlined CTA buttons use Water (#62B1BD) background and border with white (#FFFFFF) text on hover and keyboard focus; preserve the default outlined appearance. All Banana Yellow hero buttons must use Blueberry (#202945) text, including lighter yellow hover states; Water remains a regular CTA color. Water buttons use white text by design. This combination does not meet WCAG AA text contrast; flag it for accessibility review before publication. Keep the shared 18px regular-weight CTA typography; older local bold or smaller declarations are not new standards.</p><h3>Core Values illustration</h3><p>Keep Core Values distinct from the five core strategies. The Mission &amp; Vision illustration uses seven transparent WebP layers (sun, mountains and five values: Faith, Transformation, Trust, Dignity and Innovation). Desktop presents the complete static illustration with a readable list; mobile uses a navigable value display with previous/next controls and swipe support. Preserve descriptions as accessible HTML. <strong>Implementation review:</strong> package the layers, scoped styles and lightweight interaction for WordPress; verify touch, keyboard, reduced motion and asset loading before production.</p></section><section class="card" id="editorial-pages"><h2>Editorial page patterns and data</h2><p><strong>Established content direction:</strong> Our Impact is a static FY2026 annual-results page, not a monthly dashboard. The spreadsheet sync and public monthly KPI prototype were removed. Use approved annual report figures, a centered reporting-period note (July 1, 2025–June 30, 2026), appropriate geographic scope and qualifications for outcome rates. Keep the Impact landing page in the shared website design system rather than importing the annual report's decorative treatment wholesale. Program-level statistics must not misrepresent Mission-wide totals.</p><p>Homelessness in Denver explains the issue through a dated local Point-in-Time snapshot, six contributing factors, individual experiences, the Mission's response, real stories and next steps. Explain that the PIT count is a single-night snapshot and may not capture everyone; link the source and distinguish calculated figures from reported counts. Use Denver in public-facing headings while retaining the source organization's official name. Locations separates Denver and Fort Collins facilities, including the Homeless Resolution Center; confirm opening status and intake information before publishing.</p><p><strong>Page-specific experiments / visual review:</strong> the homelessness page uses white portrait-forward statistics with transparent Water-blue numerals, a photographic causes section with translucent cards and Banana headings, a Water eyebrow, a soft Oatmeal-to-photo Human Side section, and a DRM Red response band with shaped transitions. These are editorial treatments to evaluate for legibility, crop, spacing and consistency, not global replacements for standard stat cards. The six-factor grid, photo treatments and section dividers should be reviewed on desktop and mobile before being promoted to reusable blocks.</p></section><section class="card" id="giving-engagement"><h2>Giving and engagement patterns</h2><p><strong>Current direction — December 11, 2026.</strong> The giving subpages share <code>assets/giving-pages.css</code>: normal 1,170px and wide 1,280px rows, Blueberry photo-gradient or plain title heroes, white/Oatmeal editorial sections, Water actions with white text and Banana actions with Blueberry text, selective Burgundy bands and accent-bordered cards. Reuse split image/copy rows, grouped grids, numbered steps for actual processes, expandable FAQs, notice panels, contact portraits and accessible reference tables.</p><h3>Ways to Give and Pathways of Hope</h3><p>The overview leads with financial and monthly giving actions, then an integrated introduction with a title above photo and copy and a compact one-third-width donor trust sidebar. Keep Financial Accountability and Meet Our Development Team links together in the sidebar. Its 16px paragraph is a deliberate compact exception to the 18px body standard; verify the rendered size against global styles. Feature Pathways of Hope, photo-led giving options, additional text links, a legacy giving feature and mail-giving information. Monthly giving explains ongoing impact through all five connected strategies with links to their pages, a join action and an existing-member route. Avoid duplicate membership CTAs or implying gifts are restricted to a single strategy.</p><p>Giving detail pages prioritize current instructions, eligibility, forms and contact routes. For time-limited tax-credit availability, retain explanatory content and prominent notices while hiding unavailable donation CTAs, including from keyboard access. Confirm dates, eligibility, allocation status and links before launch. Both FAQ navigation routes should lead to the same FAQ destination.</p><h3>Engagement and recognition</h3><p>Volunteer, Young Professionals and Church Engagement use left-copy/right-photo heroes; Corporate Engagement uses the mirrored treatment. Church Engagement has no hero CTA. Volunteer emphasizes current opportunities, a wide text/photo Change Makers feature and employer benefits. Young Professionals uses service, learning and connection pillars, a centered video frame (960px prototype maximum), membership choices and leadership portraits. Corporate Engagement combines sponsor benefits, a photo row and testimonial carousel, grouped partnership opportunities, a contact band and tiered sponsor recognition. Favor an open editorial logo wall with distinct premier recognition, bordered galleries and generous spacing; middle tiers may sit side by side. Church Engagement combines introduction and prayer signup in a white two-column row, uses the corporate testimonial pattern and reuses the Core Values interaction. Careers uses a text-only testimonial carousel, benefits, locations, hiring links and a readable subordinate policy (16px prototype treatment).</p><p><strong>Review before reuse:</strong> verify testimonial permissions, sponsor rosters, portraits, video availability, signup destinations and carousel accessibility. Exact logo gallery arrangements, trust sidebar and photo crops remain page-specific treatments to validate rather than mandatory sitewide patterns.</p></section><section class="card" id="shared-newsletter"><h2>Shared links and Stay Connected</h2><p><strong>Established direction:</strong> use surface-aware inline links: Burgundy on white or light blue, Banana on Blueberry, and white on Water in the prototype. Preserve visible link affordances and verify contrast, especially white on Water; these rules are separate from filled CTA colors.</p><p>Use the What We Do newsletter as the interior reference: full-width Blueberry, light Water-tinted eyebrow, white copy and a 42px heading, with a two-column copy/form layout in a roughly 1,200px inset row. First and last name share a row, email spans the form width, and the Water Subscribe button sits below. Use visible labels, white inputs and a stacked mobile layout. The homepage retains its distinct Burgundy treatment and layout. Every Subscribe / Stay Connected section must have the shared jagged mountain top divider, using the same color as the section (Burgundy on the homepage, Blueberry on interior pages). Shared CSS and navigation normalization align legacy markup; WordPress should use a reusable block rather than JavaScript markup rewriting.</p><p><strong>Implementation review:</strong> removing prototype messages does not make signup functional. Connect the approved email platform and verify consent, submission, validation, confirmation, error handling and consistent interior placement.</p></section><section class="card"><h2>Migration notes</h2><p>Update WordPress container settings and reusable Kadence row layouts first, then apply typography and colors, and finally review pages on mobile and desktop. Confirm final photo selections and usage permissions, real donation and help destinations, and shared navigation behavior. Gray (#666666) image placeholders and temporary reused hero photography are not final content. The prototype newsletter bar is visual only; the production version needs a connected subscription form. The screenshot footer is a visual reference and should be replaced with accessible, functional WordPress footer elements for production.</p></section></main><footer><a href="index.html">Homepage</a> · <a href="website-design-standards.html" aria-current="page">Website Design Standards</a></footer><script src="assets/navigation.js" defer></script></body></html>
