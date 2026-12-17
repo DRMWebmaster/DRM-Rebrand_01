@@ -46,7 +46,7 @@ function apply(){
     const brightness=(rgb[0]*299+rgb[1]*587+rgb[2]*114)/1000;
     const style=beforeSubscribe.has(section)?"slant":brightness<145?"mountain":i%3===0?"slant":i%3===1?"curve":"mountain";
     section.classList.add("drm-shaped-section","drm-shape-"+style);
-    section.style.setProperty("--drm-shape-color","rgb("+rgb.join(",")+")");
+    /* Inherit the current section color so palette changes update dividers live. */
   });
 }
 const css=`
@@ -54,7 +54,7 @@ const css=`
 .drm-shaped-section{position:relative}
 .drm-shaped-section::before{
   content:"";position:absolute;left:0;right:0;top:-25px;height:26px;
-  background:var(--drm-shape-color);pointer-events:none;z-index:1;
+  background-color:inherit;pointer-events:none;z-index:1;
 }
 .drm-shape-slant::before{clip-path:polygon(0 94%,100% 0,100% 100%,0 100%)}
 .drm-shape-mountain::before{clip-path:polygon(0 75%,12% 33%,23% 68%,38% 0,51% 65%,65% 19%,78% 63%,90% 26%,100% 75%,100% 100%,0 100%)}
