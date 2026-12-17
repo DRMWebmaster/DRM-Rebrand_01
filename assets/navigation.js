@@ -157,4 +157,6 @@ function styleStayConnectedSections(){
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",styleStayConnectedSections,{once:true});
 else styleStayConnectedSections();
 const dividerScript=document.createElement("script");dividerScript.src=local("assets/section-dividers.js");dividerScript.defer=true;document.head.appendChild(dividerScript);
+/* Load the demo-only color customizer from the shared navigation entry point. */
+const colorLabScript=document.createElement("script");colorLabScript.src=local("assets/color-customizer.js");colorLabScript.async=false;document.head.appendChild(colorLabScript);
 })();
