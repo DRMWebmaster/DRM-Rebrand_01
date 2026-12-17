@@ -1,0 +1,10 @@
+/* Central DRM design palette. All other CSS references these tokens. */
+:root{
+  --drm-palette-blueberry:#202945;
+  --drm-palette-red:#862633;
+  --drm-palette-water:#62b1bd;
+  --drm-palette-banana:#ffc845;
+  --drm-palette-white:#ffffff;
+  --drm-palette-black:#000000;
+  --drm-palette-oatmeal-light:#f3f1ef;
+}
