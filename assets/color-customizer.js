@@ -12,9 +12,14 @@ const colors=[
 ];
 const hero='main section[class*="hero"],main [class*="hero"]:is(section,header),main > .hero,section.drm-home-new-hero';
 const subscribe='.subscription-section,.subscribe,.ce-news,.vol-newsletter,.news,.gi-signup,.ip-subscribe,.drm-stay-connected,.wg-subscribe,.ch-subscribe,.ca-subscribe';
+function splitSelectors(value){
+ const parts=[];let depth=0,start=0;
+ for(let i=0;i<value.length;i++){const c=value[i];if(c==="("||c==="[")depth++;else if(c===")"||c==="]")depth--;else if(c===","&&depth===0){parts.push(value.slice(start,i).trim());start=i+1}}
+ parts.push(value.slice(start).trim());return parts;
+}
 const roles={
  "hero":["Hero background",hero,"background-color"],
- "hero-text":["Hero text",hero.split(",").map(s=>s+" :is(h1,h2,h3,p,.eyebrow,.kicker)").join(","),"color"],
+ "hero-text":["Hero text",splitSelectors(hero).map(s=>s+" :is(h1,h2,h3,p,.eyebrow,.kicker)").join(","),"color"],
  "heading":["Content headings",'main :is(h1,h2,h3,h4):not([data-drm-lab-special])',"color"],
  "body":["Body text",'main :is(p,li):not([data-drm-lab-special])',"color"],
  "nav":["Navigation background",".drm-site-header,.drm-nav-shell,.drm-dropdown","background-color"],
@@ -28,7 +33,7 @@ const roles={
  "section":["Light section backgrounds",'[data-drm-lab-section="light"]',"background-color"],
  "card":["Solid content card backgrounds",'[data-drm-lab-card]',"background-color"],
  "subscribe":["Stay Connected background",subscribe,"background-color"],
- "subscribe-text":["Stay Connected text",subscribe.split(",").map(s=>s+" :is(h1,h2,h3,h4,p,label,.eyebrow,.kicker)").join(","),"color"]
+ "subscribe-text":["Stay Connected text",splitSelectors(subscribe).map(s=>s+" :is(h1,h2,h3,h4,p,label,.eyebrow,.kicker)").join(","),"color"]
 };
 const valid=v=>typeof v==="string"&&/^#[0-9a-f]{6}$/i.test(v);
 const normalize=v=>v.toUpperCase();
@@ -140,8 +145,8 @@ function roleCSS(){
  let out=[];
  for(const [k,value] of Object.entries(state.roles)){
   const [,selector,prop]=roles[k];
-  out.push(selector.split(",").map(s=>"html body "+s).join(",\n")+" { "+prop+": "+value+" !important; }");
-  if(k==="subscribe")out.push(subscribe.split(",").map(s=>"html body "+s+"::before").join(",\n")+" { background-color: "+value+" !important; }");
+  out.push(splitSelectors(selector).map(s=>"html body "+s).join(",\n")+" { "+prop+": "+value+" !important; }");
+  if(k==="subscribe")out.push(splitSelectors(subscribe).map(s=>"html body "+s+"::before").join(",\n")+" { background-color: "+value+" !important; }");
   if(k==="section")out.push('html body [data-drm-lab-section="light"] { --drm-shape-color: '+value+' !important; }');
  }
  return out.join("\n");
@@ -151,7 +156,7 @@ function apply(){
  roleSheet.textContent=roleCSS();
 }
 function defaultsForRole(k){
- const [,selector,prop]=roles[k],el=document.querySelector(selector);
+ const [,selector,prop]=roles[k],el=Array.from(document.querySelectorAll(selector)).find(e=>e.getClientRects().length>0);
  if(!el)return "";
  const parsed=parseColor(getComputedStyle(el).getPropertyValue(prop));return parsed&&parsed[2]!=="0"?parsed[0]:"";
 }
