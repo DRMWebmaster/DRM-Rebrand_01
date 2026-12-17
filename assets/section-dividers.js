@@ -7,7 +7,16 @@ function apply(){
   if(!main)return;
   const sections=[...main.children].filter(el=>el.tagName==="SECTION");
   if(sections.length<2)return;
-  const ignore=el=>el.matches(".hero,.hero-screenshot,.subscription-section,.subscribe,.ce-news,.vol-newsletter,.news,.gi-signup,.ip-subscribe,.drm-stay-connected,.wg-subscribe,.ch-subscribe,.ca-subscribe,.prototype-directory,[id^='drm-migration-links']");
+  const newsletter=".subscription-section,.subscribe,.ce-news,.vol-newsletter,.news,.gi-signup,.ip-subscribe,.drm-stay-connected,.wg-subscribe,.ch-subscribe,.ca-subscribe";
+  const ignore=el=>el.matches(".hero,.hero-screenshot,.prototype-directory,[id^='drm-migration-links']")||el.matches(newsletter);
+  /* Only Stay Connected receives a jagged edge in the closing pair.
+     Find visible, outer sections in document order, including newsletters outside main. */
+  const ordered=[...document.querySelectorAll("section")].filter(el=>
+    !el.parentElement.closest("section") &&
+    !el.closest('[hidden],[aria-hidden="true"],[role="dialog"]') &&
+    el.getClientRects().length>0
+  );
+  const beforeSubscribe=new Set(ordered.filter((el,i)=>ordered[i+1]?.matches(newsletter)));
   const color=el=>{
     const c=getComputedStyle(el).backgroundColor;
     const m=c.match(/^rgba?\(([^)]+)\)$/);
@@ -35,7 +44,7 @@ function apply(){
   const unique=[...new Set(chosen)];
   unique.forEach(({section,rgb},i)=>{
     const brightness=(rgb[0]*299+rgb[1]*587+rgb[2]*114)/1000;
-    const style=brightness<145?"mountain":i%3===0?"slant":i%3===1?"curve":"mountain";
+    const style=beforeSubscribe.has(section)?"slant":brightness<145?"mountain":i%3===0?"slant":i%3===1?"curve":"mountain";
     section.classList.add("drm-shaped-section","drm-shape-"+style);
     section.style.setProperty("--drm-shape-color","rgb("+rgb.join(",")+")");
   });
