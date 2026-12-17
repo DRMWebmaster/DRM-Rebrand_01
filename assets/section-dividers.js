@@ -20,7 +20,7 @@ function apply(){
   const candidates=[];
   for(let i=1;i<sections.length;i++){
     const section=sections[i],previous=sections[i-1];
-    if(ignore(section)||ignore(previous))continue;
+    if(section.hasAttribute('data-drm-divider')||ignore(section)||ignore(previous))continue;
     const a=color(previous),b=color(section);
     if(!a||!b||difference(a,b)<55)continue;
     /* Decorative overlap is placed only at the beginning of a roomy section. */
