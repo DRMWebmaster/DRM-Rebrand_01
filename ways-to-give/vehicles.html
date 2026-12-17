@@ -1,32 +1,34 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Give a Vehicle | Denver Rescue Mission</title><style data-merged-from="assets/site-overrides.css">
-:root{--drm-navy:#202945;--drm-water:#62b1bd;--drm-burgundy:#862633;--drm-placeholder:#666666;--drm-white:#ffffff}
+<html lang="en"><head>
+<link rel="stylesheet" href="../assets/palette.css">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Give a Vehicle | Denver Rescue Mission</title><style data-merged-from="assets/site-overrides.css">
+:root{--drm-navy:var(--drm-palette-blueberry);--drm-water:var(--drm-palette-water);--drm-burgundy:var(--drm-palette-red);--drm-placeholder:var(--drm-palette-placeholder);--drm-white:var(--drm-palette-white)}
 /* Shared prototype refinements. Link from HTML after any page-specific styles. */
 a.btn[href],button.btn,.button-primary{transition:background-color .2s ease,color .2s ease}
-button[style*="#62b1bd"],a[style*="#62b1bd"]{color:#fff}
-img[src*="placehold.co"]{background:#666666;object-fit:cover}
+button[style*="var(--drm-palette-water)"],a[style*="var(--drm-palette-water)"]{color:var(--drm-palette-white)}
+img[src*="placehold.co"]{background:var(--drm-palette-placeholder);object-fit:cover}
 
 /* DRM Rebrand 1.1 — brand color foundation (applies where linked after page styles) */
 :root{
- --drm-red:#862633;
- --drm-blueberry:#202945;--drm-blueberry-medium:#535A6D;--drm-blueberry-light:#A5A5B1;
- --drm-water:#62B1BD;--drm-water-medium:#94C5CC;--drm-water-light:#CCE1E4;
- --drm-banana:#FFC845;--drm-banana-medium:#F8D378;--drm-banana-light:#FCE9C1;
- --drm-oatmeal:#D7D2CB;--drm-oatmeal-medium:#E3DFDA;--drm-oatmeal-light:#F3F1EF;
- --drm-pumpkin:#F68A32;--drm-pumpkin-medium:#FEAF6C;--drm-pumpkin-light:#FFDCBE;
- --drm-bell-pepper:#648C1C;--drm-bell-pepper-medium:#92AC63;--drm-bell-pepper-light:#CFDAB8;
- --drm-apple:#D8292F;--drm-apple-medium:#ED7567;--drm-apple-light:#FDC4BB;
- --drm-navy:var(--drm-blueberry);--drm-water-blue:var(--drm-water);--drm-white:#fff;
+ --drm-red:var(--drm-palette-red);
+ --drm-blueberry:var(--drm-palette-blueberry);--drm-blueberry-medium:var(--drm-palette-blueberry-medium);--drm-blueberry-light:var(--drm-palette-blueberry-light);
+ --drm-water:var(--drm-palette-water);--drm-water-medium:var(--drm-palette-water-medium);--drm-water-light:var(--drm-palette-water-light);
+ --drm-banana:var(--drm-palette-banana);--drm-banana-medium:var(--drm-palette-banana-medium);--drm-banana-light:var(--drm-palette-banana-light);
+ --drm-oatmeal:var(--drm-palette-oatmeal);--drm-oatmeal-medium:var(--drm-palette-oatmeal-medium);--drm-oatmeal-light:var(--drm-palette-oatmeal-light);
+ --drm-pumpkin:var(--drm-palette-pumpkin);--drm-pumpkin-medium:var(--drm-palette-pumpkin-medium);--drm-pumpkin-light:var(--drm-palette-pumpkin-light);
+ --drm-bell-pepper:var(--drm-palette-bell-pepper);--drm-bell-pepper-medium:var(--drm-palette-bell-pepper-medium);--drm-bell-pepper-light:var(--drm-palette-bell-pepper-light);
+ --drm-apple:var(--drm-palette-apple);--drm-apple-medium:var(--drm-palette-apple-medium);--drm-apple-light:var(--drm-palette-apple-light);
+ --drm-navy:var(--drm-blueberry);--drm-water-blue:var(--drm-water);--drm-white:var(--drm-palette-white);
 }
 /* Blueberry-led strategy cards; no multicolored category coding. */
 .strategy-tab,.strategy-card,.strategy-tile{--strategy-color:var(--drm-blueberry)}
-.strategy-tab:hover,.strategy-tab[aria-selected="true"]{background:var(--drm-blueberry-medium);color:white}
+.strategy-tab:hover,.strategy-tab[aria-selected="true"]{background:var(--drm-blueberry-medium);color:var(--drm-palette-white)}
 /* Consistent high-contrast CTA behavior, respecting existing visual variants. */
 a.btn:not(.outline):not(.light):not(.white),button.btn:not(.outline):not(.light):not(.white){
- background:var(--drm-water);border-color:var(--drm-water);color:white;
+ background:var(--drm-water);border-color:var(--drm-water);color:var(--drm-palette-white);
 }
 a.btn:not(.outline):not(.light):not(.white):hover,button.btn:not(.outline):not(.light):not(.white):hover{
- background:var(--drm-blueberry);border-color:var(--drm-blueberry);color:white;
+ background:var(--drm-blueberry);border-color:var(--drm-blueberry);color:var(--drm-palette-white);
 }
 a.btn:focus-visible,button.btn:focus-visible{outline:3px solid var(--drm-banana);outline-offset:3px}
 
@@ -38,10 +40,10 @@ a.btn:focus-visible,button.btn:focus-visible{outline:3px solid var(--drm-banana)
 /* Give the homepage a softer, warmer rhythm without replacing the hero. */
 .section.fog,.intro,.chapter.tinted,.faq,.programs:not(.story){background-color:var(--drm-oatmeal-light)}
 /* Unify core strategies in Blueberry, including selected cards. */
-.continuum .tile,.continuum .tile.active{background:var(--drm-blueberry);color:white}
-.continuum .tile:hover,.continuum .tile:focus-visible{background:var(--drm-blueberry-medium);color:white}
-.strategy-tab,.strategy-tab[aria-selected="true"]{background:var(--drm-blueberry);color:white}
-.strategy-tab:hover{background:var(--drm-blueberry-medium);color:white}
+.continuum .tile,.continuum .tile.active{background:var(--drm-blueberry);color:var(--drm-palette-white)}
+.continuum .tile:hover,.continuum .tile:focus-visible{background:var(--drm-blueberry-medium);color:var(--drm-palette-white)}
+.strategy-tab,.strategy-tab[aria-selected="true"]{background:var(--drm-blueberry);color:var(--drm-palette-white)}
+.strategy-tab:hover{background:var(--drm-blueberry-medium);color:var(--drm-palette-white)}
 /* White text on dark feature blocks, Blueberry text on yellow. */
 .band[style*="background"] .eyebrow{color:inherit}
 .drm-banana-highlight{background:var(--drm-banana);color:var(--drm-blueberry)}
@@ -143,8 +145,8 @@ button[type="submit"],input[type="submit"],input[type="button"]{font-weight:400!
 body :is(.eyebrow,.kicker,.chapter-number,.section-label){font-weight:400!important;}
 
 /* Subscribe footer colors: Burgundy on homepage; Blueberry on interior pages. */
-body:not(.drm-homepage) section:is(.subscribe,.subscription-section){background-color:#202945!important;}
-body.drm-homepage section:is(.subscribe,.subscription-section){background-color:#862633!important;}
+body:not(.drm-homepage) section:is(.subscribe,.subscription-section){background-color:var(--drm-palette-blueberry)!important;}
+body.drm-homepage section:is(.subscribe,.subscription-section){background-color:var(--drm-palette-red)!important;}
 
 /* Button-like actions beyond the shared .btn classes. */
 body :is(a,button,input)[class*="button"],
@@ -191,15 +193,15 @@ body input[type="button"]{font-size:18px!important;line-height:1.3}
   a:not([class*="btn"]):not([class*="button"]):not([class*="cta"]):not([class*="nav"]):not([class*="logo"]):not([class*="tile"]):not([class*="card"]) {
   color:var(--drm-surface-link-color)!important;
 }
-.drm-links-on-water{--drm-surface-link-color:#FFFFFF}
-.drm-links-on-white,.drm-links-on-light-blue{--drm-surface-link-color:#862633}
-.drm-links-on-blueberry{--drm-surface-link-color:#FFC845}
+.drm-links-on-water{--drm-surface-link-color:var(--drm-palette-white)}
+.drm-links-on-white,.drm-links-on-light-blue{--drm-surface-link-color:var(--drm-palette-red)}
+.drm-links-on-blueberry{--drm-surface-link-color:var(--drm-palette-banana)}
 
 /* Unified interior newsletter signup — What We Do reference.
    Home page intentionally excluded. Works with legacy and current section names.
    This is presentation only; it does not imply a connected subscription service. */
 body:not(.drm-homepage) section:is(.subscribe,.subscription-section,.ce-news,.vol-newsletter,.news,.gi-signup,.ip-subscribe,.drm-stay-connected){
-  background:#202945!important;color:#fff!important;padding:58px 0 62px!important;
+  background:var(--drm-palette-blueberry)!important;color:var(--drm-palette-white)!important;padding:58px 0 62px!important;
 }
 body:not(.drm-homepage) section:is(.subscribe,.subscription-section,.ce-news,.vol-newsletter,.news,.gi-signup,.ip-subscribe,.drm-stay-connected) > :is(.container,.wrap,.wide,.ce-wide,.vol-wide,.gi-wide,.ip-wrap,.drm-stay-connected-inner){
   display:grid!important;grid-template-columns:minmax(0,1.2fr) minmax(300px,.8fr)!important;
@@ -207,15 +209,15 @@ body:not(.drm-homepage) section:is(.subscribe,.subscription-section,.ce-news,.vo
   width:min(1200px,calc(100% - 48px))!important;max-width:1200px!important;margin-inline:auto!important;
 }
 body:not(.drm-homepage) section:is(.subscribe,.subscription-section,.ce-news,.vol-newsletter,.news,.gi-signup,.ip-subscribe,.drm-stay-connected) :is(.eyebrow,.kicker,.gi-eyebrow,.ce-eyebrow,.vol-eyebrow,.ip-eyebrow,.drm-stay-connected-eyebrow){
-  color:#b5e3e9!important;letter-spacing:.13em!important;font-weight:400!important;text-transform:uppercase;
+  color:var(--drm-palette-c-b5e3e9)!important;letter-spacing:.13em!important;font-weight:400!important;text-transform:uppercase;
   margin-bottom:10px!important;
 }
 body:not(.drm-homepage) section:is(.subscribe,.subscription-section,.ce-news,.vol-newsletter,.news,.gi-signup,.ip-subscribe,.drm-stay-connected) h2{
-  color:#fff!important;font-size:clamp(29px,3.2vw,42px)!important;
+  color:var(--drm-palette-white)!important;font-size:clamp(29px,3.2vw,42px)!important;
   line-height:1.14!important;max-width:580px;margin:0 0 14px!important;
 }
 body:not(.drm-homepage) section:is(.subscribe,.subscription-section,.ce-news,.vol-newsletter,.news,.gi-signup,.ip-subscribe,.drm-stay-connected) p{
-  color:#fff!important;font-size:18px!important;line-height:1.7!important;opacity:.92;max-width:590px;margin:0!important;
+  color:var(--drm-palette-white)!important;font-size:18px!important;line-height:1.7!important;opacity:.92;max-width:590px;margin:0!important;
 }
 body:not(.drm-homepage) section:is(.subscribe,.subscription-section,.ce-news,.vol-newsletter,.news,.gi-signup,.ip-subscribe,.drm-stay-connected) form{
   display:block!important;min-width:0;
@@ -237,22 +239,22 @@ body:not(.drm-homepage) section:is(.gi-signup,.ip-subscribe,.drm-stay-connected)
   justify-self:start;grid-column:1/-1;
 }
 body:not(.drm-homepage) section:is(.subscribe,.subscription-section,.ce-news,.vol-newsletter,.news,.gi-signup,.ip-subscribe,.drm-stay-connected) label{
-  display:block!important;color:#fff!important;font-size:14px!important;font-weight:700!important;
+  display:block!important;color:var(--drm-palette-white)!important;font-size:14px!important;font-weight:700!important;
   line-height:1.5;margin:0!important;min-width:0;
 }
 body:not(.drm-homepage) section:is(.subscribe,.subscription-section,.ce-news,.vol-newsletter,.news,.gi-signup,.ip-subscribe,.drm-stay-connected) label input{
   display:block!important;box-sizing:border-box!important;width:100%!important;min-width:0!important;
-  min-height:52px!important;background:#fff!important;color:#202945!important;
-  border:1px solid #cbd5e1!important;border-radius:5px!important;padding:14px 16px!important;
+  min-height:52px!important;background:var(--drm-palette-white)!important;color:var(--drm-palette-blueberry)!important;
+  border:1px solid var(--drm-palette-c-cbd5e1)!important;border-radius:5px!important;padding:14px 16px!important;
   font:inherit!important;margin:8px 0 0!important;
 }
 body:not(.drm-homepage) section:is(.subscribe,.subscription-section,.ce-news,.vol-newsletter,.news,.gi-signup,.ip-subscribe,.drm-stay-connected) :is(button[type="submit"],button:not([type])){
-  background:#62B1BD!important;border:0!important;border-radius:0!important;color:#fff!important;
+  background:var(--drm-palette-water)!important;border:0!important;border-radius:0!important;color:var(--drm-palette-white)!important;
   min-height:50px!important;padding:13px 36px!important;font-size:18px!important;line-height:1.3!important;
   font-weight:400!important;text-transform:uppercase!important;cursor:pointer!important;margin:0!important;
 }
 body:not(.drm-homepage) section:is(.subscribe,.subscription-section,.ce-news,.vol-newsletter,.news,.gi-signup,.ip-subscribe,.drm-stay-connected) label input:focus-visible{
-  outline:3px solid #62b1bd!important;outline-offset:2px;
+  outline:3px solid var(--drm-palette-water)!important;outline-offset:2px;
 }
 @media(max-width:800px){
  body:not(.drm-homepage) section:is(.subscribe,.subscription-section,.ce-news,.vol-newsletter,.news,.gi-signup,.ip-subscribe,.drm-stay-connected){
@@ -293,10 +295,10 @@ body :is(
 }
 
 /* Legacy page markup normalized by navigation.js; the homepage keeps its own layout. */
-body:not(.drm-homepage) section.drm-stay-connected{background:#202945!important;color:#fff!important}
-body.drm-homepage section.drm-stay-connected{background:#862633!important;color:#fff!important}
-body:not(.drm-homepage) section.drm-stay-connected .drm-stay-connected-eyebrow{display:block!important;font-size:clamp(15px,1.25vw,17px)!important;line-height:1.45;color:#b5e3e9!important}
-body:not(.drm-homepage) section.drm-stay-connected :is(label input,.subscribe-field input){box-sizing:border-box;display:block;width:100%!important;min-width:0!important;min-height:52px!important;background:#fff!important;color:#202945!important;border:1px solid #cbd5e1!important;border-radius:5px!important;padding:14px 16px!important;font:inherit!important;margin:8px 0 0!important}
+body:not(.drm-homepage) section.drm-stay-connected{background:var(--drm-palette-blueberry)!important;color:var(--drm-palette-white)!important}
+body.drm-homepage section.drm-stay-connected{background:var(--drm-palette-red)!important;color:var(--drm-palette-white)!important}
+body:not(.drm-homepage) section.drm-stay-connected .drm-stay-connected-eyebrow{display:block!important;font-size:clamp(15px,1.25vw,17px)!important;line-height:1.45;color:var(--drm-palette-c-b5e3e9)!important}
+body:not(.drm-homepage) section.drm-stay-connected :is(label input,.subscribe-field input){box-sizing:border-box;display:block;width:100%!important;min-width:0!important;min-height:52px!important;background:var(--drm-palette-white)!important;color:var(--drm-palette-blueberry)!important;border:1px solid var(--drm-palette-c-cbd5e1)!important;border-radius:5px!important;padding:14px 16px!important;font:inherit!important;margin:8px 0 0!important}
 body:not(.drm-homepage) section.drm-stay-connected form.drm-stay-connected-fields{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:15px 12px!important}
 body:not(.drm-homepage) section.drm-stay-connected form.drm-stay-connected-fields > :nth-child(3){grid-column:1/-1!important}
 body:not(.drm-homepage) section.drm-stay-connected form.drm-stay-connected-fields > button{grid-column:1/-1!important;justify-self:start}
@@ -304,16 +306,16 @@ body:not(.drm-homepage) section.drm-stay-connected .drm-stay-connected-preview-n
 @media(max-width:460px){body:not(.drm-homepage) section.drm-stay-connected form.drm-stay-connected-fields{grid-template-columns:1fr!important}body:not(.drm-homepage) section.drm-stay-connected form.drm-stay-connected-fields > button{width:100%!important}}
 
 /* Outlined CTA hover/focus standard. Applies only to button variants, not carousel controls or plain links. */
-body :is(a,button,input):is(.btn.outline,.button.outline,.button.secondary,.btn-outline,.gh-button--outline,.wg-button--outline,.vol-button--outline,.ip-button--outline,.drm-support-cta:not(.drm-support-give)):is(:hover,:focus-visible){background:#62b1bd!important;border-color:#62b1bd!important;color:#fff!important}
-body .st-more button:is(:hover,:focus-visible){background:#62b1bd!important;border-color:#62b1bd!important;color:#fff!important}
+body :is(a,button,input):is(.btn.outline,.button.outline,.button.secondary,.btn-outline,.gh-button--outline,.wg-button--outline,.vol-button--outline,.ip-button--outline,.drm-support-cta:not(.drm-support-give)):is(:hover,:focus-visible){background:var(--drm-palette-water)!important;border-color:var(--drm-palette-water)!important;color:var(--drm-palette-white)!important}
+body .st-more button:is(:hover,:focus-visible){background:var(--drm-palette-water)!important;border-color:var(--drm-palette-water)!important;color:var(--drm-palette-white)!important}
 
 /* Hero Banana actions: preserve dark labels even where legacy button rules apply white text. */
-body :is(.hero,.ce-hero,.vol-hero,.g-hero,.gh-hero,.wg-hero,.pr-hero,.ca-hero,.poh-hero,.gi-hero) :is(a,button):is(.button.gold,.ce-btn--gold,.vol-button--gold,.ch-btn--gold,.g-btn.g-gold,.wg-button--gold,.pr-btn--gold,.gi-button--yellow,.btn.ca-gold,.btn.poh-gold):not(:hover):not(:focus-visible){color:#202945!important}
+body :is(.hero,.ce-hero,.vol-hero,.g-hero,.gh-hero,.wg-hero,.pr-hero,.ca-hero,.poh-hero,.gi-hero) :is(a,button):is(.button.gold,.ce-btn--gold,.vol-button--gold,.ch-btn--gold,.g-btn.g-gold,.wg-button--gold,.pr-btn--gold,.gi-button--yellow,.btn.ca-gold,.btn.poh-gold):not(:hover):not(:focus-visible){color:var(--drm-palette-blueberry)!important}
 
 /* Mandatory jagged top divider for every newsletter / Stay Connected block.
    Reuse the shared mountain silhouette; retain the homepage's Burgundy color. */
-body section:is(.subscribe,.subscription-section,.ce-news,.vol-newsletter,.news,.gi-signup,.ip-subscribe,.drm-stay-connected,.wg-subscribe,.ch-subscribe,.ca-subscribe){position:relative;overflow:visible;--drm-subscribe-divider:#202945}
-body.drm-homepage section:is(.subscribe,.subscription-section,.ce-news,.vol-newsletter,.news,.gi-signup,.ip-subscribe,.drm-stay-connected,.wg-subscribe,.ch-subscribe,.ca-subscribe){--drm-subscribe-divider:#862633}
+body section:is(.subscribe,.subscription-section,.ce-news,.vol-newsletter,.news,.gi-signup,.ip-subscribe,.drm-stay-connected,.wg-subscribe,.ch-subscribe,.ca-subscribe){position:relative;overflow:visible;--drm-subscribe-divider:var(--drm-palette-blueberry)}
+body.drm-homepage section:is(.subscribe,.subscription-section,.ce-news,.vol-newsletter,.news,.gi-signup,.ip-subscribe,.drm-stay-connected,.wg-subscribe,.ch-subscribe,.ca-subscribe){--drm-subscribe-divider:var(--drm-palette-red)}
 body section:is(.subscribe,.subscription-section,.ce-news,.vol-newsletter,.news,.gi-signup,.ip-subscribe,.drm-stay-connected,.wg-subscribe,.ch-subscribe,.ca-subscribe)::before{
  content:""!important;display:block!important;position:absolute!important;left:0;right:0;top:-25px!important;bottom:auto;width:100%;height:26px!important;background:var(--drm-subscribe-divider)!important;border:0!important;border-radius:0!important;transform:none!important;pointer-events:none;z-index:1;
  clip-path:polygon(0 75%,12% 33%,23% 68%,38% 0,51% 65%,65% 19%,78% 63%,90% 26%,100% 75%,100% 100%,0 100%)!important;
@@ -332,19 +334,19 @@ body section:is(.subscribe,.subscription-section,.ce-news,.vol-newsletter,.news,
 .g .vehicle-quote-slide cite{display:block;margin-top:26px;font-size:16px;color:var(--g-red);font-style:normal;font-weight:700}
 .vehicle-quote-controls{display:flex;align-items:center;justify-content:center;gap:24px;margin-top:24px}
 .vehicle-quote-controls[hidden]{display:none}
-.vehicle-quote-arrow{width:46px;height:46px;border:1px solid #aeb4c1;border-radius:50%;background:transparent;color:var(--g-navy);font-size:23px;cursor:pointer}
-.vehicle-quote-arrow:hover,.vehicle-quote-arrow:focus-visible{background:var(--g-navy);color:#fff;border-color:var(--g-navy)}
+.vehicle-quote-arrow{width:46px;height:46px;border:1px solid var(--drm-palette-c-aeb4c1);border-radius:50%;background:transparent;color:var(--g-navy);font-size:23px;cursor:pointer}
+.vehicle-quote-arrow:hover,.vehicle-quote-arrow:focus-visible{background:var(--g-navy);color:var(--drm-palette-white);border-color:var(--g-navy)}
 .vehicle-quote-dots{display:flex;gap:11px;align-items:center}
-.vehicle-quote-dots button{width:12px;height:12px;padding:0;border:0;border-radius:50%;background:#b6bec9;cursor:pointer}
+.vehicle-quote-dots button{width:12px;height:12px;padding:0;border:0;border-radius:50%;background:var(--drm-palette-c-b6bec9);cursor:pointer}
 .vehicle-quote-dots button[aria-current="true"]{background:var(--g-red)}
 @media(max-width:700px){.vehicle-quote-track{min-height:360px}.g .vehicle-quote-slide blockquote{padding:15px 0;font-size:19px}.vehicle-quote-controls{gap:19px}}
 
-.g .vehicle-video{width:100%;aspect-ratio:16/9;background:#202945}
+.g .vehicle-video{width:100%;aspect-ratio:16/9;background:var(--drm-palette-blueberry)}
 .g .vehicle-video iframe{display:block;width:100%;height:100%;border:0}
 .g .vehicle-eligibility{position:relative}
 .g .vehicle-eligibility::before{content:"";position:absolute;top:-35px;left:0;width:100%;height:36px;background:var(--g-oat);border-radius:50% 50% 0 0 / 100% 100% 0 0;pointer-events:none}
 @media(max-width:760px){.vehicle-eligibility::before{top:-20px;height:21px}}
-</style></head><body><a href="#main" style="position:absolute;left:-9999px;top:10px;z-index:1200;background:white;color:#202945;padding:12px" onfocus="this.style.left='10px'" onblur="this.style.left='-9999px'">Skip to content</a><header aria-label="Denver Rescue Mission site navigation"></header><main class="g" id="main"><!-- Source: https://denverrescuemission.org/ways-to-give/give-a-vehicle/ --><section class="g-hero " aria-labelledby="g-title" style="--g-position:center"><div class="g-hero__copy"><span class="eyebrow">Ways to Give</span><h1 id="g-title">Your vehicle can <span style="color:#62b1bd">change a life.</span></h1><p>Donate a car, truck, motorcycle or other vehicle to help neighbors take a step toward independence.</p><div class="g-actions"><a class="g-btn g-gold" href="https://denverrescuemission.org/ways-to-give/give-a-vehicle/get-started/">Get Started Now</a></div></div><div class="g-hero__photo"><img src="../assets/vehicles-hero.webp" alt="" loading="eager" decoding="async" fetchpriority="high"></div></section><section class="g-section "><div class="g-wrap"><div class="g-split"><div><span class="eyebrow">Hope Starts with a Vehicle</span><h2>Help someone move toward independence.</h2><p>The Mission repairs donated vehicles to give to program graduates or sells them to support Mission programs and services. Reliable transportation can help individuals and families coming out of homelessness keep jobs, care for their children and get to appointments.</p></div><div class="vehicle-video"><iframe src="https://www.youtube-nocookie.com/embed/HkaVIdEqdR8" title="Hope Starts with a Vehicle | Denver Rescue Mission’s Vehicle Donation Program" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div></div></div></section><section class="g-section g-oat vehicle-eligibility"><div class="g-wrap"><div class="g-split"><img src="https://denverrescuemission.org/wp-content/uploads/2026/06/2606_Vehicle-Donation_Charlie_CD_0271.webp" alt="A man sitting in a donated vehicle" loading="lazy" decoding="async"><div><h2>What Type of Car Can I Donate?</h2><p>We accept vehicles in any condition, including vehicles that need moderate repairs and those that are not running. Vehicles that cannot be repaired or gifted can still support our programs and services.</p><p>Vehicle gifts are tax deductible. Have questions about your vehicle? Call <a href="tel:3033312938">303.331.2938</a>.</p><div class="g-actions"><a class="g-btn " href="https://denverrescuemission.org/ways-to-give/give-a-vehicle/get-started/">Get Started Now</a></div></div></div></div></section><section class="g-section vehicle-quotes" aria-labelledby="vehicle-quotes-title"><div class="g-wrap"><h3 id="vehicle-quotes-title">Your Vehicle Can Change Lives!</h3><div data-vehicle-carousel role="region" aria-roledescription="carousel" aria-label="Vehicle program testimonials"><div class="vehicle-quote-track" aria-live="polite" aria-atomic="true"><article class="vehicle-quote-slide" role="group" aria-roledescription="slide" aria-label="1 of 3: Mike"><blockquote><p>“My job during my stay at The Crossing was a mechanic for the Vehicle Program. I worked in the Shop for over a year and I have firsthand experience of the joy a vehicle can bring to a person’s life. Many people would break down in tears when they receive their vehicle.”</p><cite>Mike</cite></blockquote></article><article class="vehicle-quote-slide" role="group" aria-roledescription="slide" aria-label="2 of 3: Barry"><blockquote><p>“My daughter and I are so grateful to have a reliable vehicle. We are members of a church and it is important to us to be active members but we were limited by transportation. Even getting to family events presented its challenges. It’s not easy asking people for a ride or limiting the time you can spend in one place because of public transportation. If I could convey one thing to the vehicle donors its, your donation makes a difference.”</p><cite>Barry</cite></blockquote></article><article class="vehicle-quote-slide" role="group" aria-roledescription="slide" aria-label="3 of 3: Donna"><blockquote><p>“Writing the Thank You card to the donor was a great part of receiving my vehicle. It was so nice to be able to tell that person what their donation was going to do for our lives. It was approaching winter season and I remember being so overjoyed that my son and I wouldn’t be at the bus stop in the cold. I was also thrilled that I no longer needed to plan for a two hour commute as well.”</p><cite>Donna</cite></blockquote></article></div><div class="vehicle-quote-controls" hidden><button class="vehicle-quote-arrow" type="button" data-prev aria-label="Previous testimonial">←</button><div class="vehicle-quote-dots" role="group" aria-label="Choose testimonial"><button type="button" data-slide="0" aria-label="Mike" aria-current="true"></button><button type="button" data-slide="1" aria-label="Barry" aria-current="false"></button><button type="button" data-slide="2" aria-label="Donna" aria-current="false"></button></div><button class="vehicle-quote-arrow" type="button" data-next aria-label="Next testimonial">→</button></div></div></div></section><section class="g-band"><div class="g-wrap"><h2>Donate a Car Today</h2><p>It’s easy, free and tax deductible. Get started by sending us details about your vehicle, and our team will contact you to answer questions.</p><div class="g-actions"><a class="g-btn g-gold" href="https://denverrescuemission.org/ways-to-give/give-a-vehicle/get-started/">Get Started Now</a></div><p style="margin-top:18px">Questions? <a href="tel:3033312938">303.331.2938</a></p></div></section></main><section class="subscribe"><div class="wrap subgrid"><div><div class="eyebrow">News & Stories</div><h2>Stay connected.</h2><p>Together, we can end homelessness, one life at a time. Sign up for emails from Denver Rescue Mission to receive our newsletter, stories of changed lives, and updates from across our community.</p></div><form onsubmit="event.preventDefault()"><div class="fields"><label>First Name<input name="first_name" autocomplete="given-name" required></label><label>Last Name<input name="last_name" autocomplete="family-name" required></label><label>Email<input type="email" name="email" autocomplete="email" required></label></div><button>Subscribe</button></form></div></section><script src="../assets/navigation.js" defer></script><script>
+</style></head><body><a href="#main" style="position:absolute;left:-9999px;top:10px;z-index:1200;background:var(--drm-palette-white);color:var(--drm-palette-blueberry);padding:12px" onfocus="this.style.left='10px'" onblur="this.style.left='-9999px'">Skip to content</a><header aria-label="Denver Rescue Mission site navigation"></header><main class="g" id="main"><!-- Source: https://denverrescuemission.org/ways-to-give/give-a-vehicle/ --><section class="g-hero " aria-labelledby="g-title" style="--g-position:center"><div class="g-hero__copy"><span class="eyebrow">Ways to Give</span><h1 id="g-title">Your vehicle can <span style="color:var(--drm-palette-water)">change a life.</span></h1><p>Donate a car, truck, motorcycle or other vehicle to help neighbors take a step toward independence.</p><div class="g-actions"><a class="g-btn g-gold" href="https://denverrescuemission.org/ways-to-give/give-a-vehicle/get-started/">Get Started Now</a></div></div><div class="g-hero__photo"><img src="../assets/vehicles-hero.webp" alt="" loading="eager" decoding="async" fetchpriority="high"></div></section><section class="g-section "><div class="g-wrap"><div class="g-split"><div><span class="eyebrow">Hope Starts with a Vehicle</span><h2>Help someone move toward independence.</h2><p>The Mission repairs donated vehicles to give to program graduates or sells them to support Mission programs and services. Reliable transportation can help individuals and families coming out of homelessness keep jobs, care for their children and get to appointments.</p></div><div class="vehicle-video"><iframe src="https://www.youtube-nocookie.com/embed/HkaVIdEqdR8" title="Hope Starts with a Vehicle | Denver Rescue Mission’s Vehicle Donation Program" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div></div></div></section><section class="g-section g-oat vehicle-eligibility"><div class="g-wrap"><div class="g-split"><img src="https://denverrescuemission.org/wp-content/uploads/2026/06/2606_Vehicle-Donation_Charlie_CD_0271.webp" alt="A man sitting in a donated vehicle" loading="lazy" decoding="async"><div><h2>What Type of Car Can I Donate?</h2><p>We accept vehicles in any condition, including vehicles that need moderate repairs and those that are not running. Vehicles that cannot be repaired or gifted can still support our programs and services.</p><p>Vehicle gifts are tax deductible. Have questions about your vehicle? Call <a href="tel:3033312938">303.331.2938</a>.</p><div class="g-actions"><a class="g-btn " href="https://denverrescuemission.org/ways-to-give/give-a-vehicle/get-started/">Get Started Now</a></div></div></div></div></section><section class="g-section vehicle-quotes" aria-labelledby="vehicle-quotes-title"><div class="g-wrap"><h3 id="vehicle-quotes-title">Your Vehicle Can Change Lives!</h3><div data-vehicle-carousel role="region" aria-roledescription="carousel" aria-label="Vehicle program testimonials"><div class="vehicle-quote-track" aria-live="polite" aria-atomic="true"><article class="vehicle-quote-slide" role="group" aria-roledescription="slide" aria-label="1 of 3: Mike"><blockquote><p>“My job during my stay at The Crossing was a mechanic for the Vehicle Program. I worked in the Shop for over a year and I have firsthand experience of the joy a vehicle can bring to a person’s life. Many people would break down in tears when they receive their vehicle.”</p><cite>Mike</cite></blockquote></article><article class="vehicle-quote-slide" role="group" aria-roledescription="slide" aria-label="2 of 3: Barry"><blockquote><p>“My daughter and I are so grateful to have a reliable vehicle. We are members of a church and it is important to us to be active members but we were limited by transportation. Even getting to family events presented its challenges. It’s not easy asking people for a ride or limiting the time you can spend in one place because of public transportation. If I could convey one thing to the vehicle donors its, your donation makes a difference.”</p><cite>Barry</cite></blockquote></article><article class="vehicle-quote-slide" role="group" aria-roledescription="slide" aria-label="3 of 3: Donna"><blockquote><p>“Writing the Thank You card to the donor was a great part of receiving my vehicle. It was so nice to be able to tell that person what their donation was going to do for our lives. It was approaching winter season and I remember being so overjoyed that my son and I wouldn’t be at the bus stop in the cold. I was also thrilled that I no longer needed to plan for a two hour commute as well.”</p><cite>Donna</cite></blockquote></article></div><div class="vehicle-quote-controls" hidden><button class="vehicle-quote-arrow" type="button" data-prev aria-label="Previous testimonial">←</button><div class="vehicle-quote-dots" role="group" aria-label="Choose testimonial"><button type="button" data-slide="0" aria-label="Mike" aria-current="true"></button><button type="button" data-slide="1" aria-label="Barry" aria-current="false"></button><button type="button" data-slide="2" aria-label="Donna" aria-current="false"></button></div><button class="vehicle-quote-arrow" type="button" data-next aria-label="Next testimonial">→</button></div></div></div></section><section class="g-band"><div class="g-wrap"><h2>Donate a Car Today</h2><p>It’s easy, free and tax deductible. Get started by sending us details about your vehicle, and our team will contact you to answer questions.</p><div class="g-actions"><a class="g-btn g-gold" href="https://denverrescuemission.org/ways-to-give/give-a-vehicle/get-started/">Get Started Now</a></div><p style="margin-top:18px">Questions? <a href="tel:3033312938">303.331.2938</a></p></div></section></main><section class="subscribe"><div class="wrap subgrid"><div><div class="eyebrow">News & Stories</div><h2>Stay connected.</h2><p>Together, we can end homelessness, one life at a time. Sign up for emails from Denver Rescue Mission to receive our newsletter, stories of changed lives, and updates from across our community.</p></div><form onsubmit="event.preventDefault()"><div class="fields"><label>First Name<input name="first_name" autocomplete="given-name" required></label><label>Last Name<input name="last_name" autocomplete="family-name" required></label><label>Email<input type="email" name="email" autocomplete="email" required></label></div><button>Subscribe</button></form></div></section><script src="../assets/navigation.js" defer></script><script>
 (function(){
 "use strict";
 const root=document.querySelector("[data-vehicle-carousel]");if(!root)return;

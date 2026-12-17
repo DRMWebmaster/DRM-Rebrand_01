@@ -1,38 +1,40 @@
 <!doctype html>
 <html lang="en">
 <head>
+<link rel="stylesheet" href="../assets/palette.css">
+
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Give Monthly | Denver Rescue Mission</title>
 <meta name="description" content="Join Pathways of Hope, Denver Rescue Mission’s monthly giving community, and help neighbors experiencing homelessness throughout the year.">
 <style data-merged-from="assets/site-overrides.css">
-:root{--drm-navy:#202945;--drm-water:#62b1bd;--drm-burgundy:#862633;--drm-placeholder:#666666;--drm-white:#ffffff}
+:root{--drm-navy:var(--drm-palette-blueberry);--drm-water:var(--drm-palette-water);--drm-burgundy:var(--drm-palette-red);--drm-placeholder:var(--drm-palette-placeholder);--drm-white:var(--drm-palette-white)}
 /* Shared prototype refinements. Link from HTML after any page-specific styles. */
 a.btn[href],button.btn,.button-primary{transition:background-color .2s ease,color .2s ease}
-button[style*="#62b1bd"],a[style*="#62b1bd"]{color:#fff}
-img[src*="placehold.co"]{background:#666666;object-fit:cover}
+button[style*="var(--drm-palette-water)"],a[style*="var(--drm-palette-water)"]{color:var(--drm-palette-white)}
+img[src*="placehold.co"]{background:var(--drm-palette-placeholder);object-fit:cover}
 
 /* DRM Rebrand 1.1 — brand color foundation (applies where linked after page styles) */
 :root{
- --drm-red:#862633;
- --drm-blueberry:#202945;--drm-blueberry-medium:#535A6D;--drm-blueberry-light:#A5A5B1;
- --drm-water:#62B1BD;--drm-water-medium:#94C5CC;--drm-water-light:#CCE1E4;
- --drm-banana:#FFC845;--drm-banana-medium:#F8D378;--drm-banana-light:#FCE9C1;
- --drm-oatmeal:#D7D2CB;--drm-oatmeal-medium:#E3DFDA;--drm-oatmeal-light:#F3F1EF;
- --drm-pumpkin:#F68A32;--drm-pumpkin-medium:#FEAF6C;--drm-pumpkin-light:#FFDCBE;
- --drm-bell-pepper:#648C1C;--drm-bell-pepper-medium:#92AC63;--drm-bell-pepper-light:#CFDAB8;
- --drm-apple:#D8292F;--drm-apple-medium:#ED7567;--drm-apple-light:#FDC4BB;
- --drm-navy:var(--drm-blueberry);--drm-water-blue:var(--drm-water);--drm-white:#fff;
+ --drm-red:var(--drm-palette-red);
+ --drm-blueberry:var(--drm-palette-blueberry);--drm-blueberry-medium:var(--drm-palette-blueberry-medium);--drm-blueberry-light:var(--drm-palette-blueberry-light);
+ --drm-water:var(--drm-palette-water);--drm-water-medium:var(--drm-palette-water-medium);--drm-water-light:var(--drm-palette-water-light);
+ --drm-banana:var(--drm-palette-banana);--drm-banana-medium:var(--drm-palette-banana-medium);--drm-banana-light:var(--drm-palette-banana-light);
+ --drm-oatmeal:var(--drm-palette-oatmeal);--drm-oatmeal-medium:var(--drm-palette-oatmeal-medium);--drm-oatmeal-light:var(--drm-palette-oatmeal-light);
+ --drm-pumpkin:var(--drm-palette-pumpkin);--drm-pumpkin-medium:var(--drm-palette-pumpkin-medium);--drm-pumpkin-light:var(--drm-palette-pumpkin-light);
+ --drm-bell-pepper:var(--drm-palette-bell-pepper);--drm-bell-pepper-medium:var(--drm-palette-bell-pepper-medium);--drm-bell-pepper-light:var(--drm-palette-bell-pepper-light);
+ --drm-apple:var(--drm-palette-apple);--drm-apple-medium:var(--drm-palette-apple-medium);--drm-apple-light:var(--drm-palette-apple-light);
+ --drm-navy:var(--drm-blueberry);--drm-water-blue:var(--drm-water);--drm-white:var(--drm-palette-white);
 }
 /* Blueberry-led strategy cards; no multicolored category coding. */
 .strategy-tab,.strategy-card,.strategy-tile{--strategy-color:var(--drm-blueberry)}
-.strategy-tab:hover,.strategy-tab[aria-selected="true"]{background:var(--drm-blueberry-medium);color:white}
+.strategy-tab:hover,.strategy-tab[aria-selected="true"]{background:var(--drm-blueberry-medium);color:var(--drm-palette-white)}
 /* Consistent high-contrast CTA behavior, respecting existing visual variants. */
 a.btn:not(.outline):not(.light):not(.white),button.btn:not(.outline):not(.light):not(.white){
- background:var(--drm-water);border-color:var(--drm-water);color:white;
+ background:var(--drm-water);border-color:var(--drm-water);color:var(--drm-palette-white);
 }
 a.btn:not(.outline):not(.light):not(.white):hover,button.btn:not(.outline):not(.light):not(.white):hover{
- background:var(--drm-blueberry);border-color:var(--drm-blueberry);color:white;
+ background:var(--drm-blueberry);border-color:var(--drm-blueberry);color:var(--drm-palette-white);
 }
 a.btn:focus-visible,button.btn:focus-visible{outline:3px solid var(--drm-banana);outline-offset:3px}
 
@@ -44,10 +46,10 @@ a.btn:focus-visible,button.btn:focus-visible{outline:3px solid var(--drm-banana)
 /* Give the homepage a softer, warmer rhythm without replacing the hero. */
 .section.fog,.intro,.chapter.tinted,.faq,.programs:not(.story){background-color:var(--drm-oatmeal-light)}
 /* Unify core strategies in Blueberry, including selected cards. */
-.continuum .tile,.continuum .tile.active{background:var(--drm-blueberry);color:white}
-.continuum .tile:hover,.continuum .tile:focus-visible{background:var(--drm-blueberry-medium);color:white}
-.strategy-tab,.strategy-tab[aria-selected="true"]{background:var(--drm-blueberry);color:white}
-.strategy-tab:hover{background:var(--drm-blueberry-medium);color:white}
+.continuum .tile,.continuum .tile.active{background:var(--drm-blueberry);color:var(--drm-palette-white)}
+.continuum .tile:hover,.continuum .tile:focus-visible{background:var(--drm-blueberry-medium);color:var(--drm-palette-white)}
+.strategy-tab,.strategy-tab[aria-selected="true"]{background:var(--drm-blueberry);color:var(--drm-palette-white)}
+.strategy-tab:hover{background:var(--drm-blueberry-medium);color:var(--drm-palette-white)}
 /* White text on dark feature blocks, Blueberry text on yellow. */
 .band[style*="background"] .eyebrow{color:inherit}
 .drm-banana-highlight{background:var(--drm-banana);color:var(--drm-blueberry)}
@@ -149,8 +151,8 @@ button[type="submit"],input[type="submit"],input[type="button"]{font-weight:400!
 body :is(.eyebrow,.kicker,.chapter-number,.section-label){font-weight:400!important;}
 
 /* Subscribe footer colors: Burgundy on homepage; Blueberry on interior pages. */
-body:not(.drm-homepage) section:is(.subscribe,.subscription-section){background-color:#202945!important;}
-body.drm-homepage section:is(.subscribe,.subscription-section){background-color:#862633!important;}
+body:not(.drm-homepage) section:is(.subscribe,.subscription-section){background-color:var(--drm-palette-blueberry)!important;}
+body.drm-homepage section:is(.subscribe,.subscription-section){background-color:var(--drm-palette-red)!important;}
 
 /* Button-like actions beyond the shared .btn classes. */
 body :is(a,button,input)[class*="button"],
@@ -197,15 +199,15 @@ body input[type="button"]{font-size:18px!important;line-height:1.3}
   a:not([class*="btn"]):not([class*="button"]):not([class*="cta"]):not([class*="nav"]):not([class*="logo"]):not([class*="tile"]):not([class*="card"]) {
   color:var(--drm-surface-link-color)!important;
 }
-.drm-links-on-water{--drm-surface-link-color:#FFFFFF}
-.drm-links-on-white,.drm-links-on-light-blue{--drm-surface-link-color:#862633}
-.drm-links-on-blueberry{--drm-surface-link-color:#FFC845}
+.drm-links-on-water{--drm-surface-link-color:var(--drm-palette-white)}
+.drm-links-on-white,.drm-links-on-light-blue{--drm-surface-link-color:var(--drm-palette-red)}
+.drm-links-on-blueberry{--drm-surface-link-color:var(--drm-palette-banana)}
 
 /* Unified interior newsletter signup — What We Do reference.
    Home page intentionally excluded. Works with legacy and current section names.
    This is presentation only; it does not imply a connected subscription service. */
 body:not(.drm-homepage) section:is(.subscribe,.subscription-section,.ce-news,.vol-newsletter,.news,.gi-signup,.ip-subscribe,.drm-stay-connected){
-  background:#202945!important;color:#fff!important;padding:58px 0 62px!important;
+  background:var(--drm-palette-blueberry)!important;color:var(--drm-palette-white)!important;padding:58px 0 62px!important;
 }
 body:not(.drm-homepage) section:is(.subscribe,.subscription-section,.ce-news,.vol-newsletter,.news,.gi-signup,.ip-subscribe,.drm-stay-connected) > :is(.container,.wrap,.wide,.ce-wide,.vol-wide,.gi-wide,.ip-wrap,.drm-stay-connected-inner){
   display:grid!important;grid-template-columns:minmax(0,1.2fr) minmax(300px,.8fr)!important;
@@ -213,15 +215,15 @@ body:not(.drm-homepage) section:is(.subscribe,.subscription-section,.ce-news,.vo
   width:min(1200px,calc(100% - 48px))!important;max-width:1200px!important;margin-inline:auto!important;
 }
 body:not(.drm-homepage) section:is(.subscribe,.subscription-section,.ce-news,.vol-newsletter,.news,.gi-signup,.ip-subscribe,.drm-stay-connected) :is(.eyebrow,.kicker,.gi-eyebrow,.ce-eyebrow,.vol-eyebrow,.ip-eyebrow,.drm-stay-connected-eyebrow){
-  color:#b5e3e9!important;letter-spacing:.13em!important;font-weight:400!important;text-transform:uppercase;
+  color:var(--drm-palette-c-b5e3e9)!important;letter-spacing:.13em!important;font-weight:400!important;text-transform:uppercase;
   margin-bottom:10px!important;
 }
 body:not(.drm-homepage) section:is(.subscribe,.subscription-section,.ce-news,.vol-newsletter,.news,.gi-signup,.ip-subscribe,.drm-stay-connected) h2{
-  color:#fff!important;font-size:clamp(29px,3.2vw,42px)!important;
+  color:var(--drm-palette-white)!important;font-size:clamp(29px,3.2vw,42px)!important;
   line-height:1.14!important;max-width:580px;margin:0 0 14px!important;
 }
 body:not(.drm-homepage) section:is(.subscribe,.subscription-section,.ce-news,.vol-newsletter,.news,.gi-signup,.ip-subscribe,.drm-stay-connected) p{
-  color:#fff!important;font-size:18px!important;line-height:1.7!important;opacity:.92;max-width:590px;margin:0!important;
+  color:var(--drm-palette-white)!important;font-size:18px!important;line-height:1.7!important;opacity:.92;max-width:590px;margin:0!important;
 }
 body:not(.drm-homepage) section:is(.subscribe,.subscription-section,.ce-news,.vol-newsletter,.news,.gi-signup,.ip-subscribe,.drm-stay-connected) form{
   display:block!important;min-width:0;
@@ -243,22 +245,22 @@ body:not(.drm-homepage) section:is(.gi-signup,.ip-subscribe,.drm-stay-connected)
   justify-self:start;grid-column:1/-1;
 }
 body:not(.drm-homepage) section:is(.subscribe,.subscription-section,.ce-news,.vol-newsletter,.news,.gi-signup,.ip-subscribe,.drm-stay-connected) label{
-  display:block!important;color:#fff!important;font-size:14px!important;font-weight:700!important;
+  display:block!important;color:var(--drm-palette-white)!important;font-size:14px!important;font-weight:700!important;
   line-height:1.5;margin:0!important;min-width:0;
 }
 body:not(.drm-homepage) section:is(.subscribe,.subscription-section,.ce-news,.vol-newsletter,.news,.gi-signup,.ip-subscribe,.drm-stay-connected) label input{
   display:block!important;box-sizing:border-box!important;width:100%!important;min-width:0!important;
-  min-height:52px!important;background:#fff!important;color:#202945!important;
-  border:1px solid #cbd5e1!important;border-radius:5px!important;padding:14px 16px!important;
+  min-height:52px!important;background:var(--drm-palette-white)!important;color:var(--drm-palette-blueberry)!important;
+  border:1px solid var(--drm-palette-c-cbd5e1)!important;border-radius:5px!important;padding:14px 16px!important;
   font:inherit!important;margin:8px 0 0!important;
 }
 body:not(.drm-homepage) section:is(.subscribe,.subscription-section,.ce-news,.vol-newsletter,.news,.gi-signup,.ip-subscribe,.drm-stay-connected) :is(button[type="submit"],button:not([type])){
-  background:#62B1BD!important;border:0!important;border-radius:0!important;color:#fff!important;
+  background:var(--drm-palette-water)!important;border:0!important;border-radius:0!important;color:var(--drm-palette-white)!important;
   min-height:50px!important;padding:13px 36px!important;font-size:18px!important;line-height:1.3!important;
   font-weight:400!important;text-transform:uppercase!important;cursor:pointer!important;margin:0!important;
 }
 body:not(.drm-homepage) section:is(.subscribe,.subscription-section,.ce-news,.vol-newsletter,.news,.gi-signup,.ip-subscribe,.drm-stay-connected) label input:focus-visible{
-  outline:3px solid #62b1bd!important;outline-offset:2px;
+  outline:3px solid var(--drm-palette-water)!important;outline-offset:2px;
 }
 @media(max-width:800px){
  body:not(.drm-homepage) section:is(.subscribe,.subscription-section,.ce-news,.vol-newsletter,.news,.gi-signup,.ip-subscribe,.drm-stay-connected){
@@ -299,10 +301,10 @@ body :is(
 }
 
 /* Legacy page markup normalized by navigation.js; the homepage keeps its own layout. */
-body:not(.drm-homepage) section.drm-stay-connected{background:#202945!important;color:#fff!important}
-body.drm-homepage section.drm-stay-connected{background:#862633!important;color:#fff!important}
-body:not(.drm-homepage) section.drm-stay-connected .drm-stay-connected-eyebrow{display:block!important;font-size:clamp(15px,1.25vw,17px)!important;line-height:1.45;color:#b5e3e9!important}
-body:not(.drm-homepage) section.drm-stay-connected :is(label input,.subscribe-field input){box-sizing:border-box;display:block;width:100%!important;min-width:0!important;min-height:52px!important;background:#fff!important;color:#202945!important;border:1px solid #cbd5e1!important;border-radius:5px!important;padding:14px 16px!important;font:inherit!important;margin:8px 0 0!important}
+body:not(.drm-homepage) section.drm-stay-connected{background:var(--drm-palette-blueberry)!important;color:var(--drm-palette-white)!important}
+body.drm-homepage section.drm-stay-connected{background:var(--drm-palette-red)!important;color:var(--drm-palette-white)!important}
+body:not(.drm-homepage) section.drm-stay-connected .drm-stay-connected-eyebrow{display:block!important;font-size:clamp(15px,1.25vw,17px)!important;line-height:1.45;color:var(--drm-palette-c-b5e3e9)!important}
+body:not(.drm-homepage) section.drm-stay-connected :is(label input,.subscribe-field input){box-sizing:border-box;display:block;width:100%!important;min-width:0!important;min-height:52px!important;background:var(--drm-palette-white)!important;color:var(--drm-palette-blueberry)!important;border:1px solid var(--drm-palette-c-cbd5e1)!important;border-radius:5px!important;padding:14px 16px!important;font:inherit!important;margin:8px 0 0!important}
 body:not(.drm-homepage) section.drm-stay-connected form.drm-stay-connected-fields{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:15px 12px!important}
 body:not(.drm-homepage) section.drm-stay-connected form.drm-stay-connected-fields > :nth-child(3){grid-column:1/-1!important}
 body:not(.drm-homepage) section.drm-stay-connected form.drm-stay-connected-fields > button{grid-column:1/-1!important;justify-self:start}
@@ -310,16 +312,16 @@ body:not(.drm-homepage) section.drm-stay-connected .drm-stay-connected-preview-n
 @media(max-width:460px){body:not(.drm-homepage) section.drm-stay-connected form.drm-stay-connected-fields{grid-template-columns:1fr!important}body:not(.drm-homepage) section.drm-stay-connected form.drm-stay-connected-fields > button{width:100%!important}}
 
 /* Outlined CTA hover/focus standard. Applies only to button variants, not carousel controls or plain links. */
-body :is(a,button,input):is(.btn.outline,.button.outline,.button.secondary,.btn-outline,.gh-button--outline,.wg-button--outline,.vol-button--outline,.ip-button--outline,.drm-support-cta:not(.drm-support-give)):is(:hover,:focus-visible){background:#62b1bd!important;border-color:#62b1bd!important;color:#fff!important}
-body .st-more button:is(:hover,:focus-visible){background:#62b1bd!important;border-color:#62b1bd!important;color:#fff!important}
+body :is(a,button,input):is(.btn.outline,.button.outline,.button.secondary,.btn-outline,.gh-button--outline,.wg-button--outline,.vol-button--outline,.ip-button--outline,.drm-support-cta:not(.drm-support-give)):is(:hover,:focus-visible){background:var(--drm-palette-water)!important;border-color:var(--drm-palette-water)!important;color:var(--drm-palette-white)!important}
+body .st-more button:is(:hover,:focus-visible){background:var(--drm-palette-water)!important;border-color:var(--drm-palette-water)!important;color:var(--drm-palette-white)!important}
 
 /* Hero Banana actions: preserve dark labels even where legacy button rules apply white text. */
-body :is(.hero,.ce-hero,.vol-hero,.g-hero,.gh-hero,.wg-hero,.pr-hero,.ca-hero,.poh-hero,.gi-hero) :is(a,button):is(.button.gold,.ce-btn--gold,.vol-button--gold,.ch-btn--gold,.g-btn.g-gold,.wg-button--gold,.pr-btn--gold,.gi-button--yellow,.btn.ca-gold,.btn.poh-gold):not(:hover):not(:focus-visible){color:#202945!important}
+body :is(.hero,.ce-hero,.vol-hero,.g-hero,.gh-hero,.wg-hero,.pr-hero,.ca-hero,.poh-hero,.gi-hero) :is(a,button):is(.button.gold,.ce-btn--gold,.vol-button--gold,.ch-btn--gold,.g-btn.g-gold,.wg-button--gold,.pr-btn--gold,.gi-button--yellow,.btn.ca-gold,.btn.poh-gold):not(:hover):not(:focus-visible){color:var(--drm-palette-blueberry)!important}
 
 /* Mandatory jagged top divider for every newsletter / Stay Connected block.
    Reuse the shared mountain silhouette; retain the homepage's Burgundy color. */
-body section:is(.subscribe,.subscription-section,.ce-news,.vol-newsletter,.news,.gi-signup,.ip-subscribe,.drm-stay-connected,.wg-subscribe,.ch-subscribe,.ca-subscribe){position:relative;overflow:visible;--drm-subscribe-divider:#202945}
-body.drm-homepage section:is(.subscribe,.subscription-section,.ce-news,.vol-newsletter,.news,.gi-signup,.ip-subscribe,.drm-stay-connected,.wg-subscribe,.ch-subscribe,.ca-subscribe){--drm-subscribe-divider:#862633}
+body section:is(.subscribe,.subscription-section,.ce-news,.vol-newsletter,.news,.gi-signup,.ip-subscribe,.drm-stay-connected,.wg-subscribe,.ch-subscribe,.ca-subscribe){position:relative;overflow:visible;--drm-subscribe-divider:var(--drm-palette-blueberry)}
+body.drm-homepage section:is(.subscribe,.subscription-section,.ce-news,.vol-newsletter,.news,.gi-signup,.ip-subscribe,.drm-stay-connected,.wg-subscribe,.ch-subscribe,.ca-subscribe){--drm-subscribe-divider:var(--drm-palette-red)}
 body section:is(.subscribe,.subscription-section,.ce-news,.vol-newsletter,.news,.gi-signup,.ip-subscribe,.drm-stay-connected,.wg-subscribe,.ch-subscribe,.ca-subscribe)::before{
  content:""!important;display:block!important;position:absolute!important;left:0;right:0;top:-25px!important;bottom:auto;width:100%;height:26px!important;background:var(--drm-subscribe-divider)!important;border:0!important;border-radius:0!important;transform:none!important;pointer-events:none;z-index:1;
  clip-path:polygon(0 75%,12% 33%,23% 68%,38% 0,51% 65%,65% 19%,78% 63%,90% 26%,100% 75%,100% 100%,0 100%)!important;
@@ -328,23 +330,23 @@ body section:is(.subscribe,.subscription-section,.ce-news,.vol-newsletter,.news,
 
 </style>
 <style>
-:root{--poh-navy:#202945;--poh-water:#62B1BD;--poh-red:#862633;--poh-gold:#FFC845;--poh-oat:#F3F1EF}
-*{box-sizing:border-box}body{margin:0;background:white;color:var(--poh-navy);font:18px/1.65 Arial,Helvetica,sans-serif}
+:root{--poh-navy:var(--drm-palette-blueberry);--poh-water:var(--drm-palette-water);--poh-red:var(--drm-palette-red);--poh-gold:var(--drm-palette-banana);--poh-oat:var(--drm-palette-oatmeal-light)}
+*{box-sizing:border-box}body{margin:0;background:var(--drm-palette-white);color:var(--poh-navy);font:18px/1.65 Arial,Helvetica,sans-serif}
 .poh h1,.poh h2,.poh h3{margin:0;line-height:1.1;letter-spacing:-.035em}
 .poh h1{font-size:clamp(42px,5.6vw,72px)}.poh h2{font-size:clamp(32px,4vw,52px)}.poh h3{font-size:clamp(23px,2.5vw,30px)}
 .poh p{margin:0}.poh h2+p,.poh h3+p{margin-top:20px}.poh .eyebrow{display:block;margin:0 0 16px;color:var(--poh-red);font-weight:400;text-transform:uppercase;letter-spacing:.13em}
 .poh-wrap{width:min(1170px,calc(100% - 64px));margin-inline:auto}.poh-wide{width:min(1280px,calc(100% - 64px));margin-inline:auto}
 .poh-section{padding:clamp(70px,8vw,108px) 0;scroll-margin-top:120px}
-.poh .btn{display:inline-flex;min-height:52px;align-items:center;justify-content:center;padding:13px 26px;border:0;background:var(--poh-water);color:#fff;font:400 18px/1.3 Arial,sans-serif;text-decoration:none;text-transform:uppercase;text-align:center}
-.poh .btn:hover{background:var(--poh-navy);color:white}.poh .btn.poh-gold{background:var(--poh-gold);border-color:var(--poh-gold);color:#202945!important}.poh .btn.poh-gold:hover{background:#ffe29b;color:var(--poh-navy)}
+.poh .btn{display:inline-flex;min-height:52px;align-items:center;justify-content:center;padding:13px 26px;border:0;background:var(--poh-water);color:var(--drm-palette-white);font:400 18px/1.3 Arial,sans-serif;text-decoration:none;text-transform:uppercase;text-align:center}
+.poh .btn:hover{background:var(--poh-navy);color:var(--drm-palette-white)}.poh .btn.poh-gold{background:var(--poh-gold);border-color:var(--poh-gold);color:var(--drm-palette-blueberry)!important}.poh .btn.poh-gold:hover{background:var(--drm-palette-c-ffe29b);color:var(--poh-navy)}
 .poh a:focus-visible{outline:3px solid var(--poh-red);outline-offset:4px}.poh-hero a:focus-visible,.poh-join a:focus-visible{outline-color:var(--poh-gold)}
-.poh-hero{display:grid;grid-template-columns:1fr 1fr;min-height:620px;background:var(--poh-navy);color:white;overflow:hidden}
+.poh-hero{display:grid;grid-template-columns:1fr 1fr;min-height:620px;background:var(--poh-navy);color:var(--drm-palette-white);overflow:hidden}
 .poh-hero__photo{position:relative;min-height:620px}.poh-hero__photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:14% center}
-.poh-hero__photo::after{content:"";position:absolute;inset:0;background:linear-gradient(270deg,var(--poh-navy) 0%,rgba(32,41,69,.38) 11%,transparent 24%);pointer-events:none}
+.poh-hero__photo::after{content:"";position:absolute;inset:0;background:linear-gradient(270deg,var(--poh-navy) 0%,color-mix(in srgb, var(--drm-palette-blueberry) 38%, transparent) 11%,transparent 24%);pointer-events:none}
 .poh-hero__copy{position:relative;align-self:center;z-index:1;padding:clamp(60px,7vw,110px) max(5vw,calc((100vw - 1170px)/2)) clamp(60px,7vw,110px) 3vw}
-.poh-hero .eyebrow{color:var(--poh-gold)}.poh-hero p{font-size:20px;line-height:1.55;max-width:580px;margin:22px 0 28px;color:white}
+.poh-hero .eyebrow{color:var(--poh-gold)}.poh-hero p{font-size:20px;line-height:1.55;max-width:580px;margin:22px 0 28px;color:var(--drm-palette-white)}
 .poh-hero__actions{display:flex;flex-direction:column;align-items:flex-start;gap:14px}
-.poh-hero__actions .poh-member-link{color:#fff!important;font-size:16px;line-height:1.5;text-decoration:underline;text-underline-offset:4px}.poh-hero__actions .poh-member-link:hover{color:var(--poh-gold)!important}
+.poh-hero__actions .poh-member-link{color:var(--drm-palette-white)!important;font-size:16px;line-height:1.5;text-decoration:underline;text-underline-offset:4px}.poh-hero__actions .poh-member-link:hover{color:var(--poh-gold)!important}
 .poh-why{background:var(--poh-oat);padding:clamp(64px,7vw,96px) 0}
 .poh-why__grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(36px,6vw,90px);align-items:center}
 .poh-why__intro p{max-width:540px;line-height:1.65}
@@ -355,42 +357,42 @@ body section:is(.subscribe,.subscription-section,.ce-news,.vol-newsletter,.news,
 .poh-why__reasons h3{font-size:clamp(21px,2.1vw,27px)!important;line-height:1.2!important}
 .poh-why__reasons h3+p{margin-top:9px;line-height:1.55}
 @media(max-width:760px){.poh-why__grid{grid-template-columns:1fr;gap:35px}}
-.poh-impact__intro{text-align:center;max-width:810px;margin:0 auto 42px}.poh-impact__intro p{color:#48546b;line-height:1.6}
+.poh-impact__intro{text-align:center;max-width:810px;margin:0 auto 42px}.poh-impact__intro p{color:var(--drm-palette-c-48546b);line-height:1.6}
 .poh-impact__grid{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;list-style:none;padding:0;margin:0}
 .poh-impact__grid li{display:flex;flex:0 0 calc((100% - 48px)/5);min-width:0;box-sizing:border-box}
-.poh-impact__grid .poh-strategy-card{display:flex;flex-direction:column;align-items:flex-start;text-align:left;width:100%;padding:28px 20px 32px;background:var(--poh-navy);color:#fff;text-decoration:none;border-bottom:4px solid transparent;transition:background-color .2s ease,border-color .2s ease,transform .2s ease,box-shadow .2s ease}
-.poh-impact__grid .poh-strategy-card:hover,.poh-impact__grid .poh-strategy-card:focus-visible{background:#303b5b;border-bottom-color:var(--poh-gold);transform:translateY(-4px);box-shadow:0 8px 20px rgba(32,41,69,.16)}
+.poh-impact__grid .poh-strategy-card{display:flex;flex-direction:column;align-items:flex-start;text-align:left;width:100%;padding:28px 20px 32px;background:var(--poh-navy);color:var(--drm-palette-white);text-decoration:none;border-bottom:4px solid transparent;transition:background-color .2s ease,border-color .2s ease,transform .2s ease,box-shadow .2s ease}
+.poh-impact__grid .poh-strategy-card:hover,.poh-impact__grid .poh-strategy-card:focus-visible{background:var(--drm-palette-c-303b5b);border-bottom-color:var(--poh-gold);transform:translateY(-4px);box-shadow:0 8px 20px color-mix(in srgb, var(--drm-palette-blueberry) 16%, transparent)}
 .poh-impact__grid .poh-strategy-card:focus-visible{outline:3px solid var(--poh-water);outline-offset:3px}
 .poh-strategy-card__more{display:block;color:var(--poh-gold);font-size:15px;line-height:1.4;padding-top:20px;margin-top:auto}
 .poh-strategy-card:hover .poh-strategy-card__more,.poh-strategy-card:focus-visible .poh-strategy-card__more{text-decoration:underline;text-underline-offset:4px}
 @media(prefers-reduced-motion:reduce){.poh-impact__grid .poh-strategy-card{transition:none}.poh-impact__grid .poh-strategy-card:hover,.poh-impact__grid .poh-strategy-card:focus-visible{transform:none}}
 .poh-impact__grid img{display:block;width:76px;height:76px;object-fit:contain;margin-bottom:22px}
 .poh-impact__grid h3{color:var(--poh-gold);font-size:clamp(22px,2vw,27px)!important;line-height:1.2!important;letter-spacing:-.02em}
-.poh-impact__grid li p{color:white;font-size:16px!important;line-height:1.55;margin:14px 0 0}
+.poh-impact__grid li p{color:var(--drm-palette-white);font-size:16px!important;line-height:1.55;margin:14px 0 0}
 .poh-impact__action{display:flex;justify-content:center;margin-top:36px}
 .poh-updates{background:var(--poh-oat);display:grid;grid-template-columns:1fr 1fr;overflow:hidden}
 .poh-updates__photo{position:relative;min-height:460px}.poh-updates__photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:43% center}
 .poh-updates__copy{padding:clamp(45px,6vw,90px) max(5vw,calc((100vw - 1170px)/2)) clamp(45px,6vw,90px) 5vw;align-self:center}
 .poh-updates__copy ul{padding-left:22px;margin:24px 0 0}.poh-updates__copy li{margin:12px 0;padding-left:7px}.poh-updates__copy li::marker{color:var(--poh-red)}
-.poh-join{background:var(--poh-red);color:white;padding:clamp(62px,7vw,92px) 0}.poh-join__grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,.5fr);gap:40px;align-items:center}.poh-join p{max-width:760px;color:white}.poh-join .btn{justify-self:end}
+.poh-join{background:var(--poh-red);color:var(--drm-palette-white);padding:clamp(62px,7vw,92px) 0}.poh-join__grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,.5fr);gap:40px;align-items:center}.poh-join p{max-width:760px;color:var(--drm-palette-white)}.poh-join .btn{justify-self:end}
 .poh-contact__grid{display:grid;grid-template-columns:200px minmax(0,1fr);gap:clamp(28px,4vw,56px);align-items:center;max-width:960px}
 .poh-contact img{display:block;width:100%;max-width:200px;height:auto;aspect-ratio:5/4;object-fit:cover;object-position:center}
 .poh-contact__copy p{max-width:680px}.poh-contact__actions{display:flex;align-items:center;flex-wrap:wrap;gap:16px 25px;margin-top:25px}.poh-phone{font-weight:700;text-decoration:underline;text-underline-offset:4px}
 .subscribe .wrap{margin-inline:auto}.subscribe .eyebrow{display:block}.subscribe h2{letter-spacing:-.035em}
 @media(max-width:1060px){.poh-impact__grid li{flex-basis:calc((100% - 24px)/3)}.poh-hero,.poh-hero__photo{min-height:540px}}
-@media(max-width:760px){.poh-wrap,.poh-wide{width:calc(100% - 40px)}.poh-hero,.poh-updates,.poh-join__grid,.poh-contact__grid{grid-template-columns:1fr}.poh-hero{min-height:0}.poh-hero__copy{grid-row:1;padding:60px 20px 40px}.poh-hero__photo{grid-row:2;min-height:0;aspect-ratio:16/10}.poh-hero__photo::after{background:linear-gradient(180deg,var(--poh-navy) 0%,rgba(32,41,69,.38) 10%,transparent 28%)}.poh-join .btn{justify-self:start}.poh-updates__photo{min-height:0;aspect-ratio:16/10}.poh-updates__copy{padding:50px 20px 62px}.poh-contact img{max-width:160px}.poh-contact__grid{gap:28px}}
+@media(max-width:760px){.poh-wrap,.poh-wide{width:calc(100% - 40px)}.poh-hero,.poh-updates,.poh-join__grid,.poh-contact__grid{grid-template-columns:1fr}.poh-hero{min-height:0}.poh-hero__copy{grid-row:1;padding:60px 20px 40px}.poh-hero__photo{grid-row:2;min-height:0;aspect-ratio:16/10}.poh-hero__photo::after{background:linear-gradient(180deg,var(--poh-navy) 0%,color-mix(in srgb, var(--drm-palette-blueberry) 38%, transparent) 10%,transparent 28%)}.poh-join .btn{justify-self:start}.poh-updates__photo{min-height:0;aspect-ratio:16/10}.poh-updates__copy{padding:50px 20px 62px}.poh-contact img{max-width:160px}.poh-contact__grid{gap:28px}}
 @media(min-width:541px) and (max-width:760px){.poh-impact__grid li{flex-basis:calc((100% - 12px)/2)}}
 @media(max-width:540px){.poh-impact__grid li{flex-basis:100%}.poh-impact__grid .poh-strategy-card{padding:24px}.poh-impact__grid img{width:64px;height:64px;margin-bottom:15px}.poh-hero__actions{flex-direction:column;align-items:flex-start}}
 </style>
 </head>
 <body>
-<a href="#main" style="position:absolute;left:-9999px;top:10px;z-index:1200;background:white;color:#202945;padding:12px" onfocus="this.style.left='10px'" onblur="this.style.left='-9999px'">Skip to content</a>
+<a href="#main" style="position:absolute;left:-9999px;top:10px;z-index:1200;background:var(--drm-palette-white);color:var(--drm-palette-blueberry);padding:12px" onfocus="this.style.left='10px'" onblur="this.style.left='-9999px'">Skip to content</a>
 <header aria-label="Denver Rescue Mission site navigation"></header>
 <main id="main" class="poh">
 <!-- Source: https://denverrescuemission.org/ways-to-give/give-monthly/ -->
 <section class="poh-hero" aria-labelledby="poh-title">
 <div class="poh-hero__photo"><img src="../assets/monthly-giving-hero.webp" alt="A man carrying a bag with the Denver skyline in the background" loading="eager" decoding="async" fetchpriority="high"></div>
-<div class="poh-hero__copy"><span class="eyebrow">PATHWAYS OF HOPE / MONTHLY GIVING</span><h1 id="poh-title">Help change lives, <span style="color:#62b1bd">month</span> after <span style="color:#62b1bd">month</span>.</h1><p>Homelessness isn’t resolved in a day. As a Pathways of Hope monthly donor, your dependable support helps meet urgent needs today and sustain the care neighbors need to build a more stable future.</p><div class="poh-hero__actions"><a class="btn poh-gold" href="https://denverrescuemission.org/ways-to-give/give-monthly/?campaignid=187305&amp;checkout=drm-poh&amp;showform=true">Join Pathways of Hope</a><a class="poh-member-link" href="https://pathways.denverrescuemission.org/">Already a Member? <span aria-hidden="true">↗</span></a></div></div>
+<div class="poh-hero__copy"><span class="eyebrow">PATHWAYS OF HOPE / MONTHLY GIVING</span><h1 id="poh-title">Help change lives, <span style="color:var(--drm-palette-water)">month</span> after <span style="color:var(--drm-palette-water)">month</span>.</h1><p>Homelessness isn’t resolved in a day. As a Pathways of Hope monthly donor, your dependable support helps meet urgent needs today and sustain the care neighbors need to build a more stable future.</p><div class="poh-hero__actions"><a class="btn poh-gold" href="https://denverrescuemission.org/ways-to-give/give-monthly/?campaignid=187305&amp;checkout=drm-poh&amp;showform=true">Join Pathways of Hope</a><a class="poh-member-link" href="https://pathways.denverrescuemission.org/">Already a Member? <span aria-hidden="true">↗</span></a></div></div>
 </section>
 <section class="poh-why" aria-labelledby="poh-why-title"><div class="poh-wrap poh-why__grid">
 <div class="poh-why__intro"><span class="eyebrow">Why Give Monthly?</span><h2 id="poh-why-title">Lasting change takes more than a moment.</h2><p>A warm meal or a safe place to sleep can be the beginning of someone’s journey. Monthly giving helps the Mission be there for what comes next, too.</p></div>

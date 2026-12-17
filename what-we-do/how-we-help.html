@@ -1,31 +1,33 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>How We Help | Denver Rescue Mission — Concept</title><meta name="description" content="Prevention, Dignity, Recovery, Readiness and Housing are interconnected strategies—not a required sequence that every person follows."><style data-merged-from="assets/site-overrides.css">
-:root{--drm-navy:#202945;--drm-water:#62b1bd;--drm-burgundy:#862633;--drm-placeholder:#666666;--drm-white:#ffffff}
+<!doctype html><html lang="en"><head>
+<link rel="stylesheet" href="../assets/palette.css">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>How We Help | Denver Rescue Mission — Concept</title><meta name="description" content="Prevention, Dignity, Recovery, Readiness and Housing are interconnected strategies—not a required sequence that every person follows."><style data-merged-from="assets/site-overrides.css">
+:root{--drm-navy:var(--drm-palette-blueberry);--drm-water:var(--drm-palette-water);--drm-burgundy:var(--drm-palette-red);--drm-placeholder:var(--drm-palette-placeholder);--drm-white:var(--drm-palette-white)}
 /* Shared prototype refinements. Link from HTML after any page-specific styles. */
 a.btn[href],button.btn,.button-primary{transition:background-color .2s ease,color .2s ease}
-button[style*="#62b1bd"],a[style*="#62b1bd"]{color:#fff}
-img[src*="placehold.co"]{background:#666666;object-fit:cover}
+button[style*="var(--drm-palette-water)"],a[style*="var(--drm-palette-water)"]{color:var(--drm-palette-white)}
+img[src*="placehold.co"]{background:var(--drm-palette-placeholder);object-fit:cover}
 
 /* DRM Rebrand 1.1 — brand color foundation (applies where linked after page styles) */
 :root{
- --drm-red:#862633;
- --drm-blueberry:#202945;--drm-blueberry-medium:#535A6D;--drm-blueberry-light:#A5A5B1;
- --drm-water:#62B1BD;--drm-water-medium:#94C5CC;--drm-water-light:#CCE1E4;
- --drm-banana:#FFC845;--drm-banana-medium:#F8D378;--drm-banana-light:#FCE9C1;
- --drm-oatmeal:#D7D2CB;--drm-oatmeal-medium:#E3DFDA;--drm-oatmeal-light:#F3F1EF;
- --drm-pumpkin:#F68A32;--drm-pumpkin-medium:#FEAF6C;--drm-pumpkin-light:#FFDCBE;
- --drm-bell-pepper:#648C1C;--drm-bell-pepper-medium:#92AC63;--drm-bell-pepper-light:#CFDAB8;
- --drm-apple:#D8292F;--drm-apple-medium:#ED7567;--drm-apple-light:#FDC4BB;
- --drm-navy:var(--drm-blueberry);--drm-water-blue:var(--drm-water);--drm-white:#fff;
+ --drm-red:var(--drm-palette-red);
+ --drm-blueberry:var(--drm-palette-blueberry);--drm-blueberry-medium:var(--drm-palette-blueberry-medium);--drm-blueberry-light:var(--drm-palette-blueberry-light);
+ --drm-water:var(--drm-palette-water);--drm-water-medium:var(--drm-palette-water-medium);--drm-water-light:var(--drm-palette-water-light);
+ --drm-banana:var(--drm-palette-banana);--drm-banana-medium:var(--drm-palette-banana-medium);--drm-banana-light:var(--drm-palette-banana-light);
+ --drm-oatmeal:var(--drm-palette-oatmeal);--drm-oatmeal-medium:var(--drm-palette-oatmeal-medium);--drm-oatmeal-light:var(--drm-palette-oatmeal-light);
+ --drm-pumpkin:var(--drm-palette-pumpkin);--drm-pumpkin-medium:var(--drm-palette-pumpkin-medium);--drm-pumpkin-light:var(--drm-palette-pumpkin-light);
+ --drm-bell-pepper:var(--drm-palette-bell-pepper);--drm-bell-pepper-medium:var(--drm-palette-bell-pepper-medium);--drm-bell-pepper-light:var(--drm-palette-bell-pepper-light);
+ --drm-apple:var(--drm-palette-apple);--drm-apple-medium:var(--drm-palette-apple-medium);--drm-apple-light:var(--drm-palette-apple-light);
+ --drm-navy:var(--drm-blueberry);--drm-water-blue:var(--drm-water);--drm-white:var(--drm-palette-white);
 }
 /* Blueberry-led strategy cards; no multicolored category coding. */
 .strategy-tab,.strategy-card,.strategy-tile{--strategy-color:var(--drm-blueberry)}
-.strategy-tab:hover,.strategy-tab[aria-selected="true"]{background:var(--drm-blueberry-medium);color:white}
+.strategy-tab:hover,.strategy-tab[aria-selected="true"]{background:var(--drm-blueberry-medium);color:var(--drm-palette-white)}
 /* Consistent high-contrast CTA behavior, respecting existing visual variants. */
 a.btn:not(.outline):not(.light):not(.white),button.btn:not(.outline):not(.light):not(.white){
- background:var(--drm-water);border-color:var(--drm-water);color:white;
+ background:var(--drm-water);border-color:var(--drm-water);color:var(--drm-palette-white);
 }
 a.btn:not(.outline):not(.light):not(.white):hover,button.btn:not(.outline):not(.light):not(.white):hover{
- background:var(--drm-blueberry);border-color:var(--drm-blueberry);color:white;
+ background:var(--drm-blueberry);border-color:var(--drm-blueberry);color:var(--drm-palette-white);
 }
 a.btn:focus-visible,button.btn:focus-visible{outline:3px solid var(--drm-banana);outline-offset:3px}
 
@@ -37,10 +39,10 @@ a.btn:focus-visible,button.btn:focus-visible{outline:3px solid var(--drm-banana)
 /* Give the homepage a softer, warmer rhythm without replacing the hero. */
 .section.fog,.intro,.chapter.tinted,.faq,.programs:not(.story){background-color:var(--drm-oatmeal-light)}
 /* Unify core strategies in Blueberry, including selected cards. */
-.continuum .tile,.continuum .tile.active{background:var(--drm-blueberry);color:white}
-.continuum .tile:hover,.continuum .tile:focus-visible{background:var(--drm-blueberry-medium);color:white}
-.strategy-tab,.strategy-tab[aria-selected="true"]{background:var(--drm-blueberry);color:white}
-.strategy-tab:hover{background:var(--drm-blueberry-medium);color:white}
+.continuum .tile,.continuum .tile.active{background:var(--drm-blueberry);color:var(--drm-palette-white)}
+.continuum .tile:hover,.continuum .tile:focus-visible{background:var(--drm-blueberry-medium);color:var(--drm-palette-white)}
+.strategy-tab,.strategy-tab[aria-selected="true"]{background:var(--drm-blueberry);color:var(--drm-palette-white)}
+.strategy-tab:hover{background:var(--drm-blueberry-medium);color:var(--drm-palette-white)}
 /* White text on dark feature blocks, Blueberry text on yellow. */
 .band[style*="background"] .eyebrow{color:inherit}
 .drm-banana-highlight{background:var(--drm-banana);color:var(--drm-blueberry)}
@@ -142,8 +144,8 @@ button[type="submit"],input[type="submit"],input[type="button"]{font-weight:400!
 body :is(.eyebrow,.kicker,.chapter-number,.section-label){font-weight:400!important;}
 
 /* Subscribe footer colors: Burgundy on homepage; Blueberry on interior pages. */
-body:not(.drm-homepage) section:is(.subscribe,.subscription-section){background-color:#202945!important;}
-body.drm-homepage section:is(.subscribe,.subscription-section){background-color:#862633!important;}
+body:not(.drm-homepage) section:is(.subscribe,.subscription-section){background-color:var(--drm-palette-blueberry)!important;}
+body.drm-homepage section:is(.subscribe,.subscription-section){background-color:var(--drm-palette-red)!important;}
 
 /* Button-like actions beyond the shared .btn classes. */
 body :is(a,button,input)[class*="button"],
@@ -190,15 +192,15 @@ body input[type="button"]{font-size:18px!important;line-height:1.3}
   a:not([class*="btn"]):not([class*="button"]):not([class*="cta"]):not([class*="nav"]):not([class*="logo"]):not([class*="tile"]):not([class*="card"]) {
   color:var(--drm-surface-link-color)!important;
 }
-.drm-links-on-water{--drm-surface-link-color:#FFFFFF}
-.drm-links-on-white,.drm-links-on-light-blue{--drm-surface-link-color:#862633}
-.drm-links-on-blueberry{--drm-surface-link-color:#FFC845}
+.drm-links-on-water{--drm-surface-link-color:var(--drm-palette-white)}
+.drm-links-on-white,.drm-links-on-light-blue{--drm-surface-link-color:var(--drm-palette-red)}
+.drm-links-on-blueberry{--drm-surface-link-color:var(--drm-palette-banana)}
 
 /* Unified interior newsletter signup — What We Do reference.
    Home page intentionally excluded. Works with legacy and current section names.
    This is presentation only; it does not imply a connected subscription service. */
 body:not(.drm-homepage) section:is(.subscribe,.subscription-section,.ce-news,.vol-newsletter,.news,.gi-signup,.ip-subscribe,.drm-stay-connected){
-  background:#202945!important;color:#fff!important;padding:58px 0 62px!important;
+  background:var(--drm-palette-blueberry)!important;color:var(--drm-palette-white)!important;padding:58px 0 62px!important;
 }
 body:not(.drm-homepage) section:is(.subscribe,.subscription-section,.ce-news,.vol-newsletter,.news,.gi-signup,.ip-subscribe,.drm-stay-connected) > :is(.container,.wrap,.wide,.ce-wide,.vol-wide,.gi-wide,.ip-wrap,.drm-stay-connected-inner){
   display:grid!important;grid-template-columns:minmax(0,1.2fr) minmax(300px,.8fr)!important;
@@ -206,15 +208,15 @@ body:not(.drm-homepage) section:is(.subscribe,.subscription-section,.ce-news,.vo
   width:min(1200px,calc(100% - 48px))!important;max-width:1200px!important;margin-inline:auto!important;
 }
 body:not(.drm-homepage) section:is(.subscribe,.subscription-section,.ce-news,.vol-newsletter,.news,.gi-signup,.ip-subscribe,.drm-stay-connected) :is(.eyebrow,.kicker,.gi-eyebrow,.ce-eyebrow,.vol-eyebrow,.ip-eyebrow,.drm-stay-connected-eyebrow){
-  color:#b5e3e9!important;letter-spacing:.13em!important;font-weight:400!important;text-transform:uppercase;
+  color:var(--drm-palette-c-b5e3e9)!important;letter-spacing:.13em!important;font-weight:400!important;text-transform:uppercase;
   margin-bottom:10px!important;
 }
 body:not(.drm-homepage) section:is(.subscribe,.subscription-section,.ce-news,.vol-newsletter,.news,.gi-signup,.ip-subscribe,.drm-stay-connected) h2{
-  color:#fff!important;font-size:clamp(29px,3.2vw,42px)!important;
+  color:var(--drm-palette-white)!important;font-size:clamp(29px,3.2vw,42px)!important;
   line-height:1.14!important;max-width:580px;margin:0 0 14px!important;
 }
 body:not(.drm-homepage) section:is(.subscribe,.subscription-section,.ce-news,.vol-newsletter,.news,.gi-signup,.ip-subscribe,.drm-stay-connected) p{
-  color:#fff!important;font-size:18px!important;line-height:1.7!important;opacity:.92;max-width:590px;margin:0!important;
+  color:var(--drm-palette-white)!important;font-size:18px!important;line-height:1.7!important;opacity:.92;max-width:590px;margin:0!important;
 }
 body:not(.drm-homepage) section:is(.subscribe,.subscription-section,.ce-news,.vol-newsletter,.news,.gi-signup,.ip-subscribe,.drm-stay-connected) form{
   display:block!important;min-width:0;
@@ -236,22 +238,22 @@ body:not(.drm-homepage) section:is(.gi-signup,.ip-subscribe,.drm-stay-connected)
   justify-self:start;grid-column:1/-1;
 }
 body:not(.drm-homepage) section:is(.subscribe,.subscription-section,.ce-news,.vol-newsletter,.news,.gi-signup,.ip-subscribe,.drm-stay-connected) label{
-  display:block!important;color:#fff!important;font-size:14px!important;font-weight:700!important;
+  display:block!important;color:var(--drm-palette-white)!important;font-size:14px!important;font-weight:700!important;
   line-height:1.5;margin:0!important;min-width:0;
 }
 body:not(.drm-homepage) section:is(.subscribe,.subscription-section,.ce-news,.vol-newsletter,.news,.gi-signup,.ip-subscribe,.drm-stay-connected) label input{
   display:block!important;box-sizing:border-box!important;width:100%!important;min-width:0!important;
-  min-height:52px!important;background:#fff!important;color:#202945!important;
-  border:1px solid #cbd5e1!important;border-radius:5px!important;padding:14px 16px!important;
+  min-height:52px!important;background:var(--drm-palette-white)!important;color:var(--drm-palette-blueberry)!important;
+  border:1px solid var(--drm-palette-c-cbd5e1)!important;border-radius:5px!important;padding:14px 16px!important;
   font:inherit!important;margin:8px 0 0!important;
 }
 body:not(.drm-homepage) section:is(.subscribe,.subscription-section,.ce-news,.vol-newsletter,.news,.gi-signup,.ip-subscribe,.drm-stay-connected) :is(button[type="submit"],button:not([type])){
-  background:#62B1BD!important;border:0!important;border-radius:0!important;color:#fff!important;
+  background:var(--drm-palette-water)!important;border:0!important;border-radius:0!important;color:var(--drm-palette-white)!important;
   min-height:50px!important;padding:13px 36px!important;font-size:18px!important;line-height:1.3!important;
   font-weight:400!important;text-transform:uppercase!important;cursor:pointer!important;margin:0!important;
 }
 body:not(.drm-homepage) section:is(.subscribe,.subscription-section,.ce-news,.vol-newsletter,.news,.gi-signup,.ip-subscribe,.drm-stay-connected) label input:focus-visible{
-  outline:3px solid #62b1bd!important;outline-offset:2px;
+  outline:3px solid var(--drm-palette-water)!important;outline-offset:2px;
 }
 @media(max-width:800px){
  body:not(.drm-homepage) section:is(.subscribe,.subscription-section,.ce-news,.vol-newsletter,.news,.gi-signup,.ip-subscribe,.drm-stay-connected){
@@ -292,10 +294,10 @@ body :is(
 }
 
 /* Legacy page markup normalized by navigation.js; the homepage keeps its own layout. */
-body:not(.drm-homepage) section.drm-stay-connected{background:#202945!important;color:#fff!important}
-body.drm-homepage section.drm-stay-connected{background:#862633!important;color:#fff!important}
-body:not(.drm-homepage) section.drm-stay-connected .drm-stay-connected-eyebrow{display:block!important;font-size:clamp(15px,1.25vw,17px)!important;line-height:1.45;color:#b5e3e9!important}
-body:not(.drm-homepage) section.drm-stay-connected :is(label input,.subscribe-field input){box-sizing:border-box;display:block;width:100%!important;min-width:0!important;min-height:52px!important;background:#fff!important;color:#202945!important;border:1px solid #cbd5e1!important;border-radius:5px!important;padding:14px 16px!important;font:inherit!important;margin:8px 0 0!important}
+body:not(.drm-homepage) section.drm-stay-connected{background:var(--drm-palette-blueberry)!important;color:var(--drm-palette-white)!important}
+body.drm-homepage section.drm-stay-connected{background:var(--drm-palette-red)!important;color:var(--drm-palette-white)!important}
+body:not(.drm-homepage) section.drm-stay-connected .drm-stay-connected-eyebrow{display:block!important;font-size:clamp(15px,1.25vw,17px)!important;line-height:1.45;color:var(--drm-palette-c-b5e3e9)!important}
+body:not(.drm-homepage) section.drm-stay-connected :is(label input,.subscribe-field input){box-sizing:border-box;display:block;width:100%!important;min-width:0!important;min-height:52px!important;background:var(--drm-palette-white)!important;color:var(--drm-palette-blueberry)!important;border:1px solid var(--drm-palette-c-cbd5e1)!important;border-radius:5px!important;padding:14px 16px!important;font:inherit!important;margin:8px 0 0!important}
 body:not(.drm-homepage) section.drm-stay-connected form.drm-stay-connected-fields{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:15px 12px!important}
 body:not(.drm-homepage) section.drm-stay-connected form.drm-stay-connected-fields > :nth-child(3){grid-column:1/-1!important}
 body:not(.drm-homepage) section.drm-stay-connected form.drm-stay-connected-fields > button{grid-column:1/-1!important;justify-self:start}
@@ -303,24 +305,24 @@ body:not(.drm-homepage) section.drm-stay-connected .drm-stay-connected-preview-n
 @media(max-width:460px){body:not(.drm-homepage) section.drm-stay-connected form.drm-stay-connected-fields{grid-template-columns:1fr!important}body:not(.drm-homepage) section.drm-stay-connected form.drm-stay-connected-fields > button{width:100%!important}}
 
 /* Outlined CTA hover/focus standard. Applies only to button variants, not carousel controls or plain links. */
-body :is(a,button,input):is(.btn.outline,.button.outline,.button.secondary,.btn-outline,.gh-button--outline,.wg-button--outline,.vol-button--outline,.ip-button--outline,.drm-support-cta:not(.drm-support-give)):is(:hover,:focus-visible){background:#62b1bd!important;border-color:#62b1bd!important;color:#fff!important}
-body .st-more button:is(:hover,:focus-visible){background:#62b1bd!important;border-color:#62b1bd!important;color:#fff!important}
+body :is(a,button,input):is(.btn.outline,.button.outline,.button.secondary,.btn-outline,.gh-button--outline,.wg-button--outline,.vol-button--outline,.ip-button--outline,.drm-support-cta:not(.drm-support-give)):is(:hover,:focus-visible){background:var(--drm-palette-water)!important;border-color:var(--drm-palette-water)!important;color:var(--drm-palette-white)!important}
+body .st-more button:is(:hover,:focus-visible){background:var(--drm-palette-water)!important;border-color:var(--drm-palette-water)!important;color:var(--drm-palette-white)!important}
 
 /* Hero Banana actions: preserve dark labels even where legacy button rules apply white text. */
-body :is(.hero,.ce-hero,.vol-hero,.g-hero,.gh-hero,.wg-hero,.pr-hero,.ca-hero,.poh-hero,.gi-hero) :is(a,button):is(.button.gold,.ce-btn--gold,.vol-button--gold,.ch-btn--gold,.g-btn.g-gold,.wg-button--gold,.pr-btn--gold,.gi-button--yellow,.btn.ca-gold,.btn.poh-gold):not(:hover):not(:focus-visible){color:#202945!important}
+body :is(.hero,.ce-hero,.vol-hero,.g-hero,.gh-hero,.wg-hero,.pr-hero,.ca-hero,.poh-hero,.gi-hero) :is(a,button):is(.button.gold,.ce-btn--gold,.vol-button--gold,.ch-btn--gold,.g-btn.g-gold,.wg-button--gold,.pr-btn--gold,.gi-button--yellow,.btn.ca-gold,.btn.poh-gold):not(:hover):not(:focus-visible){color:var(--drm-palette-blueberry)!important}
 
 /* Mandatory jagged top divider for every newsletter / Stay Connected block.
    Reuse the shared mountain silhouette; retain the homepage's Burgundy color. */
-body section:is(.subscribe,.subscription-section,.ce-news,.vol-newsletter,.news,.gi-signup,.ip-subscribe,.drm-stay-connected,.wg-subscribe,.ch-subscribe,.ca-subscribe){position:relative;overflow:visible;--drm-subscribe-divider:#202945}
-body.drm-homepage section:is(.subscribe,.subscription-section,.ce-news,.vol-newsletter,.news,.gi-signup,.ip-subscribe,.drm-stay-connected,.wg-subscribe,.ch-subscribe,.ca-subscribe){--drm-subscribe-divider:#862633}
+body section:is(.subscribe,.subscription-section,.ce-news,.vol-newsletter,.news,.gi-signup,.ip-subscribe,.drm-stay-connected,.wg-subscribe,.ch-subscribe,.ca-subscribe){position:relative;overflow:visible;--drm-subscribe-divider:var(--drm-palette-blueberry)}
+body.drm-homepage section:is(.subscribe,.subscription-section,.ce-news,.vol-newsletter,.news,.gi-signup,.ip-subscribe,.drm-stay-connected,.wg-subscribe,.ch-subscribe,.ca-subscribe){--drm-subscribe-divider:var(--drm-palette-red)}
 body section:is(.subscribe,.subscription-section,.ce-news,.vol-newsletter,.news,.gi-signup,.ip-subscribe,.drm-stay-connected,.wg-subscribe,.ch-subscribe,.ca-subscribe)::before{
  content:""!important;display:block!important;position:absolute!important;left:0;right:0;top:-25px!important;bottom:auto;width:100%;height:26px!important;background:var(--drm-subscribe-divider)!important;border:0!important;border-radius:0!important;transform:none!important;pointer-events:none;z-index:1;
  clip-path:polygon(0 75%,12% 33%,23% 68%,38% 0,51% 65%,65% 19%,78% 63%,90% 26%,100% 75%,100% 100%,0 100%)!important;
 }
 @media(max-width:700px){body section:is(.subscribe,.subscription-section,.ce-news,.vol-newsletter,.news,.gi-signup,.ip-subscribe,.drm-stay-connected,.wg-subscribe,.ch-subscribe,.ca-subscribe)::before{top:-15px!important;height:16px!important}}
 
-</style><style>:root{--blueberry:#202945;--water:#62B1BD;--red:#862633;--oatmeal:#F3F1EF}*{box-sizing:border-box}body{margin:0;color:var(--blueberry);font:17px/1.65 Arial,sans-serif}a{color:inherit}.wrap{max-width:1170px;width:calc(100% - 42px);margin:auto}.wide{max-width:1280px;width:calc(100% - 42px);margin:auto}header{background:white;border-bottom:1px solid #ddd}header .wide{display:flex;gap:21px;align-items:center;flex-wrap:wrap;padding:18px 0}header a{text-decoration:none;font-weight:800}header nav{display:flex;gap:19px;flex-wrap:wrap;font-size:14px}.brand{margin-right:auto}.donate{padding:10px 17px;background:var(--red);color:white}.hero{background:var(--blueberry);color:white;padding:95px 0 105px}.eyebrow{font-size:15px;letter-spacing:.13em;text-transform:uppercase;color:#b7e5e9;font-weight:800}.hero h1{max-width:940px;font-size:clamp(42px,6vw,76px);line-height:1.06;letter-spacing:-.04em;margin:14px 0 24px}.hero p{font-size:21px;max-width:820px}.btn{display:inline-block;background:var(--water);color:white;padding:13px 22px;text-decoration:none;font-weight:800}.section{padding:76px 0}.section h2{font-size:clamp(31px,4vw,48px);line-height:1.16}.context{background:var(--oatmeal);padding:30px;border-left:4px solid var(--red)}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:34px 0}.tile{background:var(--oatmeal);border-top:4px solid var(--water);padding:25px;text-decoration:none;font-weight:bold;min-height:110px}.tile:hover{text-decoration:underline}.subscribe{background:var(--blueberry);color:white;padding:56px 0}.subgrid{display:grid;grid-template-columns:1fr 1fr;gap:45px}.subgrid h2{font-size:40px;line-height:1.15}.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}.fields label{font-size:14px;font-weight:700}.fields label:last-child{grid-column:1/-1}.fields input{width:100%;padding:13px;display:block;border:1px solid #ccd;font:inherit}.subscribe button{background:var(--water);border:0;color:white;padding:13px 34px;margin-top:14px;font-weight:bold;cursor:pointer}footer{background:var(--oatmeal);padding:35px 0}footer .wrap{display:flex;gap:20px;justify-content:space-between;flex-wrap:wrap;font-size:14px}@media(max-width:700px){.grid,.subgrid,.fields{grid-template-columns:1fr}.fields label:last-child{grid-column:auto}.hero{padding:62px 0}header nav{order:3}}</style><style>/* Shared 2026 Core Strategies icon treatment. Artwork is an image; strategy name remains selectable HTML text. */
-.core-icon-frame{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;width:88px;height:88px;padding:12px;background:#202945;border-radius:12px;vertical-align:middle}
+</style><style>:root{--blueberry:var(--drm-palette-blueberry);--water:var(--drm-palette-water);--red:var(--drm-palette-red);--oatmeal:var(--drm-palette-oatmeal-light)}*{box-sizing:border-box}body{margin:0;color:var(--blueberry);font:17px/1.65 Arial,sans-serif}a{color:inherit}.wrap{max-width:1170px;width:calc(100% - 42px);margin:auto}.wide{max-width:1280px;width:calc(100% - 42px);margin:auto}header{background:var(--drm-palette-white);border-bottom:1px solid var(--drm-palette-c-dddddd)}header .wide{display:flex;gap:21px;align-items:center;flex-wrap:wrap;padding:18px 0}header a{text-decoration:none;font-weight:800}header nav{display:flex;gap:19px;flex-wrap:wrap;font-size:14px}.brand{margin-right:auto}.donate{padding:10px 17px;background:var(--red);color:var(--drm-palette-white)}.hero{background:var(--blueberry);color:var(--drm-palette-white);padding:95px 0 105px}.eyebrow{font-size:15px;letter-spacing:.13em;text-transform:uppercase;color:var(--drm-palette-c-b7e5e9);font-weight:800}.hero h1{max-width:940px;font-size:clamp(42px,6vw,76px);line-height:1.06;letter-spacing:-.04em;margin:14px 0 24px}.hero p{font-size:21px;max-width:820px}.btn{display:inline-block;background:var(--water);color:var(--drm-palette-white);padding:13px 22px;text-decoration:none;font-weight:800}.section{padding:76px 0}.section h2{font-size:clamp(31px,4vw,48px);line-height:1.16}.context{background:var(--oatmeal);padding:30px;border-left:4px solid var(--red)}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:34px 0}.tile{background:var(--oatmeal);border-top:4px solid var(--water);padding:25px;text-decoration:none;font-weight:bold;min-height:110px}.tile:hover{text-decoration:underline}.subscribe{background:var(--blueberry);color:var(--drm-palette-white);padding:56px 0}.subgrid{display:grid;grid-template-columns:1fr 1fr;gap:45px}.subgrid h2{font-size:40px;line-height:1.15}.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}.fields label{font-size:14px;font-weight:700}.fields label:last-child{grid-column:1/-1}.fields input{width:100%;padding:13px;display:block;border:1px solid var(--drm-palette-c-ccccdd);font:inherit}.subscribe button{background:var(--water);border:0;color:var(--drm-palette-white);padding:13px 34px;margin-top:14px;font-weight:bold;cursor:pointer}footer{background:var(--oatmeal);padding:35px 0}footer .wrap{display:flex;gap:20px;justify-content:space-between;flex-wrap:wrap;font-size:14px}@media(max-width:700px){.grid,.subgrid,.fields{grid-template-columns:1fr}.fields label:last-child{grid-column:auto}.hero{padding:62px 0}header nav{order:3}}</style><style>/* Shared 2026 Core Strategies icon treatment. Artwork is an image; strategy name remains selectable HTML text. */
+.core-icon-frame{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;width:88px;height:88px;padding:12px;background:var(--drm-palette-blueberry);border-radius:12px;vertical-align:middle}
 .core-strategy-icon{display:block;width:100%;height:100%;object-fit:contain}
 @media(max-width:650px){.core-icon-frame{width:72px;height:72px;padding:10px}}
 </style><style>.grid .tile{display:flex;align-items:center;gap:13px}.grid .tile .core-icon-frame{width:62px;height:62px;padding:8px}.grid .tile strong{font-size:inherit}</style></head><body><header><div class="wide"><a class="brand" href="../index.html">DENVER RESCUE MISSION</a><nav aria-label="Main navigation"><a href="../what-we-do.html">What We Do</a><a href="../who-we-are.html">Who We Are</a><a href="../get-involved.html">Get Involved</a><a href="../ways-to-give.html">Ways to Give</a><a href="../get-help.html">Get Help</a></nav><a class="donate" href="https://denverrescuemission.org/ways-to-give/">Donate Now</a></div></header><main><section class="hero"><div class="wrap"><div class="eyebrow">what we do / Design concept</div><h1>Different needs. One connected response.</h1><p>Prevention, Dignity, Recovery, Readiness and Housing are interconnected strategies—not a required sequence that every person follows.</p><a class="btn" href="#explore">Explore this page ↓</a></div></section><section class="section" id="explore"><div class="wrap"><h2>How We Help</h2><p style="font-size:21px;max-width:830px">Prevention, Dignity, Recovery, Readiness and Housing are interconnected strategies—not a required sequence that every person follows.</p><div class="context"><strong>Connected approach:</strong> Prevention, Dignity, Recovery, Readiness and Housing describe overlapping strategies that help guide the Mission's work. Individual programs, service opportunities and giving choices may support more than one strategy. This prototype is subject to content and operational review.</div><h2>Explore related pages</h2><div class="grid"><a class="tile" href="../strategies/prevention.html"><span class="core-icon-frame"><img class="core-strategy-icon" src="../assets/core-strategy-icons/2611_DRM_5-Strategies_white_0004_Vector-Smart-Object.png" alt="" width="160" height="160" loading="lazy"></span><strong>Prevention</strong> <span aria-hidden="true">→</span></a><a class="tile" href="../strategies/dignity.html"><span class="core-icon-frame"><img class="core-strategy-icon" src="../assets/core-strategy-icons/2611_DRM_5-Strategies_white_0003_Vector-Smart-Object.png" alt="" width="160" height="160" loading="lazy"></span><strong>Dignity</strong> <span aria-hidden="true">→</span></a><a class="tile" href="../strategies/recovery.html"><span class="core-icon-frame"><img class="core-strategy-icon" src="../assets/core-strategy-icons/2611_DRM_5-Strategies_white_0002_Vector-Smart-Object.png" alt="" width="160" height="160" loading="lazy"></span><strong>Recovery</strong> <span aria-hidden="true">→</span></a><a class="tile" href="../strategies/readiness.html"><span class="core-icon-frame"><img class="core-strategy-icon" src="../assets/core-strategy-icons/2611_DRM_5-Strategies_white_0001_Vector-Smart-Object.png" alt="" width="160" height="160" loading="lazy"></span><strong>Readiness</strong> <span aria-hidden="true">→</span></a><a class="tile" href="../strategies/housing.html"><span class="core-icon-frame"><img class="core-strategy-icon" src="../assets/core-strategy-icons/2611_DRM_5-Strategies_white_0000_Vector-Smart-Object.png" alt="" width="160" height="160" loading="lazy"></span><strong>Housing</strong> <span aria-hidden="true">→</span></a></div><a class="btn" href="https://denverrescuemission.org/">Visit current Mission website ↗</a></div></section><section class="subscribe"><div class="wrap subgrid"><div><div class="eyebrow">News & Stories</div><h2>Stay connected.</h2><p>Together, we can end homelessness, one life at a time. Sign up for emails from Denver Rescue Mission to receive our newsletter, stories of changed lives, and updates from across our community.</p></div><form onsubmit="event.preventDefault()"><div class="fields"><label>First Name<input name="first_name" autocomplete="given-name" required></label><label>Last Name<input name="last_name" autocomplete="family-name" required></label><label>Email<input type="email" name="email" autocomplete="email" required></label></div><button>Subscribe</button></form></div></section></main><footer><div class="wrap"><span>Denver Rescue Mission — design concept, not an active service or donation page</span><a href="../website-design-standards.html">Website Design Standards</a><a href="../index.html">Home</a></div></footer><script src="../assets/navigation.js" defer></script></body></html>
