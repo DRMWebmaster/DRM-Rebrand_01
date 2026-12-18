@@ -126,7 +126,7 @@ shadow.innerHTML='<style>'+
  '<label class="label" for="hex">Selected color</label><div class="pair"><input type="color" id="picker" aria-label="Custom color picker"><input class="field" type="text" id="hex" maxlength="7" placeholder="#202945" aria-label="Hex color"></div><p class="muted" id="current"></p>'+
  '<div class="label">DRM brand palette</div><div class="palette" id="palette"></div>'+
  '<div class="actions"><button type="button" id="resetOne">Reset selection</button><button type="button" id="resetAll">Reset all</button></div><div class="actions"><button type="button" id="export">Copy CSS</button><button type="button" id="download-css">Download CSS</button></div><textarea class="output" id="output" aria-label="Exported CSS" readonly hidden></textarea>'+
- '<p class="status" id="status" role="status" aria-live="polite"></p><div class="foot">Element settings override global color replacements. Images, logos, the image-based footer and external embeds cannot be recolored. Hero Background also recolors the photo gradients. Button borders apply to existing borders; no border width is added.</div></section>';
+ '<p class="status" id="status" role="status" aria-live="polite"></p><div class="foot">Element settings override global color replacements. Images, logos, the image-based footer and external embeds cannot be recolored. Hero Background also recolors the photo gradients. Selecting a border color also makes borderless Primary and Secondary buttons display a border.</div></section>';
 document.body.appendChild(host);
 const q=s=>shadow.querySelector(s),mode=q("#mode"),target=q("#target"),hex=q("#hex"),picker=q("#picker"),panel=q(".panel"),tab=q(".tab");
 const palette=q("#palette");
@@ -202,6 +202,7 @@ function mark(){
   const cls=String(el.className||"");
   if(!/(?:btn|button|cta|primary-link|subscribe-submit|submit)/i.test(cls)&&!el.matches("button[type=submit],input[type=submit]"))return;
   const cs=getComputedStyle(el),bg=parseColor(cs.backgroundColor),border=parseColor(cs.borderTopColor);
+  if(parseFloat(cs.borderTopWidth)===0||cs.borderTopStyle==="none")el.setAttribute("data-drm-lab-borderless","");
   const outline=/outline|ghost/i.test(cls)||((!solid(bg)||(bg[2]!==undefined&&Number(bg[2])<.15))&&parseFloat(cs.borderTopWidth)>0&&border);
   if(outline){el.setAttribute("data-drm-lab-button",isDark(visibleColor(el.parentElement))||el.closest(hero)?"outline-dark":"outline-light");return}
   if(!solid(bg))return;
@@ -225,6 +226,10 @@ function roleCSS(){
  for(const [k,value] of Object.entries(state.roles)){
   const [,selector,prop]=roles[k];
   out.push(splitSelectors(selector).map(s=>"html body :is(#drm-lab-unused,"+s+"):is(#drm-lab-unused,*)").join(",\n")+" { "+prop+": "+value+" !important; }");
+  if(/^(primary|secondary|outline-light|outline-dark)-border$/.test(k)||k==="donate-border"){
+   const sel=k==="donate-border"?".drm-nav-donate":'[data-drm-lab-button="'+k.slice(0,-7)+'"]';
+   out.push("html body :is(#drm-lab-unused,"+sel+'[data-drm-lab-borderless]):is(#drm-lab-unused,*) { border-style:solid !important; border-width:2px !important; }');
+  }
   if(k==="subscribe")out.push(splitSelectors(subscribe).map(s=>"html body "+s+"::before").join(",\n")+" { background-color: "+value+" !important; }");
   if(k==="section"||k==="section-dark")out.push('html body '+blockSel(k==="section"?"light":"dark")+' { --drm-shape-color: '+value+' !important; }');
  }
@@ -262,7 +267,24 @@ function heroPaintCSS(){
  }
  return out.join("\n");
 }
-function dividerCSS(){
+function getDividerSources(){
+ const pairs=[];
+ const sections=[...document.querySelectorAll("main section")].filter(el=>!el.parentElement.closest("section")&&el.getClientRects().length>0);
+ for(let i=0;i<sections.length;i++){
+  const el=sections[i];
+  if(el.matches(hero+","+subscribe+",.drm-shaped-section"))continue;
+  for(const pseudo of ["::before","::after"]){
+   const cs=getComputedStyle(el,pseudo);
+   if(cs.content==="none"||cs.content==="normal"||cs.position!=="absolute"||cs.clipPath==="none"||cs.backgroundImage!=="none")continue;
+   const p=parseColor(cs.backgroundColor);if(!solid(p))continue;
+   const candidates=[el,sections[i-1],sections[i+1]].filter(Boolean);
+   const source=candidates.find(x=>{const c=parseColor(getComputedStyle(x).backgroundColor);return solid(c)&&c[0]===p[0]});
+   if(source)pairs.push({el,pseudo,source});
+  }
+ }
+ return pairs;
+}
+function dividerCSS(pairs){
  const out=[];
  if(!Object.keys(state.roles).length&&!Object.keys(state.palette).length)return "";
  for(const el of document.querySelectorAll(".drm-shaped-section,"+subscribe)){
@@ -271,14 +293,24 @@ function dividerCSS(){
   out.push(paintSelector(el)+" { --drm-shape-color: "+bg+" !important; --drm-subscribe-divider: "+bg+" !important; }");
   out.push(paintSelector(el)+"::before { background-color: "+bg+" !important; border: 0 !important; }");
  }
+ for(const {el,pseudo,source} of pairs){
+  const bg=getComputedStyle(source).backgroundColor;
+  if(solid(parseColor(bg)))out.push(paintSelector(el)+pseudo+" { background-color:"+bg+" !important; border:0 !important; }");
+ }
+ for(const el of document.querySelectorAll("main .drm-jagged-divider")){
+  const section=el.closest("section");if(!section)continue;
+  const bg=getComputedStyle(section).backgroundColor;
+  if(solid(parseColor(bg)))out.push(paintSelector(el)+" { color:"+bg+" !important; }");
+ }
  return out.join("\n");
 }
 function apply(){
  if(roleSheet.textContent)roleSheet.textContent="";
  mark();applyPalette();
+ const pairs=getDividerSources();
  const paint=heroPaintCSS(),base=roleCSS();
  roleSheet.textContent=base+"\n"+paint;
- const dividers=dividerCSS();
+ const dividers=dividerCSS(pairs);
  if(dividers)roleSheet.textContent+="\n"+dividers;
 }
 function defaultsForRole(k){
