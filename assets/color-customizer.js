@@ -77,8 +77,37 @@ try{
  for(const [k,v] of Object.entries(s.palette||{}))if(valid(k)&&valid(v))state.palette[normalize(k)]=normalize(v);
  for(const [k,v] of Object.entries(s.roles||{}))if(Object.hasOwn(roles,k)&&valid(v))state.roles[k]=normalize(v);
 }catch(e){}
-let storageOK=true;
-function save(){try{localStorage.setItem(key,JSON.stringify(state));storageOK=true}catch(e){storageOK=false}}
+const styleKey=key+"-named-styles";
+const empty=()=>({palette:{},roles:{}});
+const clone=v=>JSON.parse(JSON.stringify(v));
+function clean(v){
+ const next=empty();
+ for(const [k,c] of Object.entries(v?.palette||{}))if(valid(k)&&valid(c))next.palette[normalize(k)]=normalize(c);
+ for(const [k,c] of Object.entries(v?.roles||{}))if(Object.hasOwn(roles,k)&&valid(c))next.roles[k]=normalize(c);
+ return next;
+}
+let styles=[],active="draft",draft=clone(state),storageOK=true;
+function loadStyles(){
+ try{
+  const stored=JSON.parse(localStorage.getItem(styleKey)||"null");
+  if(!stored)return;
+  styles=Array.isArray(stored.styles)?stored.styles.filter(x=>typeof x?.name==="string"&&x.name.trim()).map(x=>({name:x.name.slice(0,80),state:clean(x.state)})):[];
+  draft=clean(stored.draft||state);
+  active=stored.active==="original"||stored.active==="draft"||styles.some(x=>"style:"+x.name===stored.active)?stored.active:"draft";
+ }catch(e){}
+}
+loadStyles();
+if(active==="original")state=empty();
+else if(active!=="draft")state=clone(styles.find(x=>"style:"+x.name===active).state);
+function persist(){
+ try{localStorage.setItem(key,JSON.stringify(state));localStorage.setItem(styleKey,JSON.stringify({active,styles,draft}));storageOK=true}catch(e){storageOK=false}
+}
+function save(){
+ if(active==="original")active="draft";
+ if(active==="draft")draft=clone(state);
+ else {const selected=styles.find(x=>"style:"+x.name===active);if(selected)selected.state=clone(state)}
+ persist();
+}
 const host=document.createElement("div");
 host.id="drm-color-lab";
 host.style.cssText="all:initial;position:fixed;right:0;top:50%;transform:translateY(-50%);z-index:2147483000;display:block;";
@@ -91,11 +120,12 @@ shadow.innerHTML='<style>'+
  '</style><button class="tab" type="button" aria-expanded="false" aria-controls="color-panel">COLOR CUSTOMIZER</button>'+
  '<section class="panel" id="color-panel" aria-label="DRM color customizer" hidden><div class="head"><div class="title">Color Customizer</div><button class="close" type="button" aria-label="Close color customizer">×</button></div>'+
  '<p class="muted">Try a new color scheme across the demo site. Your changes stay in this browser.</p>'+
+ '<label class="label" for="style-list">Compare color styles</label><select class="field" id="style-list"></select><label class="label" for="style-name">Style name</label><input class="field" type="text" id="style-name" maxlength="80" placeholder="e.g. Maroon and Banana"><div class="actions" style="margin-top:6px"><button type="button" id="save-style">Save as style</button><button type="button" id="delete-style">Delete style</button></div><p class="muted">Changes to a named style save automatically. Choose Original to compare against the current website.</p>'+
  '<label class="label" for="mode">Customize</label><select class="field" id="mode"><option value="roles">Website element</option><option value="palette">Replace a color sitewide</option></select>'+
  '<label class="label" for="target">Website element</label><select class="field" id="target"></select>'+
  '<label class="label" for="hex">Selected color</label><div class="pair"><input type="color" id="picker" aria-label="Custom color picker"><input class="field" type="text" id="hex" maxlength="7" placeholder="#202945" aria-label="Hex color"></div><p class="muted" id="current"></p>'+
  '<div class="label">DRM brand palette</div><div class="palette" id="palette"></div>'+
- '<div class="actions"><button type="button" id="resetOne">Reset selection</button><button type="button" id="resetAll">Reset all</button></div><button type="button" class="export" id="export">Copy / export CSS</button><textarea class="output" id="output" aria-label="Exported CSS" readonly hidden></textarea>'+
+ '<div class="actions"><button type="button" id="resetOne">Reset selection</button><button type="button" id="resetAll">Reset all</button></div><div class="actions"><button type="button" id="export">Copy CSS</button><button type="button" id="download-css">Download CSS</button></div><textarea class="output" id="output" aria-label="Exported CSS" readonly hidden></textarea>'+
  '<p class="status" id="status" role="status" aria-live="polite"></p><div class="foot">Element settings override global color replacements. Images, logos, the image-based footer and external embeds cannot be recolored. Hero Background also recolors the photo gradients. Button borders apply to existing borders; no border width is added.</div></section>';
 document.body.appendChild(host);
 const q=s=>shadow.querySelector(s),mode=q("#mode"),target=q("#target"),hex=q("#hex"),picker=q("#picker"),panel=q(".panel"),tab=q(".tab");
@@ -207,7 +237,7 @@ function paintSelector(el){
 }
 function recolorGradient(value,color){
  const rgb=[1,3,5].map(i=>parseInt(color.slice(i,i+2),16)).join(", ");
- return value.replace(/url\((?:"[^"]*"|'[^']*'|[^)])*\)|"[^"]*"|'[^']*"|#[0-9a-f]{3,8}(?![0-9a-f\w-])|rgba?\([^()]*\)/gi,token=>{
+ return value.replace(/url\((?:"[^"]*"|'[^']*'|[^)])*\)|"[^"]*"|'[^']*'|#[0-9a-f]{3,8}(?![0-9a-f\w-])|rgba?\([^()]*\)/gi,token=>{
   const p=parseColor(token);if(!p)return token;
   if(p[1])return color+p[1];
   if(p[2]!==undefined)return "rgba("+rgb+", "+p[2]+")";
@@ -256,6 +286,36 @@ function defaultsForRole(k){
  if(!el)return "";
  const parsed=parseColor(getComputedStyle(el).getPropertyValue(prop));return parsed&&parsed[2]!=="0"?parsed[0]:"";
 }
+const styleList=q("#style-list"),styleName=q("#style-name");
+function styleLabel(){return active==="original"?"Original website":active==="draft"?"Working draft":active.slice(6)}
+function refreshStyles(){
+ const options=[["original","Original website"],["draft","Working draft"],...styles.map(x=>["style:"+x.name,x.name])];
+ styleList.replaceChildren();
+ for(const [value,label] of options){const opt=document.createElement("option");opt.value=value;opt.textContent=label;styleList.append(opt)}
+ styleList.value=active;q("#delete-style").disabled=!active.startsWith("style:");
+}
+function switchStyle(value){
+ if(active==="draft")draft=clone(state);
+ active=value;
+ state=value==="original"?empty():value==="draft"?clone(draft):clone(styles.find(x=>"style:"+x.name===value)?.state||empty());
+ styleName.value=active.startsWith("style:")?active.slice(6):"";
+ persist();apply();refreshStyles();sync();
+}
+styleList.addEventListener("change",()=>switchStyle(styleList.value));
+q("#save-style").addEventListener("click",()=>{
+ const name=styleName.value.trim();
+ if(!name){q("#status").textContent="Enter a style name first.";styleName.focus();return}
+ const existing=styles.find(x=>x.name.toLowerCase()===name.toLowerCase());
+ if(existing&&"style:"+existing.name!==active&&!window.confirm("Replace saved style '"+existing.name+"'?"))return;
+ if(active==="draft")draft=clone(state);
+ if(existing){existing.state=clone(state);active="style:"+existing.name}
+ else{styles.push({name,state:clone(state)});active="style:"+name}
+ persist();refreshStyles();sync();q("#status").textContent="Saved "+styleLabel()+".";
+});
+q("#delete-style").addEventListener("click",()=>{
+ if(!active.startsWith("style:")||!window.confirm("Delete '"+styleLabel()+"'?"))return;
+ styles=styles.filter(x=>"style:"+x.name!==active);switchStyle("draft");
+});
 function selected(){return mode.value==="roles"?state.roles[target.value]:state.palette[target.value]}
 function sync(){
  const custom=selected(),original=mode.value==="roles"?defaultsForRole(target.value):target.value,c=custom||original||"#202945";
@@ -263,7 +323,7 @@ function sync(){
  q("#current").textContent=custom?"Customized for this browser.":mode.value==="roles"?(original?"Current page color; default varies by page.":"No matching visible element on this page; settings still apply on other pages."):"Original color; no replacement selected.";
  palette.querySelectorAll("[data-color]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.color===c)));
  const n=Object.keys(state.palette).length+Object.keys(state.roles).length;
- q("#status").textContent=n+" active customization"+(n===1?"":"s")+". "+(storageOK?"Saved locally when changed.":"Browser storage unavailable; changes may not persist.");
+ refreshStyles();q("#status").textContent=styleLabel()+" · "+n+" active customization"+(n===1?"":"s")+". "+(storageOK?"Saved in this browser.":"Browser storage unavailable; changes may not persist.");
  if(!q("#output").hidden)q("#output").value=exportCSS();
 }
 function rebuild(){
@@ -279,11 +339,25 @@ function choose(value){
  save();apply();sync();
 }
 function exportCSS(){
- const entries=Object.entries(state.palette);
- return "/* DRM color preview — palette mappings are applied by color-customizer.js. */\n"+
- (entries.length?":root {\n"+entries.map(([from,to])=>"  --drm-preview-"+from.slice(1).toLowerCase()+": "+to+"; /* replaces "+from+" */").join("\n")+"\n}\n\n":"")+
- "/* Element overrides (use with the demo site's color-customizer.js). */\n"+roleCSS();
+ const metadata={format:"DRM color customizer",version:2,name:styleLabel(),palette:state.palette,roles:state.roles};
+ const safeJSON=JSON.stringify(metadata,null,2).replace(/\*\//g,"*\\/");
+ const vars=Object.entries(state.roles).map(([k,v])=>"  --drm-style-"+k+": "+v+";");
+ const mappings=Object.entries(state.palette).map(([from,to])=>"  --drm-replace-"+from.slice(1).toLowerCase()+": "+to+"; /* original "+from+" */");
+ return "/* DRM STYLE EXPORT — upload this complete CSS file for implementation.\n"+
+ "DRM_STYLE_METADATA_BEGIN\n"+safeJSON+"\nDRM_STYLE_METADATA_END\n"+
+ "Palette replacements and element overrides below describe the complete selected style.\n"+
+ "The demo customizer supplies semantic selector attributes and page-specific hero/divider rules.\n"+
+ "When integrating into main CSS, translate these assignments to the shared brand/component variables.\n*/\n"+
+ ":root {\n"+[...vars,...mappings].join("\n")+"\n}\n\n"+
+ "/* Element override rules */\n"+roleCSS()+"\n";
 }
+q("#download-css").addEventListener("click",()=>{
+ const blob=new Blob([exportCSS()],{type:"text/css;charset=utf-8"});
+ const url=URL.createObjectURL(blob),a=document.createElement("a");
+ a.href=url;a.download="drm-style-"+(styleLabel().toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")||"custom")+".css";
+ document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+ q("#status").textContent="CSS export prepared.";
+});
 mode.addEventListener("change",rebuild);target.addEventListener("change",sync);
 picker.addEventListener("input",()=>choose(picker.value));
 hex.addEventListener("change",()=>{let v=hex.value.trim();if(/^[0-9a-f]{6}$/i.test(v))v="#"+v;if(valid(v))choose(v);else sync()});
@@ -302,7 +376,12 @@ observer.observe(document.body,{childList:true,subtree:true});
 document.addEventListener("load",e=>{if(e.target?.tagName==="LINK"&&e.target.rel==="stylesheet")schedule()},true);
 window.addEventListener("load",schedule,{once:true});
 window.addEventListener("resize",schedule);
-window.addEventListener("storage",e=>{if(e.key!==key)return;try{const s=JSON.parse(e.newValue||"{}"),next={palette:{},roles:{}};for(const [k,v] of Object.entries(s.palette||{}))if(valid(k)&&valid(v))next.palette[normalize(k)]=normalize(v);for(const [k,v] of Object.entries(s.roles||{}))if(Object.hasOwn(roles,k)&&valid(v))next.roles[k]=normalize(v);state=next;apply();sync()}catch(err){}});
-apply();rebuild();
+window.addEventListener("storage",e=>{
+ if(e.key!==styleKey)return;
+ loadStyles();
+ state=active==="original"?empty():active==="draft"?clone(draft):clone(styles.find(x=>"style:"+x.name===active)?.state||empty());
+ apply();sync();
+});
+apply();rebuild();styleName.value=active.startsWith("style:")?active.slice(6):"";
 if(["true","1"].includes(new URLSearchParams(location.search).get("color-editor")))open(true);
 })();
