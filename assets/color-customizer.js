@@ -7,8 +7,7 @@ const colors=[
  ["Pumpkin","#F68A32","#FEAF6C","#FFDCBE"],["Banana","#FFC845","#F8D378","#FCE9C1"],
  ["Bell Pepper","#648C1C","#92AC63","#CFDAB8"],["Water","#62B1BD","#94C5CC","#CCE1E4"],
  ["Blueberry","#202945","#535A6D","#A5A5B1"],["Apple","#D8292F","#ED7567","#FDC4BB"],
- ["Oatmeal","#D7D2CB","#E3DFDA","#F3F1EF"],["White (utility)","#FFFFFF"],
- ["Redesign green","#EDF4F1","#E3EAE5"]
+ ["Oatmeal","#D7D2CB","#E3DFDA","#F3F1EF"],["White (utility)","#FFFFFF"]
 ];
 const hero='main section[class*="hero"],main [class*="hero"]:is(section,header),main > .hero,section.drm-home-new-hero';
 const subscribe='.subscription-section,.subscribe,.ce-news,.vol-newsletter,.news,.gi-signup,.ip-subscribe,.drm-stay-connected,.wg-subscribe,.ch-subscribe,.ca-subscribe';
