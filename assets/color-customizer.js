@@ -125,7 +125,7 @@ shadow.innerHTML='<style>'+
  '<label class="label" for="target">Website element</label><select class="field" id="target"></select>'+
  '<label class="label" for="hex">Selected color</label><div class="pair"><input type="color" id="picker" aria-label="Custom color picker"><input class="field" type="text" id="hex" maxlength="7" placeholder="#202945" aria-label="Hex color"></div><p class="muted" id="current"></p>'+
  '<div class="label">DRM brand palette</div><div class="palette" id="palette"></div>'+
- '<div class="actions"><button type="button" id="resetOne">Reset selection</button><button type="button" id="resetAll">Reset all</button></div><div class="actions"><button type="button" id="export">Copy CSS</button><button type="button" id="download-css">Download CSS</button></div><textarea class="output" id="output" aria-label="Exported CSS" readonly hidden></textarea>'+
+ '<div class="actions"><button type="button" id="resetOne">Reset selection</button><button type="button" id="resetAll">Reset all</button></div><div class="actions"><button type="button" id="export">Copy CSS</button><button type="button" id="download-css">Download CSS</button></div><button type="button" class="export" id="import-style">Import Style (.css)</button><input type="file" id="import-file" accept=".css,text/css" hidden><p class="muted" id="import-status" role="status" aria-live="polite" hidden></p><textarea class="output" id="output" aria-label="Exported CSS" readonly hidden></textarea>'+
  '<p class="status" id="status" role="status" aria-live="polite"></p><div class="foot">Element settings override global color replacements. Images, logos, the image-based footer and external embeds cannot be recolored. Hero Background also recolors the photo gradients. Selecting a border color also makes borderless Primary and Secondary buttons display a border.</div></section>';
 document.body.appendChild(host);
 const q=s=>shadow.querySelector(s),mode=q("#mode"),target=q("#target"),hex=q("#hex"),picker=q("#picker"),panel=q(".panel"),tab=q(".tab");
@@ -347,6 +347,60 @@ q("#save-style").addEventListener("click",()=>{
 q("#delete-style").addEventListener("click",()=>{
  if(!active.startsWith("style:")||!window.confirm("Delete '"+styleLabel()+"'?"))return;
  styles=styles.filter(x=>"style:"+x.name!==active);switchStyle("draft");
+});
+/* Read only the validated style metadata. Never attach imported CSS to the document. */
+function parseStyleExport(contents){
+ const match=contents.match(/\/\*\s*DRM STYLE EXPORT[^\r\n]*\r?\nDRM_STYLE_METADATA_BEGIN\r?\n([\s\S]*?)\r?\nDRM_STYLE_METADATA_END(?=\r?\n)/);
+ if(!match||match[1].includes("*/"))throw Error("This is not a DRM color style export. Use Download CSS in the customizer.");
+ let data;
+ try{data=JSON.parse(match[1])}catch(e){throw Error("The style metadata is damaged or incomplete.")}
+ if(!data||data.format!=="DRM color customizer"||data.version!==2)throw Error("This style export format is not supported.");
+ const name=typeof data.name==="string"?data.name.replace(/[\u0000-\u001F\u007F]/g,"").trim().slice(0,80):"";
+ if(!name)throw Error("The exported style is missing its name.");
+ const plain=v=>v!==null&&typeof v==="object"&&!Array.isArray(v);
+ if(!plain(data.palette)||!plain(data.roles))throw Error("The exported color settings are incomplete.");
+ const state={palette:{},roles:{}};
+ const ignored=[];
+ for(const [k,v] of Object.entries(data.palette)){
+  if(!valid(k)||!valid(v))throw Error("The export contains an invalid palette color.");
+  state.palette[normalize(k)]=normalize(v);
+ }
+ for(const [k,v] of Object.entries(data.roles)){
+  if(!valid(v))throw Error("The export contains an invalid element color.");
+  if(!Object.hasOwn(roles,k)){ignored.push(k);continue}
+  state.roles[k]=normalize(v);
+ }
+ return {name,state,ignored};
+}
+function uniqueImportedName(name,existing){
+ const used=new Set(existing.map(x=>x.name.toLowerCase()));
+ const reserved=new Set(["original website","working draft"]);
+ const available=n=>!used.has(n.toLowerCase())&&!reserved.has(n.toLowerCase());
+ if(available(name))return name;
+ let i=1;
+ while(true){
+  const suffix=i===1?" (imported)":" (imported "+i+")";
+  const candidate=name.slice(0,80-suffix.length)+suffix;
+  if(available(candidate))return candidate;
+  i++;
+ }
+}
+const importFile=q("#import-file"),importStatus=q("#import-status"),importButton=q("#import-style");
+function reportImport(message){importStatus.hidden=false;importStatus.textContent=message}
+importButton.addEventListener("click",()=>{importFile.value="";importFile.click()});
+importFile.addEventListener("change",async()=>{
+ const file=importFile.files?.[0];if(!file)return;
+ importButton.disabled=true;
+ try{
+  if(!/\.css$/i.test(file.name))throw Error("Choose a DRM .css style export.");
+  if(file.size>1024*1024)throw Error("This file is too large. Choose a DRM color style export under 1 MB.");
+  const imported=parseStyleExport(await file.text());
+  const name=uniqueImportedName(imported.name,styles);
+  styles.push({name,state:imported.state});
+  switchStyle("style:"+name);
+  reportImport('Imported "'+name+'". '+(storageOK?"Saved in this browser.":"Preview applied; browser storage is unavailable.")+(imported.ignored.length?" "+imported.ignored.length+" unrecognized setting(s) were skipped.":""));
+ }catch(err){reportImport("Import failed: "+(err?.message||"Unable to read this file."))}
+ finally{importButton.disabled=false;importFile.value=""}
 });
 function selected(){return mode.value==="roles"?state.roles[target.value]:state.palette[target.value]}
 function sync(){
