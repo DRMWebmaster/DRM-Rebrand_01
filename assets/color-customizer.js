@@ -16,6 +16,10 @@ function splitSelectors(value){
  for(let i=0;i<value.length;i++){const c=value[i];if(c==="("||c==="[")depth++;else if(c===")"||c==="]")depth--;else if(c===","&&depth===0){parts.push(value.slice(start,i).trim());start=i+1}}
  parts.push(value.slice(start).trim());return parts;
 }
+const buttonSel=(kind,hover=false)=>'[data-drm-lab-button="'+kind+'"]'+(hover?':is(:hover,:focus-visible)':':not(:hover):not(:focus-visible)');
+const blockSel=kind=>'[data-drm-lab-section="'+kind+'"]';
+const cardSel=kind=>'[data-drm-lab-card="'+kind+'"]';
+const textSel=sel=>sel+' :is(h1,h2,h3,h4,h5,p,li,small,.eyebrow,.kicker)';
 const roles={
  "hero":["Hero background",hero,"background-color"],
  "hero-text":["Hero text",splitSelectors(hero).map(s=>s+" :is(h1,h2,h3,p,.eyebrow,.kicker)").join(","),"color"],
@@ -23,14 +27,44 @@ const roles={
  "body":["Body text",'main :is(p,li):not([data-drm-lab-special])',"color"],
  "nav":["Navigation background",".drm-site-header,.drm-nav-shell,.drm-dropdown","background-color"],
  "nav-text":["Navigation text",".drm-site-header :is(.drm-nav-heading,.drm-nav-utilities a,.drm-dropdown a,.drm-nav-toggle,.drm-nav-search)","color"],
- "primary":["Primary buttons",'[data-drm-lab-button="primary"]',"background-color"],
- "primary-text":["Primary button text",'[data-drm-lab-button="primary"]',"color"],
- "secondary":["Secondary buttons",'[data-drm-lab-button="secondary"]',"background-color"],
- "secondary-text":["Secondary button text",'[data-drm-lab-button="secondary"]',"color"],
+ "primary":["Primary button — fill",buttonSel("primary",false),"background-color"],
+ "primary-text":["Primary button — text",buttonSel("primary",false),"color"],
+ "primary-border":["Primary button — border",buttonSel("primary",false),"border-color"],
+ "primary-hover":["Primary button — hover fill",buttonSel("primary",true),"background-color"],
+ "primary-hover-text":["Primary button — hover text",buttonSel("primary",true),"color"],
+ "primary-hover-border":["Primary button — hover border",buttonSel("primary",true),"border-color"],
+ "secondary":["Secondary button — fill",buttonSel("secondary",false),"background-color"],
+ "secondary-text":["Secondary button — text",buttonSel("secondary",false),"color"],
+ "secondary-border":["Secondary button — border",buttonSel("secondary",false),"border-color"],
+ "secondary-hover":["Secondary button — hover fill",buttonSel("secondary",true),"background-color"],
+ "secondary-hover-text":["Secondary button — hover text",buttonSel("secondary",true),"color"],
+ "secondary-hover-border":["Secondary button — hover border",buttonSel("secondary",true),"border-color"],
+ "outline-light":["Outlined button on light — fill",buttonSel("outline-light",false),"background-color"],
+ "outline-light-text":["Outlined button on light — text",buttonSel("outline-light",false),"color"],
+ "outline-light-border":["Outlined button on light — border",buttonSel("outline-light",false),"border-color"],
+ "outline-light-hover":["Outlined button on light — hover fill",buttonSel("outline-light",true),"background-color"],
+ "outline-light-hover-text":["Outlined button on light — hover text",buttonSel("outline-light",true),"color"],
+ "outline-light-hover-border":["Outlined button on light — hover border",buttonSel("outline-light",true),"border-color"],
+ "outline-dark":["Outlined button on dark — fill",buttonSel("outline-dark",false),"background-color"],
+ "outline-dark-text":["Outlined button on dark — text",buttonSel("outline-dark",false),"color"],
+ "outline-dark-border":["Outlined button on dark — border",buttonSel("outline-dark",false),"border-color"],
+ "outline-dark-hover":["Outlined button on dark — hover fill",buttonSel("outline-dark",true),"background-color"],
+ "outline-dark-hover-text":["Outlined button on dark — hover text",buttonSel("outline-dark",true),"color"],
+ "outline-dark-hover-border":["Outlined button on dark — hover border",buttonSel("outline-dark",true),"border-color"],
  "donate":["Header Donate button",".drm-nav-donate","background-color"],
  "donate-text":["Header Donate text",".drm-nav-donate","color"],
  "section":["Light section backgrounds",'[data-drm-lab-section="light"]',"background-color"],
- "card":["Solid content card backgrounds",'[data-drm-lab-card]',"background-color"],
+ "section-dark":["Dark section backgrounds",blockSel("dark"),"background-color"],
+ "section-light-text":["Light section text",textSel(blockSel("light")),"color"],
+ "section-dark-text":["Dark section text",textSel(blockSel("dark")),"color"],
+ "card":["Light content card — fill",cardSel("light"),"background-color"],
+ "card-text":["Light content card — text",textSel(cardSel("light")),"color"],
+ "card-border":["Light content card — border",cardSel("light"),"border-color"],
+ "card-dark":["Dark content card — fill",cardSel("dark"),"background-color"],
+ "card-dark-text":["Dark content card — text",textSel(cardSel("dark")),"color"],
+ "card-dark-border":["Dark content card — border",cardSel("dark"),"border-color"],
+ "card-accent-border":["Colored card top border",'[data-drm-lab-accent-card]',"border-top-color"],
+ "donate-border":["Header Donate border",".drm-nav-donate","border-color"],
  "subscribe":["Stay Connected background",subscribe,"background-color"],
  "subscribe-text":["Stay Connected text",splitSelectors(subscribe).map(s=>s+" :is(h1,h2,h3,h4,p,label,.eyebrow,.kicker)").join(","),"color"]
 };
@@ -62,7 +96,7 @@ shadow.innerHTML='<style>'+
  '<label class="label" for="hex">Selected color</label><div class="pair"><input type="color" id="picker" aria-label="Custom color picker"><input class="field" type="text" id="hex" maxlength="7" placeholder="#202945" aria-label="Hex color"></div><p class="muted" id="current"></p>'+
  '<div class="label">DRM brand palette</div><div class="palette" id="palette"></div>'+
  '<div class="actions"><button type="button" id="resetOne">Reset selection</button><button type="button" id="resetAll">Reset all</button></div><button type="button" class="export" id="export">Copy / export CSS</button><textarea class="output" id="output" aria-label="Exported CSS" readonly hidden></textarea>'+
- '<p class="status" id="status" role="status" aria-live="polite"></p><div class="foot">Element settings override global color replacements. Images, logos, the image-based footer and external embeds cannot be recolored. Hero photo gradients can be adjusted via sitewide color replacement.</div></section>';
+ '<p class="status" id="status" role="status" aria-live="polite"></p><div class="foot">Element settings override global color replacements. Images, logos, the image-based footer and external embeds cannot be recolored. Hero Background also recolors the photo gradients. Button borders apply to existing borders; no border width is added.</div></section>';
 document.body.appendChild(host);
 const q=s=>shadow.querySelector(s),mode=q("#mode"),target=q("#target"),hex=q("#hex"),picker=q("#picker"),panel=q(".panel"),tab=q(".tab");
 const palette=q("#palette");
@@ -118,41 +152,104 @@ function applyPalette(){
  document.querySelectorAll("[style]").forEach(el=>{if(el!==host)processStyle(el.style)});
  hasMapped=Object.keys(state.palette).length>0;
 }
+function isDark(parsed){
+ if(!parsed)return false;
+ const c=[1,3,5].map(i=>parseInt(parsed[0].slice(i,i+2),16));
+ return (c[0]*299+c[1]*587+c[2]*114)/1000<145;
+}
+function solid(parsed){return !!parsed&&parsed[1]!=="00"&&parsed[2]!=="0"}
+function visibleColor(el){
+ for(let n=el;n;n=n.parentElement){
+  const bg=parseColor(getComputedStyle(n).backgroundColor);
+  if(solid(bg))return bg;
+ }
+ return null;
+}
 function mark(){
  document.querySelectorAll(hero+","+subscribe).forEach(el=>el.querySelectorAll("h1,h2,h3,h4,p,li").forEach(t=>t.setAttribute("data-drm-lab-special","")));
- document.querySelectorAll('main a[class],main button,main input[type=submit],main input[type=button],section button[type=submit],section a[class]').forEach(el=>{
-  if(el.hasAttribute("data-drm-lab-button")||el.closest("#drm-support-drawer")||el.matches(".drm-nav-donate"))return;
+ document.querySelectorAll('main a[class],main button,main input[type=submit],main input[type=button],section button[type=submit],section a[class],.drm-support-cta').forEach(el=>{
+  if(el.hasAttribute("data-drm-lab-button")||el.matches(".drm-nav-donate"))return;
   const cls=String(el.className||"");
   if(!/(?:btn|button|cta|primary-link|subscribe-submit|submit)/i.test(cls)&&!el.matches("button[type=submit],input[type=submit]"))return;
-  const bg=parseColor(getComputedStyle(el).backgroundColor);
-  if(!bg||bg[2]==="0"||/outline|ghost/i.test(cls))return;
+  const cs=getComputedStyle(el),bg=parseColor(cs.backgroundColor),border=parseColor(cs.borderTopColor);
+  const outline=/outline|ghost/i.test(cls)||((!solid(bg)||(bg[2]!==undefined&&Number(bg[2])<.15))&&parseFloat(cs.borderTopWidth)>0&&border);
+  if(outline){el.setAttribute("data-drm-lab-button",isDark(visibleColor(el.parentElement))||el.closest(hero)?"outline-dark":"outline-light");return}
+  if(!solid(bg))return;
   const secondary=/secondary|btn-blue|(?:^|\s)blue(?:\s|$)|water|teal/i.test(cls)||["#62B1BD","#94C5CC","#CCE1E4"].includes(bg[0]);
   el.setAttribute("data-drm-lab-button",secondary?"secondary":"primary");
  });
  document.querySelectorAll("main > section,main > div > section").forEach(el=>{
   if(el.matches(hero+","+subscribe)||el.hasAttribute("data-drm-lab-section"))return;
   const cs=getComputedStyle(el),bg=parseColor(cs.backgroundColor);
-  if(bg&&bg[2]!=="0"&&cs.backgroundImage==="none"&&["#FFFFFF","#F3F1EF","#E3DFDA","#D7D2CB","#EDF4F1","#E3EAE5","#FCE9C1"].includes(bg[0]))el.setAttribute("data-drm-lab-section","light");
+  if(solid(bg)&&cs.backgroundImage==="none")el.setAttribute("data-drm-lab-section",isDark(bg)?"dark":"light");
  });
  document.querySelectorAll('main [class*="card"],main [class*="tile"]').forEach(el=>{
   if(el.hasAttribute("data-drm-lab-card")||!Array.from(el.classList).some(c=>/(?:^|[-_])(?:card|tile)$/.test(c)))return;
   const cs=getComputedStyle(el),bg=parseColor(cs.backgroundColor);
-  if(bg&&bg[2]!=="0"&&cs.backgroundImage==="none")el.setAttribute("data-drm-lab-card","");
+  if(solid(bg)&&cs.backgroundImage==="none")el.setAttribute("data-drm-lab-card",isDark(bg)?"dark":"light");
+  if(parseFloat(cs.borderTopWidth)>=3&&cs.borderTopStyle!=="none")el.setAttribute("data-drm-lab-accent-card","");
  });
 }
 function roleCSS(){
  let out=[];
  for(const [k,value] of Object.entries(state.roles)){
   const [,selector,prop]=roles[k];
-  out.push(splitSelectors(selector).map(s=>"html body "+s).join(",\n")+" { "+prop+": "+value+" !important; }");
+  out.push(splitSelectors(selector).map(s=>"html body :is(#drm-lab-unused,"+s+"):is(#drm-lab-unused,*)").join(",\n")+" { "+prop+": "+value+" !important; }");
   if(k==="subscribe")out.push(splitSelectors(subscribe).map(s=>"html body "+s+"::before").join(",\n")+" { background-color: "+value+" !important; }");
-  if(k==="section")out.push('html body [data-drm-lab-section="light"] { --drm-shape-color: '+value+' !important; }');
+  if(k==="section"||k==="section-dark")out.push('html body '+blockSel(k==="section"?"light":"dark")+' { --drm-shape-color: '+value+' !important; }');
+ }
+ return out.join("\n");
+}
+let paintIndex=0;
+function paintSelector(el){
+ if(!el.hasAttribute("data-drm-lab-paint"))el.setAttribute("data-drm-lab-paint",String(++paintIndex));
+ return 'html body :is(#drm-lab-unused,[data-drm-lab-paint="'+el.getAttribute("data-drm-lab-paint")+'"]):is(#drm-lab-unused,*)';
+}
+function recolorGradient(value,color){
+ const rgb=[1,3,5].map(i=>parseInt(color.slice(i,i+2),16)).join(", ");
+ return value.replace(/url\((?:"[^"]*"|'[^']*'|[^)])*\)|"[^"]*"|'[^']*"|#[0-9a-f]{3,8}(?![0-9a-f\w-])|rgba?\([^()]*\)/gi,token=>{
+  const p=parseColor(token);if(!p)return token;
+  if(p[1])return color+p[1];
+  if(p[2]!==undefined)return "rgba("+rgb+", "+p[2]+")";
+  return color;
+ });
+}
+function heroPaintCSS(){
+ const value=state.roles.hero;if(!value)return "";
+ let out=[],seen=new Set();
+ for(const root of document.querySelectorAll(hero)){
+  const nodes=[root,...root.querySelectorAll('[class*="hero"],[class*="photo"],[class*="visual"],[class*="image"],[class*="media"]')];
+  for(const el of nodes){
+   if(seen.has(el)||el.matches("img,picture,svg,a,button"))continue;seen.add(el);
+   for(const pseudo of ["","::before","::after"]){
+    const cs=getComputedStyle(el,pseudo||null);
+    if(pseudo&&(cs.content==="none"||cs.content==="normal"))continue;
+    if(!/gradient\(/i.test(cs.backgroundImage))continue;
+    const next=recolorGradient(cs.backgroundImage,value);
+    if(next!==cs.backgroundImage)out.push(paintSelector(el)+pseudo+" { background-image: "+next+" !important; }");
+   }
+  }
+ }
+ return out.join("\n");
+}
+function dividerCSS(){
+ const out=[];
+ if(!Object.keys(state.roles).length&&!Object.keys(state.palette).length)return "";
+ for(const el of document.querySelectorAll(".drm-shaped-section,"+subscribe)){
+  const bg=getComputedStyle(el).backgroundColor;
+  if(!solid(parseColor(bg)))continue;
+  out.push(paintSelector(el)+" { --drm-shape-color: "+bg+" !important; --drm-subscribe-divider: "+bg+" !important; }");
+  out.push(paintSelector(el)+"::before { background-color: "+bg+" !important; border: 0 !important; }");
  }
  return out.join("\n");
 }
 function apply(){
+ if(roleSheet.textContent)roleSheet.textContent="";
  mark();applyPalette();
- roleSheet.textContent=roleCSS();
+ const paint=heroPaintCSS(),base=roleCSS();
+ roleSheet.textContent=base+"\n"+paint;
+ const dividers=dividerCSS();
+ if(dividers)roleSheet.textContent+="\n"+dividers;
 }
 function defaultsForRole(k){
  const [,selector,prop]=roles[k],el=Array.from(document.querySelectorAll(selector)).find(e=>e.getClientRects().length>0);
@@ -204,6 +301,7 @@ observer.observe(document.head,{childList:true,subtree:true});
 observer.observe(document.body,{childList:true,subtree:true});
 document.addEventListener("load",e=>{if(e.target?.tagName==="LINK"&&e.target.rel==="stylesheet")schedule()},true);
 window.addEventListener("load",schedule,{once:true});
+window.addEventListener("resize",schedule);
 window.addEventListener("storage",e=>{if(e.key!==key)return;try{const s=JSON.parse(e.newValue||"{}"),next={palette:{},roles:{}};for(const [k,v] of Object.entries(s.palette||{}))if(valid(k)&&valid(v))next.palette[normalize(k)]=normalize(v);for(const [k,v] of Object.entries(s.roles||{}))if(Object.hasOwn(roles,k)&&valid(v))next.roles[k]=normalize(v);state=next;apply();sync()}catch(err){}});
 apply();rebuild();
 if(["true","1"].includes(new URLSearchParams(location.search).get("color-editor")))open(true);
